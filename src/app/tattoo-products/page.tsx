@@ -1,5 +1,6 @@
 import Link from "@/components/Link";
 import Image from "next/image";
+import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/components/JsonLd";
 import { fullMeta } from "@/lib/seo";
@@ -13,7 +14,14 @@ export const metadata: Metadata = fullMeta({
   url: "/tattoo-products",
 });
 
+// Hidden until every link carries a real affiliate tag, because the page says InkLink earns commission
+const hasPlaceholderTag = affiliateCategories.some((c) =>
+  c.products.some((p) => p.affiliateUrl.includes("YOUR_TAG"))
+);
+
 export default function TattooProductsPage() {
+  if (hasPlaceholderTag) notFound();
+
   const breadcrumbs = [{ label: "Tattoo Products" }];
 
   return (
