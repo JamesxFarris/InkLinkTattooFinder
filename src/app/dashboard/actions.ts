@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { authLimiter } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/request";
 
 type ChangePasswordResult = { success: boolean; message: string };
 
@@ -18,7 +19,7 @@ export async function changePassword(
   }
 
   const headersList = await headers();
-  const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(headersList);
   const { success: allowed } = authLimiter.check(ip);
   if (!allowed) {
     return { success: false, message: "Too many attempts. Please try again in a minute." };

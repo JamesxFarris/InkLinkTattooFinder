@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { searchLimiter } from "@/lib/rate-limit";
+import { getClientIp } from "@/lib/request";
 
 export async function GET(request: NextRequest) {
   const session = await auth();
@@ -11,8 +12,7 @@ export async function GET(request: NextRequest) {
   }
 
   const headersList = await headers();
-  const ip =
-    headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(headersList);
   const { success: allowed } = searchLimiter.check(ip);
   if (!allowed) {
     return NextResponse.json({ matches: [] }, { status: 429 });

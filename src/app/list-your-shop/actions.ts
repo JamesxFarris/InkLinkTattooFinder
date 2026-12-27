@@ -24,6 +24,7 @@ import {
 } from "@/lib/validation";
 import { enrichListingFromGoogle } from "@/lib/google-places";
 import { notifyAdmin } from "@/lib/email";
+import { getClientIp } from "@/lib/request";
 
 type SubmitResult = { success: boolean; message: string };
 
@@ -35,7 +36,7 @@ export async function submitListing(formData: FormData): Promise<SubmitResult> {
     }
 
     const headersList = await headers();
-    const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const ip = getClientIp(headersList);
     const { success: allowed } = formLimiter.check(ip);
     if (!allowed) {
       return { success: false, message: "Too many submissions. Please try again in a minute." };

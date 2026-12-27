@@ -48,6 +48,24 @@ export function ensureHttps(url: string): string {
   return url;
 }
 
+/**
+ * Make a stored shop link safe to use as an href. Imported data contains bare
+ * hosts ("www.instagram.com/x"), which browsers treat as a path on our own site,
+ * and pasted embed code. Returns null when there is no usable link.
+ */
+export function externalUrl(url: string | null | undefined): string | null {
+  const raw = url?.trim();
+  if (!raw || /[\s<>"]/.test(raw)) return null;
+  const candidate = /^https?:\/\//i.test(raw) ? raw : `https://${raw.replace(/^\/\//, "")}`;
+  try {
+    const parsed = new URL(candidate);
+    const isWeb = parsed.protocol === "https:" || parsed.protocol === "http:";
+    return isWeb && parsed.hostname.includes(".") ? parsed.href : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Domains that Next.js Image can optimize (must match next.config.ts remotePatterns). */
 const OPTIMIZABLE_HOSTS = [
   "res.cloudinary.com",

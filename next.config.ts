@@ -73,6 +73,13 @@ const nextConfig: NextConfig = {
     ];
     const notReserved = `(?!${reservedTopLevel.join("|")})[a-z0-9-]+`;
     return [
+      // One canonical host. API routes are left alone so webhooks never meet a redirect.
+      {
+        source: "/:path((?!api/).*)",
+        has: [{ type: "host", value: "www.inklinktattoofinder.com" }],
+        destination: "https://inklinktattoofinder.com/:path",
+        permanent: true,
+      },
       // /:state/:city/:category → /tattoo-shops/:state/:city/style/:category
       {
         source: `/:state(${notReserved})/:city/:category`,

@@ -7,11 +7,12 @@ import { authLimiter } from "@/lib/rate-limit";
 import { sanitizeString, isValidEmail, MAX_NAME, MAX_EMAIL } from "@/lib/validation";
 import { createAuthToken } from "@/lib/tokens";
 import { sendVerificationEmail, getBaseUrl } from "@/lib/email";
+import { getClientIp } from "@/lib/request";
 
 export async function POST(request: Request) {
   try {
     const headersList = await headers();
-    const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+    const ip = getClientIp(headersList);
     const { success: allowed } = authLimiter.check(ip);
     if (!allowed) {
       return NextResponse.json(

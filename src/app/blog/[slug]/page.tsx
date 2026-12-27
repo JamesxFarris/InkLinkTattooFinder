@@ -1,8 +1,10 @@
 export const dynamic = "force-dynamic";
 
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/db";
 import { fullMeta } from "@/lib/seo";
+import { isBot } from "@/lib/request";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbJsonLd, articleJsonLd } from "@/components/JsonLd";
 import { MarkdownContent } from "./MarkdownContent";
@@ -39,11 +41,13 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound();
 
-  // Fire-and-forget view count increment
-  prisma.blogPost.update({
-    where: { id: post.id },
-    data: { viewCount: { increment: 1 } },
-  }).catch(() => {});
+  // Fire-and-forget view count increment (people only)
+  if (!isBot(await headers())) {
+    prisma.blogPost.update({
+      where: { id: post.id },
+      data: { viewCount: { increment: 1 } },
+    }).catch(() => {});
+  }
 
   const breadcrumbs = [
     { label: "Blog", href: "/blog" },

@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { isEmailConfigured, sendDmcaEmail } from "@/lib/email";
 import { formLimiter } from "@/lib/rate-limit";
 import { sanitizeString, isValidEmail, MAX_NAME, MAX_EMAIL, MAX_BUSINESS_NAME, MAX_DETAILS, MAX_SUBJECT } from "@/lib/validation";
+import { getClientIp } from "@/lib/request";
 
 type DmcaResult = { success: boolean; message: string };
 
@@ -12,7 +13,7 @@ export async function submitDmca(
   formData: FormData
 ): Promise<DmcaResult> {
   const headersList = await headers();
-  const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(headersList);
   const { success: allowed } = formLimiter.check(ip);
   if (!allowed) {
     return { success: false, message: "Too many submissions. Please try again in a minute." };

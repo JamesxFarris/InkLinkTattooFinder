@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { trackLimiter } from "@/lib/rate-limit";
+import { getClientIp, isBot } from "@/lib/request";
 
 export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // Crawlers that run JavaScript would otherwise inflate the stats shop owners see
+  if (isBot(req.headers)) return NextResponse.json({ ok: true });
+
+  const ip = getClientIp(req.headers);
   if (!trackLimiter.check(ip).success) {
     return NextResponse.json({ ok: true }); // silently drop, don't error the client
   }

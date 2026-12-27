@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { isEmailConfigured, sendContactEmail } from "@/lib/email";
 import { formLimiter } from "@/lib/rate-limit";
 import { sanitizeString, isValidEmail, MAX_NAME, MAX_EMAIL, MAX_SUBJECT, MAX_MESSAGE } from "@/lib/validation";
+import { getClientIp } from "@/lib/request";
 
 type ContactResult = { success: boolean; message: string };
 
@@ -12,7 +13,7 @@ export async function submitContact(
   formData: FormData
 ): Promise<ContactResult> {
   const headersList = await headers();
-  const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(headersList);
   const { success: allowed } = formLimiter.check(ip);
   if (!allowed) {
     return { success: false, message: "Too many submissions. Please try again in a minute." };

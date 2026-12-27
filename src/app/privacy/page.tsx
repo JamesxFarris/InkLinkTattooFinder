@@ -27,7 +27,7 @@ export default function PrivacyPage() {
       </h1>
 
       <div className="mt-6 space-y-6 leading-relaxed text-stone-600 dark:text-stone-400">
-        <p>Last updated: February 2026</p>
+        <p>Last updated: December 2026</p>
 
         <p>
           Welcome to InkLink Tattoo Finder (&quot;InkLink,&quot; &quot;we,&quot;
@@ -205,7 +205,7 @@ export default function PrivacyPage() {
           5. Cookie Policy
         </h2>
         <p>
-          InkLink uses a limited number of cookies that are essential to site
+          InkLink uses the following cookies, which are essential to site
           functionality:
         </p>
         <ul className="list-disc space-y-1 pl-6">
@@ -230,8 +230,9 @@ export default function PrivacyPage() {
           </li>
         </ul>
         <p>
-          We do not use advertising cookies, tracking pixels, or analytics
-          cookies. You can control cookie preferences through your browser
+          We also use Google Analytics, which sets its own cookies (such as{" "}
+          <code className="rounded bg-stone-200 px-1 text-sm dark:bg-stone-700">_ga</code>), and Ahrefs Web Analytics
+          to understand how visitors find and use the site. You can control cookie preferences through your browser
           settings, but disabling cookies may prevent you from signing in.
         </p>
 

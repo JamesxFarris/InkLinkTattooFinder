@@ -26,7 +26,7 @@ export async function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-200/60 bg-stone-50 md:bg-white/95 md:backdrop-blur-lg dark:border-stone-800/40 dark:bg-stone-950 dark:md:bg-stone-950/95">
+    <header className="sticky top-0 z-50 border-b border-stone-200/60 bg-stone-50 lg:bg-white/95 lg:backdrop-blur-lg dark:border-stone-800/40 dark:bg-stone-950 dark:lg:bg-stone-950/95">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5" aria-label="InkLink Tattoo Finder — Home">
           <LogoMark className="h-8 w-8 text-teal-500 dark:text-teal-500" />
@@ -34,13 +34,13 @@ export async function Header() {
             <span className="font-display text-xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
               Ink<span className="text-teal-500 dark:text-teal-500">Link</span>
             </span>
-            <span className="hidden text-xs font-medium uppercase tracking-widest text-stone-400 sm:inline dark:text-stone-500">
+            <span className="hidden text-xs font-medium uppercase tracking-widest text-stone-400 sm:inline lg:hidden xl:inline dark:text-stone-500">
               Tattoo Finder
             </span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-4 md:flex lg:gap-6" aria-label="Main navigation">
+        <nav className="hidden items-center gap-4 lg:flex xl:gap-6" aria-label="Main navigation">
           {[
             { href: "/tattoo-shops", label: "Browse States" },
             { href: "/categories", label: "Styles" },
@@ -51,7 +51,7 @@ export async function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-stone-500 transition-colors hover:text-teal-500 dark:text-stone-400 dark:hover:text-teal-400"
+              className="whitespace-nowrap text-sm font-medium text-stone-500 transition-colors hover:text-teal-500 dark:text-stone-400 dark:hover:text-teal-400"
             >
               {link.label}
             </Link>
@@ -64,20 +64,20 @@ export async function Header() {
           ) : (
             <Link
               href="/login"
-              className="hidden rounded-full border border-stone-300 px-4 py-1.5 text-sm font-medium text-stone-700 transition-all hover:border-teal-500 hover:text-teal-600 md:inline-flex dark:border-stone-600 dark:text-stone-300 dark:hover:border-teal-400 dark:hover:text-teal-400"
+              className="hidden whitespace-nowrap rounded-full border border-stone-300 px-4 py-1.5 text-sm font-medium text-stone-700 transition-all hover:border-teal-500 hover:text-teal-600 lg:inline-flex dark:border-stone-600 dark:text-stone-300 dark:hover:border-teal-400 dark:hover:text-teal-400"
             >
               Sign In
             </Link>
           )}
           <Link
             href="/for-shop-owners"
-            className="hidden rounded-full border border-teal-500 px-4 py-1.5 text-sm font-semibold text-teal-600 transition-all hover:bg-teal-50 hover:shadow-lg hover:shadow-teal-500/10 md:inline-flex dark:text-teal-400 dark:hover:bg-teal-500/10"
+            className="hidden whitespace-nowrap rounded-full border border-teal-500 px-4 py-1.5 text-sm font-semibold text-teal-600 transition-all hover:bg-teal-50 hover:shadow-lg hover:shadow-teal-500/10 lg:inline-flex dark:text-teal-400 dark:hover:bg-teal-500/10"
           >
             Claim Your Shop
           </Link>
           <Link
             href="/list-your-shop"
-            className="hidden rounded-full bg-teal-500 px-4 py-1.5 text-sm font-semibold text-white transition-all hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/20 lg:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-teal-500 px-4 py-1.5 text-sm font-semibold text-white transition-all hover:bg-teal-600 hover:shadow-lg hover:shadow-teal-500/20 lg:inline-flex"
           >
             List Your Shop
           </Link>

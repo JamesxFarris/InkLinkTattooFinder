@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { auditLog } from "@/lib/audit";
 import { authLimiter } from "@/lib/rate-limit";
 import { consumeAuthToken } from "@/lib/tokens";
+import { getClientIp } from "@/lib/request";
 
 type ResetResult = { success: boolean; message: string };
 
@@ -14,7 +15,7 @@ export async function resetPassword(
   formData: FormData
 ): Promise<ResetResult> {
   const headersList = await headers();
-  const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(headersList);
   const { success: allowed } = authLimiter.check(ip);
   if (!allowed) {
     return { success: false, message: "Too many attempts. Please try again in a minute." };

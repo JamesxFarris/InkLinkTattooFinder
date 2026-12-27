@@ -6,6 +6,7 @@ import { authLimiter } from "@/lib/rate-limit";
 import { sanitizeString, isValidEmail, MAX_EMAIL } from "@/lib/validation";
 import { createAuthToken } from "@/lib/tokens";
 import { sendPasswordResetEmail, getBaseUrl } from "@/lib/email";
+import { getClientIp } from "@/lib/request";
 
 type ForgotResult = { success: boolean; message: string };
 
@@ -17,7 +18,7 @@ export async function requestPasswordReset(
   formData: FormData
 ): Promise<ForgotResult> {
   const headersList = await headers();
-  const ip = headersList.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const ip = getClientIp(headersList);
   const { success: allowed } = authLimiter.check(ip);
   if (!allowed) {
     return { success: false, message: "Too many attempts. Please try again in a minute." };
