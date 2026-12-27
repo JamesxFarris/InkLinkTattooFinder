@@ -41,12 +41,9 @@ export default async function BlogPostPage({ params }: Props) {
 
   if (!post) notFound();
 
-  // Fire-and-forget view count increment (people only)
+  // Fire-and-forget view count (people only). Raw SQL so it doesn't change updatedAt.
   if (!isBot(await headers())) {
-    prisma.blogPost.update({
-      where: { id: post.id },
-      data: { viewCount: { increment: 1 } },
-    }).catch(() => {});
+    prisma.$executeRaw`UPDATE "BlogPost" SET "viewCount" = "viewCount" + 1 WHERE id = ${post.id}`.catch(() => {});
   }
 
   const breadcrumbs = [

@@ -29,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const listing = await getListingBySlug(slug);
   if (!listing || listing.status !== "active") return {};
+  const photos = listing.photos as string[] | null;
   const meta = listingPageMeta(
     listing.name,
     listing.city.name,
@@ -36,9 +37,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     {
       styles: listing.categories.map((c) => c.category.name),
       acceptsWalkIns: listing.acceptsWalkIns,
+      googleRating: listing.googleRating,
+      googleReviewCount: listing.googleReviewCount,
+      hasHours: Object.keys((listing.hours as object | null) ?? {}).length > 0,
+      hasPhotos: Boolean(photos?.length),
+      hasPhone: Boolean(listing.phone),
     }
   );
-  const photos = listing.photos as string[] | null;
   const ogImage = photos?.[0] ? ensureHttps(photos[0]) : undefined;
   return fullMeta({
     ...meta,
@@ -523,44 +528,6 @@ export default async function ListingPage({ params }: Props) {
             </div>
           </div>
 
-          {/* Claim this Business */}
-          {(!listing.ownerId || isOwned) && (
-          <div id="claim" className="scroll-mt-24">
-            <ClaimButton
-              listingId={listing.id}
-              listingSlug={listing.slug}
-              citySlug={citySlug}
-              stateSlug={stateSlug}
-              existingClaimStatus={existingClaimStatus}
-              isOwned={isOwned}
-            />
-          </div>
-          )}
-
-          {/* Premium upsell — only shown to the verified owner of this listing */}
-          {isOwned && !listing.featured && (
-            <div className="rounded-xl border-2 border-amber-300/60 bg-gradient-to-br from-amber-50 via-white to-amber-50/30 p-5 dark:border-amber-700/40 dark:from-amber-950/20 dark:via-stone-900 dark:to-amber-950/10">
-              <div className="flex items-center gap-2">
-                <span className="text-lg text-amber-500">&#9733;</span>
-                <h2 className="font-semibold text-stone-900 dark:text-stone-100">
-                  Boost your listing
-                </h2>
-              </div>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                Get a <strong className="text-amber-600 dark:text-amber-400">Featured</strong> badge, priority placement in search, 24 photos, and a custom booking button for <strong>$14/mo</strong>, or $9/mo billed yearly.
-              </p>
-              <Link
-                href="/dashboard/upgrade"
-                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-stone-900 transition-colors hover:bg-amber-400"
-              >
-                Boost Your Listing
-              </Link>
-              <p className="mt-2 text-center text-xs text-stone-500 dark:text-stone-500">
-                Cancel anytime. No long-term contracts.
-              </p>
-            </div>
-          )}
-
           {/* Hours */}
           {hours && (
             <div className="rounded-xl border border-stone-200 bg-white p-6 dark:border-stone-700 dark:bg-stone-900">
@@ -599,6 +566,44 @@ export default async function ListingPage({ params }: Props) {
                   </div>
                 ))}
               </div>
+            </div>
+          )}
+
+          {/* Claim this Business */}
+          {(!listing.ownerId || isOwned) && (
+          <div id="claim" className="scroll-mt-24">
+            <ClaimButton
+              listingId={listing.id}
+              listingSlug={listing.slug}
+              citySlug={citySlug}
+              stateSlug={stateSlug}
+              existingClaimStatus={existingClaimStatus}
+              isOwned={isOwned}
+            />
+          </div>
+          )}
+
+          {/* Premium upsell — only shown to the verified owner of this listing */}
+          {isOwned && !listing.featured && (
+            <div className="rounded-xl border-2 border-amber-300/60 bg-gradient-to-br from-amber-50 via-white to-amber-50/30 p-5 dark:border-amber-700/40 dark:from-amber-950/20 dark:via-stone-900 dark:to-amber-950/10">
+              <div className="flex items-center gap-2">
+                <span className="text-lg text-amber-500">&#9733;</span>
+                <h2 className="font-semibold text-stone-900 dark:text-stone-100">
+                  Boost your listing
+                </h2>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                Get a <strong className="text-amber-600 dark:text-amber-400">Featured</strong> badge, priority placement in search, 24 photos, and a custom booking button for <strong>$14/mo</strong>, or $9/mo billed yearly.
+              </p>
+              <Link
+                href="/dashboard/upgrade"
+                className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-stone-900 transition-colors hover:bg-amber-400"
+              >
+                Boost Your Listing
+              </Link>
+              <p className="mt-2 text-center text-xs text-stone-500 dark:text-stone-500">
+                Cancel anytime. No long-term contracts.
+              </p>
             </div>
           )}
         </div>

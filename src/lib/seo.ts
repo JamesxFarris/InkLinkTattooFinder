@@ -5,6 +5,7 @@ const DEFAULT_OG_IMAGE = "/opengraph-image";
 
 /** Max chars for the page-level title (before layout appends " | InkLink"). */
 const MAX_TITLE_LEN = 50;
+const MAX_DESCRIPTION_LEN = 155;
 
 /**
  * Build a complete Metadata object with full Open Graph tags.
@@ -87,27 +88,45 @@ export function listingPageMeta(
   listingName: string,
   cityName: string,
   stateAbbr: string,
-  opts?: { styles?: string[]; acceptsWalkIns?: boolean }
+  opts: {
+    styles?: string[];
+    acceptsWalkIns?: boolean;
+    googleRating?: number | null;
+    googleReviewCount?: number | null;
+    hasHours?: boolean;
+    hasPhotos?: boolean;
+    hasPhone?: boolean;
+  } = {}
 ) {
-  const suffix = ` — ${cityName}, ${stateAbbr}`;
-  const maxNameLen = MAX_TITLE_LEN - suffix.length;
-  const name =
-    listingName.length > maxNameLen
-      ? listingName.slice(0, maxNameLen - 1).trimEnd() + "\u2026"
-      : listingName;
+  // People find these pages by searching the shop's name, so it is never cut short
+  let title = `${listingName}, ${cityName}, ${stateAbbr}`;
+  const extras = [opts.hasHours && "Hours", opts.hasPhotos && "Photos"].filter(Boolean).join(" & ");
+  if (extras && title.length + extras.length + 2 <= MAX_TITLE_LEN) title += `: ${extras}`;
 
-  const styleList = opts?.styles?.slice(0, 2);
-  const shopDesc =
-    styleList && styleList.length > 0
-      ? `specializes in ${styleList.join(" & ").toLowerCase()} tattoos`
-      : "is a tattoo shop";
-  const walkIn = opts?.acceptsWalkIns ? " Walk-ins welcome." : "";
-  const desc = `${listingName} ${shopDesc} in ${cityName}, ${stateAbbr}.${walkIn} View portfolio, hours, and contact info on InkLink.`;
+  // Only say what the page really has, most useful first, while it fits
+  const styles = opts.styles?.slice(0, 3) ?? [];
+  const has = [opts.hasHours && "hours", opts.hasPhotos && "photos", opts.hasPhone && "phone number"].filter(
+    (x): x is string => Boolean(x)
+  );
+  const parts = [
+    opts.googleRating && opts.googleReviewCount
+      ? `Rated ${opts.googleRating.toFixed(1)} from ${opts.googleReviewCount.toLocaleString("en-US")} Google review${opts.googleReviewCount === 1 ? "" : "s"}.`
+      : "",
+    has.length > 0 ? `See ${joinWords(has)}.` : "",
+    styles.length > 0 ? `Styles: ${styles.join(", ")}.` : "",
+    opts.acceptsWalkIns ? "Walk-ins welcome." : "",
+  ];
+  let description = `${listingName} is a tattoo shop in ${cityName}, ${stateAbbr}.`;
+  for (const part of parts) {
+    if (part && description.length + part.length + 1 <= MAX_DESCRIPTION_LEN) description += ` ${part}`;
+  }
 
-  return {
-    title: `${name}${suffix}`,
-    description: desc.length > 160 ? desc.slice(0, 157) + "..." : desc,
-  };
+  return { title, description };
+}
+
+function joinWords(words: string[]): string {
+  if (words.length < 2) return words.join("");
+  return `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
 }
 
 export function categoriesPageMeta() {

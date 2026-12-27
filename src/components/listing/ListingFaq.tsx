@@ -38,7 +38,7 @@ export function getListingFaqData(input: ListingFaqInput) {
   if (acceptsWalkIns) {
     faqs.push({
       question: `Does ${name} accept walk-ins?`,
-      answer: `Yes, ${name} in ${loc} accepts walk-in clients. However, it's always a good idea to call ahead or check their website to confirm availability.`,
+      answer: `Yes, ${name} in ${loc} takes walk-ins. Call ahead to check that an artist is free.`,
     });
   }
 
@@ -46,8 +46,8 @@ export function getListingFaqData(input: ListingFaqInput) {
   if (categories.length > 0) {
     const styles = categories.slice(0, 5).join(", ");
     faqs.push({
-      question: `What tattoo styles does ${name} specialize in?`,
-      answer: `${name} specializes in ${styles}. Visit their profile on InkLink for photos and more details about each style they offer.`,
+      question: `What tattoo styles does ${name} do?`,
+      answer: `Styles listed for ${name} include ${styles}.`,
     });
   }
 
@@ -69,7 +69,7 @@ export function getListingFaqData(input: ListingFaqInput) {
   if (googleRating && googleReviewCount) {
     faqs.push({
       question: `What are the reviews like for ${name}?`,
-      answer: `${name} has a ${googleRating}-star rating based on ${googleReviewCount} Google reviews. Check their Google listing for detailed customer feedback.`,
+      answer: `${name} has a ${googleRating}-star rating based on ${googleReviewCount} Google reviews.`,
     });
   }
 

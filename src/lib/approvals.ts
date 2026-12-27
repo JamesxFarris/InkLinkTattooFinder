@@ -6,6 +6,7 @@ import { notifyAdmin, sendClaimApprovedEmail, getBaseUrl } from "./email";
 import { enrichListingFromGoogle } from "./google-places";
 import { notifyIndexNow, listingChangedUrls } from "./indexnow";
 import { getUserPlanInfo } from "./premium";
+import { listingUrl } from "./utils";
 
 /**
  * Automatic approval of new listings and ownership claims.
@@ -228,6 +229,7 @@ export async function approveClaim(
     listingSlug: slug,
     listingId: claim.listingId,
     editUrl: `${getBaseUrl()}/dashboard/listings/${claim.listingId}/edit`,
+    pageUrl: `${getBaseUrl()}${listingUrl({ slug, city })}`,
   }).catch(() => {});
   return true;
 }

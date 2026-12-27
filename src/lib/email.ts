@@ -45,6 +45,7 @@ export async function sendClaimApprovedEmail({
   listingSlug,
   listingId,
   editUrl,
+  pageUrl,
 }: {
   userEmail: string;
   userName: string;
@@ -52,6 +53,7 @@ export async function sendClaimApprovedEmail({
   listingSlug: string;
   listingId: number;
   editUrl: string;
+  pageUrl: string;
 }) {
   if (!resend) {
     console.log(`[email skip] Claim approved email for ${listingName} — Resend not configured`);
@@ -59,7 +61,7 @@ export async function sendClaimApprovedEmail({
   }
 
   const badgeUrl = `https://inklinktattoofinder.com/api/badge/${listingSlug}`;
-  const embedCode = `&lt;a href=&quot;https://inklinktattoofinder.com&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;${badgeUrl}&quot; alt=&quot;Find ${listingName} on InkLink Tattoo Finder&quot; width=&quot;240&quot; height=&quot;52&quot; /&gt;&lt;/a&gt;`;
+  const embedCode = `&lt;a href=&quot;${pageUrl}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;img src=&quot;${badgeUrl}&quot; alt=&quot;Find ${listingName} on InkLink Tattoo Finder&quot; width=&quot;240&quot; height=&quot;52&quot; /&gt;&lt;/a&gt;`;
 
   const html = `<!DOCTYPE html>
 <html>

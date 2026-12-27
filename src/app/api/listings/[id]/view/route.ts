@@ -21,13 +21,9 @@ export async function POST(
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
-  // Fire-and-forget increment
-  prisma.listing
-    .update({
-      where: { id: listingId },
-      data: { viewCount: { increment: 1 } },
-    })
-    .catch(() => {});
+  // Fire-and-forget. Raw SQL so a view doesn't change updatedAt, which the
+  // sitemap reports to Google as the date the page last changed.
+  prisma.$executeRaw`UPDATE "Listing" SET "viewCount" = "viewCount" + 1 WHERE id = ${listingId}`.catch(() => {});
 
   return NextResponse.json({ ok: true });
 }

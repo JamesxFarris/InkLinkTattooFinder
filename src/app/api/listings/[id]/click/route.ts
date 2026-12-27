@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { trackLimiter } from "@/lib/rate-limit";
 import { getClientIp, isBot } from "@/lib/request";
@@ -42,15 +43,12 @@ export async function POST(
     // default to website
   }
 
-  const field = FIELD_MAP[type];
+  // Safe to inline: the name comes from FIELD_MAP, never from the request
+  const column = Prisma.raw(`"${FIELD_MAP[type]}"`);
 
-  // Fire-and-forget increment
-  prisma.listing
-    .update({
-      where: { id: listingId },
-      data: { [field]: { increment: 1 } },
-    })
-    .catch(() => {});
+  // Fire-and-forget. Raw SQL so a click doesn't change updatedAt, which the
+  // sitemap reports to Google as the date the page last changed.
+  prisma.$executeRaw`UPDATE "Listing" SET ${column} = ${column} + 1 WHERE id = ${listingId}`.catch(() => {});
 
   return NextResponse.json({ ok: true });
 }
