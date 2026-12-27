@@ -100,6 +100,18 @@ export const CITY_PAGE_MIN_LISTINGS = 10;
  *  Pages below this are still reachable (noindex, follow) but don't spend crawl budget. */
 export const STYLE_PAGE_MIN_LISTINGS = 3;
 
+/** Whether a city+style page is one we ask Google to list. */
+export function hasStylePage(cityListings: number, styleListings: number): boolean {
+  return cityListings >= CITY_PAGE_MIN_LISTINGS && styleListings >= STYLE_PAGE_MIN_LISTINGS;
+}
+
+/** Where a city link should go: its own page, or its section of the state page. */
+export function cityHref(stateSlug: string, citySlug: string, cityListings: number): string {
+  return cityListings >= CITY_PAGE_MIN_LISTINGS
+    ? `/tattoo-shops/${stateSlug}/${citySlug}`
+    : `/tattoo-shops/${stateSlug}#city-${citySlug}`;
+}
+
 /** The street part of an address that may already end in "Austin, TX 78704, USA". */
 export function streetAddress(
   address: string | null | undefined,

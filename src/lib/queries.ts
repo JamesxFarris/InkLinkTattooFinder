@@ -1,5 +1,5 @@
 import { prisma } from "./db";
-import { ITEMS_PER_PAGE } from "./utils";
+import { ITEMS_PER_PAGE, CITY_PAGE_MIN_LISTINGS, STYLE_PAGE_MIN_LISTINGS } from "./utils";
 import { haversineDistance, boundingBox } from "./geo";
 import { unstable_cache } from "next/cache";
 import type { ListingStatus, Prisma } from "@prisma/client";
@@ -547,16 +547,15 @@ export async function getRelatedListings(
   return { listings: [...sameCity, ...sameState], allSameCity: sameState.length === 0 };
 }
 
+/** Cities with the most shops in a style, limited to those with their own page for it. */
 export async function getTopCitiesForCategory(categoryId: number, limit = 10) {
+  const bigCities = await prisma.listing.groupBy({
+    by: ["cityId"],
+    where: { status: "active" },
+    having: { cityId: { _count: { gte: CITY_PAGE_MIN_LISTINGS } } },
+  });
   const cities = await prisma.city.findMany({
-    where: {
-      listings: {
-        some: {
-          status: "active",
-          categories: { some: { categoryId } },
-        },
-      },
-    },
+    where: { id: { in: bigCities.map((c) => c.cityId) } },
     include: {
       state: true,
       _count: {
@@ -570,10 +569,11 @@ export async function getTopCitiesForCategory(categoryId: number, limit = 10) {
         },
       },
     },
-    orderBy: { listings: { _count: "desc" } },
-    take: limit,
   });
-  return cities;
+  return cities
+    .filter((c) => c._count.listings >= STYLE_PAGE_MIN_LISTINGS)
+    .sort((a, b) => b._count.listings - a._count.listings || a.name.localeCompare(b.name))
+    .slice(0, limit);
 }
 
 export async function getPopularCategoriesInState(stateId: number, limit = 8) {

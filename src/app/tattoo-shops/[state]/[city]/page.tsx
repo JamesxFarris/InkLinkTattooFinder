@@ -168,6 +168,7 @@ export default async function CityPillarPage({ params }: Props) {
                 id: c.id,
                 name: c.name,
                 slug: c.slug,
+                _count: c._count,
               }))}
               basePath={basePath}
             />

@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "@/components/Link";
-import { cn } from "@/lib/utils";
+import { cn, STYLE_PAGE_MIN_LISTINGS } from "@/lib/utils";
 
 type Category = {
   id: number;
   name: string;
   slug: string;
+  _count: { listings: number };
 };
 
 type StyleFilterProps = {
@@ -33,6 +34,8 @@ export function StyleFilter({ categories, basePath, activeStyle }: StyleFilterPr
         <Link
           key={cat.id}
           href={`${basePath}/style/${cat.slug}`}
+          // Handy for visitors, but too thin for Google to spend a visit on
+          rel={cat._count.listings < STYLE_PAGE_MIN_LISTINGS ? "nofollow" : undefined}
           className={cn(
             "shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
             activeStyle === cat.slug

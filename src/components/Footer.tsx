@@ -50,23 +50,23 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Top Cities */}
+          {/* Top Cities: only ones with 10+ shops, since smaller cities have no page */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-wider text-stone-100">
               Top Cities
             </h4>
             <ul className="mt-4 space-y-3">
               {[
-                { name: "New York", path: "/tattoo-shops/new-york/new-york" },
-                { name: "Los Angeles", path: "/tattoo-shops/california/los-angeles" },
+                { name: "Seattle", path: "/tattoo-shops/washington/seattle" },
                 { name: "Chicago", path: "/tattoo-shops/illinois/chicago" },
-                { name: "Houston", path: "/tattoo-shops/texas/houston" },
-                { name: "Phoenix", path: "/tattoo-shops/arizona/phoenix" },
-                { name: "Philadelphia", path: "/tattoo-shops/pennsylvania/philadelphia" },
-                { name: "San Antonio", path: "/tattoo-shops/texas/san-antonio" },
-                { name: "San Diego", path: "/tattoo-shops/california/san-diego" },
-                { name: "Dallas", path: "/tattoo-shops/texas/dallas" },
-                { name: "Miami", path: "/tattoo-shops/florida/miami" },
+                { name: "New York", path: "/tattoo-shops/new-york/new-york" },
+                { name: "Salt Lake City", path: "/tattoo-shops/utah/salt-lake-city" },
+                { name: "Austin", path: "/tattoo-shops/texas/austin" },
+                { name: "San Francisco", path: "/tattoo-shops/california/san-francisco" },
+                { name: "Jacksonville", path: "/tattoo-shops/florida/jacksonville" },
+                { name: "Brooklyn", path: "/tattoo-shops/new-york/brooklyn" },
+                { name: "Cincinnati", path: "/tattoo-shops/ohio/cincinnati" },
+                { name: "Minneapolis", path: "/tattoo-shops/minnesota/minneapolis" },
               ].map((city) => (
                 <li key={city.path}>
                   <Link

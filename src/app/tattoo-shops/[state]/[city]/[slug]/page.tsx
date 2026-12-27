@@ -10,7 +10,7 @@ import { ShareButtons } from "@/components/listing/ShareButtons";
 import { getListingBySlug, getRelatedListings, getCategoriesForCity, getAdjacentListings } from "@/lib/queries";
 import { listingPageMeta, fullMeta } from "@/lib/seo";
 import { ensureHttps, externalUrl } from "@/lib/utils";
-import { formatPhone, listingUrl, streetAddress } from "@/lib/utils";
+import { cityHref, formatPhone, hasStylePage, listingUrl, streetAddress } from "@/lib/utils";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { PrevNextNav } from "@/components/listing/PrevNextNav";
@@ -114,11 +114,22 @@ export default async function ListingPage({ params }: Props) {
   const fullAddress = street ? `${street}, ${cityLine}` : cityLine;
   const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${listing.name}, ${fullAddress}`)}`;
 
-  const [related, cityCategories, adjacentListings] = await Promise.all([
+  const [related, cityCategories, adjacentListings, cityListings] = await Promise.all([
     getRelatedListings(listing.id, listing.cityId, listing.city.stateId, 6),
     getCategoriesForCity(listing.cityId),
     getAdjacentListings(listing.id, listing.cityId),
+    prisma.listing.count({ where: { cityId: listing.cityId, status: "active" } }),
   ]);
+
+  // Link to a city's style page only when it's a real page. Small cities redirect
+  // to the state page, which would lose the style the visitor tapped.
+  const localStyles = cityCategories.filter((c) => hasStylePage(cityListings, c._count.listings));
+  const localStyleSlugs = new Set(localStyles.map((c) => c.slug));
+  const styleHref = (style: string) =>
+    localStyleSlugs.has(style)
+      ? `/tattoo-shops/${stateSlug}/${citySlug}/style/${style}`
+      : `/categories/${style}`;
+  const cityLink = cityHref(stateSlug, citySlug, cityListings);
 
   const listingFaqs = getListingFaqData({
     name: listing.name,
@@ -164,7 +175,7 @@ export default async function ListingPage({ params }: Props) {
       <JsonLd
         data={breadcrumbJsonLd([
           { label: listing.city.state.name, href: `/tattoo-shops/${stateSlug}` },
-          { label: listing.city.name, href: `/tattoo-shops/${stateSlug}/${citySlug}` },
+          ...(cityLink.includes("#") ? [] : [{ label: listing.city.name, href: cityLink }]),
           { label: listing.name },
         ])}
       />
@@ -174,7 +185,7 @@ export default async function ListingPage({ params }: Props) {
         items={[
           { label: "Tattoo Shops", href: "/tattoo-shops" },
           { label: listing.city.state.name, href: `/tattoo-shops/${stateSlug}` },
-          { label: listing.city.name, href: `/tattoo-shops/${stateSlug}/${citySlug}` },
+          { label: listing.city.name, href: cityLink },
           { label: listing.name },
         ]}
       />
@@ -271,7 +282,7 @@ export default async function ListingPage({ params }: Props) {
               {listing.categories.map(({ category }) => (
                 <Link
                   key={category.id}
-                  href={`/tattoo-shops/${stateSlug}/${citySlug}/style/${category.slug}`}
+                  href={styleHref(category.slug)}
                 >
                   <Badge variant="default">{category.name}</Badge>
                 </Link>
@@ -644,13 +655,13 @@ export default async function ListingPage({ params }: Props) {
       )}
 
       {/* Popular Styles in City */}
-      {cityCategories.length > 0 && (
+      {localStyles.length > 0 && (
         <section className="mt-12">
           <h2 className="mb-4 text-xl font-bold text-stone-900 dark:text-stone-100">
             Popular Styles in {listing.city.name}
           </h2>
           <div className="flex flex-wrap gap-2">
-            {cityCategories.map((cat) => (
+            {localStyles.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/tattoo-shops/${stateSlug}/${citySlug}/style/${cat.slug}`}

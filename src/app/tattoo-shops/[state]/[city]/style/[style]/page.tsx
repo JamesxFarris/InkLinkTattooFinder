@@ -91,7 +91,7 @@ export default async function CityStylePage({ params }: Props) {
   const basePath = `/tattoo-shops/${stateSlug}/${citySlug}`;
 
   const crossLinkCities = otherCities
-    .filter((c) => c.id !== city.id && c._count.listings >= CITY_PAGE_MIN_LISTINGS)
+    .filter((c) => c.id !== city.id)
     .slice(0, 6);
 
   return (
@@ -155,6 +155,7 @@ export default async function CityStylePage({ params }: Props) {
               id: c.id,
               name: c.name,
               slug: c.slug,
+              _count: c._count,
             }))}
             basePath={basePath}
             activeStyle={styleSlug}
