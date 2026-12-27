@@ -6,6 +6,7 @@ import { prisma } from "@/lib/db";
 import { auditLog } from "@/lib/audit";
 import { authLimiter } from "@/lib/rate-limit";
 import { consumeAuthToken } from "@/lib/tokens";
+import { runPendingApprovals } from "@/lib/approvals";
 import { getClientIp } from "@/lib/request";
 
 type ResetResult = { success: boolean; message: string };
@@ -50,6 +51,10 @@ export async function resetPassword(
         emailVerifiedAt: new Date(),
       },
     });
+
+    await runPendingApprovals(tokenRow.userId).catch((err) =>
+      console.error("Auto-approval after password reset failed:", err)
+    );
 
     await auditLog({
       userId: tokenRow.userId,

@@ -7,6 +7,8 @@ import { ManageSubscriptionButton } from "@/components/dashboard/ManageSubscript
 import { ChangePasswordForm } from "./ChangePasswordForm";
 import { getUserPlanInfo } from "@/lib/premium";
 import Link from "@/components/Link";
+import { prisma } from "@/lib/db";
+import { VerifyEmailBanner } from "@/components/dashboard/VerifyEmailBanner";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -18,10 +20,11 @@ export default async function DashboardPage() {
   if (!session) redirect("/login");
 
   const userId = parseInt(session.user.id);
-  const [claims, ownedListings, planInfo] = await Promise.all([
+  const [claims, ownedListings, planInfo, user] = await Promise.all([
     getClaimsByUser(userId),
     getOwnedListings(userId),
     getUserPlanInfo(userId),
+    prisma.user.findUnique({ where: { id: userId }, select: { email: true, emailVerifiedAt: true } }),
   ]);
 
   return (
@@ -33,13 +36,15 @@ export default async function DashboardPage() {
         Welcome back, {session.user.name}
       </p>
 
+      {user && !user.emailVerifiedAt && <VerifyEmailBanner email={user.email} />}
+
       {/* Owned Listings */}
       <section className="mt-10">
         <h2 className="text-xl font-semibold text-stone-900 dark:text-stone-100">
           Your Listings
         </h2>
         <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-          Listings marked &ldquo;Pending&rdquo; are under review and not yet publicly visible.
+          Listings marked &ldquo;Pending&rdquo; aren&apos;t public yet. They go live automatically once your email is confirmed, unless we need to check something.
         </p>
         <div className="mt-4 space-y-3">
           {ownedListings.length > 0 ? (
@@ -91,8 +96,8 @@ export default async function DashboardPage() {
                     <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white">$14/mo</span>
                   </div>
                   <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400">
-                    Get a featured badge, priority placement in search results, 24 photos, and view analytics.
-                    Shops with Premium get significantly more visibility.
+                    Get a featured badge, priority placement in search results, 24 photos, and a custom booking button.
+                    $14 a month, or $9 a month billed yearly.
                   </p>
                 </div>
                 <Link

@@ -1,7 +1,8 @@
 import { prisma } from "./db";
 import { ITEMS_PER_PAGE } from "./utils";
 import { haversineDistance, boundingBox } from "./geo";
-import type { ListingStatus, ListingType } from "@prisma/client";
+import { unstable_cache } from "next/cache";
+import type { ListingStatus, Prisma } from "@prisma/client";
 
 // ── Aggregate Counts ─────────────────────────────────────
 
@@ -25,7 +26,12 @@ export function formatApproxCount(count: number): string {
 export async function getAllStates() {
   return prisma.state.findMany({
     include: {
-      _count: { select: { cities: true, listings: true } },
+      _count: {
+        select: {
+          cities: { where: { listings: { some: { status: "active" } } } },
+          listings: { where: { status: "active" } },
+        },
+      },
     },
     orderBy: { name: "asc" },
   });
@@ -35,7 +41,12 @@ export async function getStateBySlug(slug: string) {
   return prisma.state.findUnique({
     where: { slug },
     include: {
-      _count: { select: { cities: true, listings: true } },
+      _count: {
+        select: {
+          cities: { where: { listings: { some: { status: "active" } } } },
+          listings: { where: { status: "active" } },
+        },
+      },
     },
   });
 }
@@ -96,7 +107,7 @@ export async function getTopCities(limit = 20) {
 export async function getAllCategories() {
   return prisma.category.findMany({
     include: {
-      _count: { select: { listings: true } },
+      _count: { select: { listings: { where: { listing: { status: "active" } } } } },
     },
     orderBy: { sortOrder: "asc" },
   });
@@ -106,7 +117,7 @@ export async function getCategoryBySlug(slug: string) {
   return prisma.category.findUnique({
     where: { slug },
     include: {
-      _count: { select: { listings: true } },
+      _count: { select: { listings: { where: { listing: { status: "active" } } } } },
     },
   });
 }
@@ -172,7 +183,7 @@ export async function getListingsByCity(
         state: true,
         categories: { include: { category: true } },
       },
-      orderBy: [{ featured: "desc" }, { googleRating: "desc" }, { id: "asc" }],
+      orderBy: [{ featured: "desc" }, { googleRating: { sort: "desc", nulls: "last" } }, { id: "asc" }],
       skip: (page - 1) * perPage,
       take: perPage,
     }),
@@ -200,7 +211,7 @@ export async function getListingsByCityAndCategory(
         state: true,
         categories: { include: { category: true } },
       },
-      orderBy: [{ featured: "desc" }, { googleRating: "desc" }, { id: "asc" }],
+      orderBy: [{ featured: "desc" }, { googleRating: { sort: "desc", nulls: "last" } }, { id: "asc" }],
       skip: (page - 1) * perPage,
       take: perPage,
     }),
@@ -226,7 +237,7 @@ export async function getFeaturedListings(limit = 6) {
       state: true,
       categories: { include: { category: true } },
     },
-    orderBy: { googleRating: "desc" },
+    orderBy: [{ googleRating: { sort: "desc", nulls: "last" } }, { id: "asc" }],
     take: limit,
   });
 }
@@ -273,10 +284,8 @@ export async function searchListings(params: {
   }
 
   if (categorySlug) {
-    const category = await prisma.category.findUnique({ where: { slug: categorySlug } });
-    if (category) {
-      where.categories = { some: { categoryId: category.id } };
-    }
+    // The filter sends several styles as "realism,fine-line"
+    where.categories = { some: { category: { slug: { in: categorySlug.split(",") } } } };
   }
 
   if (walkIns === "true") {
@@ -286,11 +295,13 @@ export async function searchListings(params: {
   let orderBy: Record<string, unknown>[] = [
     { featured: "desc" },
     { ownerId: { sort: "desc", nulls: "last" } },
-    { googleRating: "desc" },
+    { googleRating: { sort: "desc", nulls: "last" } },
   ];
   if (sort === "name") orderBy = [{ name: "asc" }];
-  if (sort === "rating") orderBy = [{ googleRating: "desc" }];
+  if (sort === "rating") orderBy = [{ googleRating: { sort: "desc", nulls: "last" } }, { googleReviewCount: { sort: "desc", nulls: "last" } }];
   if (sort === "newest") orderBy = [{ createdAt: "desc" }];
+
+  orderBy.push({ id: "asc" }); // stable paging
 
   const [listings, total] = await Promise.all([
     prisma.listing.findMany({
@@ -378,14 +389,14 @@ export async function getAllListingsByCity(cityId: number) {
       state: true,
       categories: { include: { category: true } },
     },
-    orderBy: [{ featured: "desc" }, { googleRating: "desc" }, { ownerId: { sort: "desc", nulls: "last" } }, { id: "asc" }],
+    orderBy: [{ featured: "desc" }, { googleRating: { sort: "desc", nulls: "last" } }, { ownerId: { sort: "desc", nulls: "last" } }, { id: "asc" }],
   });
 }
 
 export async function getStateStats(stateId: number) {
   const [listingCount, cityCount, avgRating] = await Promise.all([
     prisma.listing.count({ where: { stateId, status: "active" } }),
-    prisma.city.count({ where: { stateId } }),
+    prisma.city.count({ where: { stateId, listings: { some: { status: "active" } } } }),
     prisma.listing.aggregate({
       where: { stateId, status: "active", googleRating: { not: null } },
       _avg: { googleRating: true },
@@ -464,7 +475,7 @@ export async function getListingsByCategoryNational(
         state: true,
         categories: { include: { category: true } },
       },
-      orderBy: [{ featured: "desc" }, { googleRating: "desc" }, { id: "asc" }],
+      orderBy: [{ featured: "desc" }, { googleRating: { sort: "desc", nulls: "last" } }, { id: "asc" }],
       skip: (page - 1) * perPage,
       take: perPage,
     }),
@@ -489,7 +500,7 @@ export async function getAdjacentListings(listingId: number, cityId: number) {
     },
     orderBy: [
       { featured: "desc" },
-      { googleRating: "desc" },
+      { googleRating: { sort: "desc", nulls: "last" } },
       { ownerId: { sort: "desc", nulls: "last" } },
       { id: "asc" },
     ],
@@ -511,31 +522,29 @@ export async function getAdjacentListings(listingId: number, cityId: number) {
 
 // ── Internal Linking Queries ─────────────────────────────
 
+/** Other shops to suggest: same city first, topped up from the same state. */
 export async function getRelatedListings(
   listingId: number,
   cityId: number,
-  categoryIds: number[],
+  stateId: number,
   limit = 6
 ) {
-  return prisma.listing.findMany({
-    where: {
-      status: "active",
-      id: { not: listingId },
-      OR: [
-        { cityId },
-        ...(categoryIds.length > 0
-          ? [{ categories: { some: { categoryId: { in: categoryIds } } } }]
-          : []),
+  const find = (where: Prisma.ListingWhereInput, take: number) =>
+    prisma.listing.findMany({
+      where: { status: "active", id: { not: listingId }, ...where },
+      include: { city: { include: { state: true } } },
+      orderBy: [
+        { googleRating: { sort: "desc", nulls: "last" } },
+        { googleReviewCount: { sort: "desc", nulls: "last" } },
+        { id: "asc" },
       ],
-    },
-    include: {
-      city: { include: { state: true } },
-      state: true,
-      categories: { include: { category: true } },
-    },
-    orderBy: [{ cityId: "asc" }, { googleRating: "desc" }],
-    take: limit,
-  });
+      take,
+    });
+
+  const sameCity = await find({ cityId }, limit);
+  if (sameCity.length === limit) return { listings: sameCity, allSameCity: true };
+  const sameState = await find({ stateId, cityId: { not: cityId } }, limit - sameCity.length);
+  return { listings: [...sameCity, ...sameState], allSameCity: sameState.length === 0 };
 }
 
 export async function getTopCitiesForCategory(categoryId: number, limit = 10) {
@@ -621,7 +630,8 @@ export async function getTopStatesByListingCount(limit = 8) {
   });
 }
 
-export async function getPopularSearchCombos(limit = 8) {
+/** Reads every style tag on the site, so the answer is kept for an hour. */
+export const getPopularSearchCombos = unstable_cache(async (limit: number = 8) => {
   const combos = await prisma.listingCategory.findMany({
     where: { listing: { status: "active" } },
     select: {
@@ -643,7 +653,7 @@ export async function getPopularSearchCombos(limit = 8) {
   // Group by city+category and pick the most common combos
   const comboMap = new Map<string, { label: string; href: string; count: number }>();
   for (const c of combos) {
-    const key = `${c.listing.city.slug}-${c.category.slug}`;
+    const key = `${c.listing.city.state.slug}-${c.listing.city.slug}-${c.category.slug}`;
     if (!comboMap.has(key)) {
       comboMap.set(key, {
         label: `${c.category.name} tattoos in ${c.listing.city.name}, ${c.listing.city.state.abbreviation}`,
@@ -657,7 +667,7 @@ export async function getPopularSearchCombos(limit = 8) {
   return [...comboMap.values()]
     .sort((a, b) => b.count - a.count)
     .slice(0, limit);
-}
+}, ["popular-search-combos"], { revalidate: 3600 });
 
 // ── Batch Listings for Multiple Cities ───────────────────
 
@@ -671,7 +681,7 @@ export async function getListingsForCities(cityIds: number[]) {
       state: true,
       categories: { include: { category: true } },
     },
-    orderBy: [{ featured: "desc" }, { googleRating: "desc" }, { id: "asc" }],
+    orderBy: [{ featured: "desc" }, { googleRating: { sort: "desc", nulls: "last" } }, { id: "asc" }],
   });
 }
 
@@ -679,7 +689,7 @@ export async function getListingsForCities(cityIds: number[]) {
 
 /**
  * Find active listings near a lat/lng point within a radius.
- * Uses city coordinates (since all listings are tied to a city with lat/lng).
+ * Uses the shop's own coordinates where known, otherwise its city's.
  * Returns listings sorted by distance from the search point.
  */
 export async function searchListingsNearby(params: {
@@ -688,6 +698,7 @@ export async function searchListingsNearby(params: {
   radiusMiles?: number;
   categorySlug?: string;
   walkIns?: string;
+  sort?: string;
   page?: number;
   perPage?: number;
 }) {
@@ -697,6 +708,7 @@ export async function searchListingsNearby(params: {
     radiusMiles = 50,
     categorySlug,
     walkIns,
+    sort,
     page = 1,
     perPage = ITEMS_PER_PAGE,
   } = params;
@@ -739,10 +751,8 @@ export async function searchListingsNearby(params: {
   };
 
   if (categorySlug) {
-    const category = await prisma.category.findUnique({ where: { slug: categorySlug } });
-    if (category) {
-      where.categories = { some: { categoryId: category.id } };
-    }
+    // The filter sends several styles as "realism,fine-line"
+    where.categories = { some: { category: { slug: { in: categorySlug.split(",") } } } };
   }
 
   if (walkIns === "true") {
@@ -764,11 +774,19 @@ export async function searchListingsNearby(params: {
   // Build a distance map keyed by listing id
   const listingDistances = new Map<number, number>();
   for (const listing of allListings) {
-    listingDistances.set(listing.id, cityDistanceMap.get(listing.cityId) ?? 999);
+    listingDistances.set(
+      listing.id,
+      listing.latitude != null && listing.longitude != null
+        ? haversineDistance(latitude, longitude, listing.latitude, listing.longitude)
+        : cityDistanceMap.get(listing.cityId) ?? 999
+    );
   }
 
   // Sort by distance from search point, then by rating
   const sortedListings = [...allListings].sort((a, b) => {
+    if (sort === "name") return a.name.localeCompare(b.name);
+    if (sort === "newest") return b.createdAt.getTime() - a.createdAt.getTime();
+    if (sort === "rating") return (b.googleRating ?? 0) - (a.googleRating ?? 0);
     const distA = listingDistances.get(a.id) ?? 999;
     const distB = listingDistances.get(b.id) ?? 999;
     if (distA !== distB) return distA - distB;
@@ -795,5 +813,29 @@ export async function searchListingsNearby(params: {
       name: c.name,
       distance: Math.round(c.distance * 10) / 10,
     })),
+  };
+}
+
+/**
+ * Trim a listing to what a card shows before sending it to the browser. Big
+ * state and city pages carry hundreds of these.
+ */
+export function toCardListing<
+  T extends {
+    description: string | null;
+    email: string | null;
+    photos: Prisma.JsonValue;
+    artists: Prisma.JsonValue;
+    services: Prisma.JsonValue;
+  },
+>(listing: T): T {
+  const { description } = listing;
+  return {
+    ...listing,
+    description: description && description.length > 220 ? `${description.slice(0, 220).trimEnd()}…` : description,
+    email: null,
+    photos: Array.isArray(listing.photos) ? listing.photos.slice(0, 3) : null,
+    artists: null,
+    services: null,
   };
 }

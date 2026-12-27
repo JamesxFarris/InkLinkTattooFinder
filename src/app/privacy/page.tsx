@@ -58,10 +58,9 @@ export default function PrivacyPage() {
         </p>
         <ul className="list-disc space-y-1 pl-6">
           <li>
-            <strong className="text-stone-700 dark:text-stone-300">Account information</strong> — If you sign in
-            through our authentication provider (NextAuth.js), we receive your
-            name, email address, and profile image from the identity provider
-            you choose (e.g., Google).
+            <strong className="text-stone-700 dark:text-stone-300">Account information</strong> — If you create
+            an account, we store your name, your email address, and an encrypted
+            (hashed) version of your password.
           </li>
           <li>
             <strong className="text-stone-700 dark:text-stone-300">Business listing data</strong> — If you claim or
@@ -169,25 +168,10 @@ export default function PrivacyPage() {
             HTTP-only cookies in your browser.
           </li>
           <li>
-            <strong className="text-stone-700 dark:text-stone-300">Google Maps Embed</strong> — Listing pages may
-            display an embedded Google Map to show the business location. When
-            this map loads, Google may collect usage data in accordance with
-            the{" "}
-            <a
-              href="https://policies.google.com/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-teal-500 hover:underline"
-            >
-              Google Privacy Policy
-            </a>
-            .
-          </li>
-          <li>
-            <strong className="text-stone-700 dark:text-stone-300">Nominatim / OpenStreetMap</strong> — We use the
-            Nominatim geocoding service (powered by OpenStreetMap) to convert
-            business addresses into map coordinates. Queries sent to Nominatim
-            include the address being geocoded. See the{" "}
+            <strong className="text-stone-700 dark:text-stone-300">OpenStreetMap and Zippopotam.us</strong> — Maps on
+            shop pages load from OpenStreetMap, which receives your IP address
+            when a map is shown. If you search by ZIP code, our server sends the
+            ZIP code, and nothing else about you, to Zippopotam.us. See the{" "}
             <a
               href="https://osmfoundation.org/wiki/Privacy_Policy"
               target="_blank"

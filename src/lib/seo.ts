@@ -44,7 +44,7 @@ export function homePageMeta() {
   return {
     title: "Find Tattoo Artists & Shops Near You",
     description:
-      "Discover the best tattoo artists and tattoo shops in your area. Browse by style, read reviews, and find your next tattoo artist on InkLink.",
+      "Discover the best tattoo artists and tattoo shops in your area. Browse by style, compare Google ratings, and find your next tattoo artist on InkLink.",
   };
 }
 
@@ -60,7 +60,7 @@ export function statePageMeta(stateName: string, listingCount?: number) {
   const countStr = listingCount ? `${listingCount} ` : "";
   return {
     title: `Best Tattoo Shops & Artists in ${stateName}`,
-    description: `Discover ${countStr}top-rated tattoo shops and artists in ${stateName}. Browse by city, compare styles, read reviews, and find your perfect tattoo artist.`,
+    description: `Discover ${countStr}top-rated tattoo shops and artists in ${stateName}. Browse by city, compare styles, compare Google ratings, and find your perfect tattoo artist.`,
   };
 }
 
@@ -79,7 +79,7 @@ export function cityCategoryPageMeta(
 ) {
   return {
     title: `${categoryName} Tattoo Artists in ${cityName}, ${stateAbbr}`,
-    description: `Find the best ${categoryName.toLowerCase()} tattoo artists in ${cityName}, ${stateAbbr}. Browse portfolios, read reviews, and book your next tattoo.`,
+    description: `Find the best ${categoryName.toLowerCase()} tattoo artists in ${cityName}, ${stateAbbr}. Browse portfolios, compare Google ratings, and book your next tattoo.`,
   };
 }
 
@@ -121,7 +121,7 @@ export function categoriesPageMeta() {
 export function categoryPageMeta(categoryName: string) {
   return {
     title: `${categoryName} Tattoo Artists Near You`,
-    description: `Find ${categoryName.toLowerCase()} tattoo artists across the US. Browse shops by city, view portfolios, read reviews, and book your next tattoo on InkLink.`,
+    description: `Find ${categoryName.toLowerCase()} tattoo artists across the US. Browse shops by city, view portfolios, compare Google ratings, and book your next tattoo on InkLink.`,
   };
 }
 

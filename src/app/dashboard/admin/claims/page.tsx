@@ -1,3 +1,4 @@
+import { AutoApproveButton } from "../AutoApproveButton";
 import { auth } from "@/lib/auth";
 import { redirect } from "next/navigation";
 import { getPendingClaims, getAllClaims } from "@/lib/queries";
@@ -30,6 +31,9 @@ export default async function AdminPage() {
       <p className="mt-2 text-stone-600 dark:text-stone-400">
         Manage listing claims and approvals
       </p>
+      <div className="mt-6">
+        <AutoApproveButton />
+      </div>
 
       {/* Pending Claims */}
       <section className="mt-10">

@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
-import { headers } from "next/headers";
-import Script from "next/script";
 import { Header } from "@/components/Header";
+import { Analytics } from "@/components/Analytics";
 import { Footer } from "@/components/Footer";
 import { SessionProvider } from "@/components/auth/SessionProvider";
-import { shouldTrack } from "@/lib/request";
 import "./globals.css";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const GOOGLE_ADS_ID = process.env.NEXT_PUBLIC_GOOGLE_ADS_CONVERSION_ID;
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -29,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | InkLink",
   },
   description:
-    "Discover the best tattoo artists and shops in your area. Browse by style, city, and read reviews to find your next tattoo artist.",
+    "Discover the best tattoo artists and shops in your area. Browse by style, city, and compare Google ratings to find your next tattoo artist.",
   metadataBase: new URL("https://inklinktattoofinder.com"),
   icons: {
     icon: [
@@ -64,47 +60,20 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const track = shouldTrack(await headers());
-
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
-      <head>
-        {track && GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', '${GA_ID}', {
-  allow_enhanced_conversions: true,
-  link_attribution: true
-});${GOOGLE_ADS_ID ? `\ngtag('config', '${GOOGLE_ADS_ID}', { allow_enhanced_conversions: true });` : ""}`}
-            </Script>
-          </>
-        )}
-        {track && (
-          <Script
-            src="https://analytics.ahrefs.com/analytics.js"
-            data-key="DDuYLpll8VzMdUzVsBDFyw"
-            strategy="afterInteractive"
-          />
-        )}
-      </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <SessionProvider>
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
         </SessionProvider>
+        <Analytics />
       </body>
     </html>
   );

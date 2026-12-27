@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSession } from "next-auth/react";
 import Link from "@/components/Link";
 
 const navLinks = [
@@ -11,7 +12,8 @@ const navLinks = [
   { href: "/about", label: "About" },
 ];
 
-export function MobileNav({ isSignedIn }: { isSignedIn: boolean }) {
+export function MobileNav() {
+  const { data: session } = useSession();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -48,6 +50,7 @@ export function MobileNav({ isSignedIn }: { isSignedIn: boolean }) {
 
       {/* Drawer */}
       <div
+        inert={!open}
         className={`fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-2xl transition-transform duration-300 dark:bg-stone-900 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
@@ -83,7 +86,7 @@ export function MobileNav({ isSignedIn }: { isSignedIn: boolean }) {
 
           <hr className="my-3 border-stone-200 dark:border-stone-700" />
 
-          {isSignedIn ? (
+          {session ? (
             <Link
               href="/dashboard"
               onClick={() => setOpen(false)}

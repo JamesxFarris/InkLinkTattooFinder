@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo, useTransition } from "react";
+import Link from "@/components/Link";
 import { ListingCard } from "@/components/ListingCard";
 import { loadMoreListings } from "./actions";
 import type { ListingWithRelations } from "@/types";
@@ -10,12 +11,14 @@ type SortMode = "default" | "name-asc" | "rating-desc" | "rating-asc";
 export function CategoryListings({
   initialListings,
   categoryId,
+  categorySlug,
   totalCount,
   categoryName,
   pageSize,
 }: {
   initialListings: ListingWithRelations[];
   categoryId: number;
+  categorySlug: string;
   totalCount: number;
   categoryName: string;
   pageSize: number;
@@ -135,6 +138,17 @@ export function CategoryListings({
               : `No ${categoryName.toLowerCase()} tattoo shops found.`}
           </p>
         </div>
+      )}
+
+      {hasMore && search.trim() && (
+        <p className="mt-6 text-center">
+          <Link
+            href={`/search?q=${encodeURIComponent(search.trim())}&category=${categorySlug}`}
+            className="font-medium text-teal-600 hover:underline"
+          >
+            Search all {totalCount} {categoryName} shops for &ldquo;{search.trim()}&rdquo; &rarr;
+          </Link>
+        </p>
       )}
 
       {hasMore && !search.trim() && (

@@ -30,14 +30,15 @@ type Props = {
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const { q } = await searchParams;
   const meta = searchPageMeta(q);
-  return fullMeta({ ...meta, url: "/search" });
+  // Endless filter combinations: let crawlers follow the links, not index them
+  return { ...fullMeta({ ...meta, url: "/search" }), robots: { index: false, follow: true } };
 }
 
 async function SearchResults({ searchParams }: { searchParams: Props["searchParams"] }) {
   const params = await searchParams;
-  const page = Math.max(1, parseInt(params.page || "1", 10));
+  const page = Math.min(1000, Math.max(1, parseInt(params.page || "1", 10) || 1));
   const query = params.q?.trim() || "";
-  const radius = parseInt(params.radius || "50", 10);
+  const radius = Math.min(250, Math.max(1, parseInt(params.radius || "50", 10) || 50));
 
   const categories = await getAllCategories();
   const filterCategories = categories.map((c) => ({
@@ -60,7 +61,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
     // Browser geolocation search
     const lat = parseFloat(params.lat!);
     const lng = parseFloat(params.lng!);
-    if (!isNaN(lat) && !isNaN(lng)) {
+    if (Math.abs(lat) <= 90 && Math.abs(lng) <= 180) {
       isGeoSearch = true;
       const result = await searchListingsNearby({
         latitude: lat,
@@ -68,6 +69,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
         radiusMiles: radius,
         categorySlug: params.category,
         walkIns: params.walkIns,
+        sort: params.sort,
         page,
       });
       listings = result.listings;
@@ -87,6 +89,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
         radiusMiles: radius,
         categorySlug: params.category,
         walkIns: params.walkIns,
+        sort: params.sort,
         page,
       });
       listings = result.listings;
@@ -246,13 +249,13 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
           </p>
         </div>
 
-        {/* Verified legend */}
+        {/* Claimed legend */}
         {listings.some((l) => l.ownerId) && (
           <div className="mb-4 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
             <svg className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span>= Owner Verified</span>
+            <span>= Claimed by the owner</span>
           </div>
         )}
 

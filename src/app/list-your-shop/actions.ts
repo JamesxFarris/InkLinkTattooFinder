@@ -22,7 +22,8 @@ import {
   MAX_ZIP,
   MAX_NAME,
 } from "@/lib/validation";
-import { enrichListingFromGoogle } from "@/lib/google-places";
+import { tryAutoApproveListing, NEEDS_EMAIL } from "@/lib/approvals";
+import { getUserPlanInfo } from "@/lib/premium";
 import { notifyAdmin } from "@/lib/email";
 import { getClientIp } from "@/lib/request";
 
@@ -86,6 +87,11 @@ export async function submitListing(formData: FormData): Promise<SubmitResult> {
 
     if (photos.some((p) => !isAllowedImageUrl(p))) {
       return { success: false, message: "One or more photo URLs are invalid. Please re-upload your photos." };
+    }
+
+    const { photoLimit } = await getUserPlanInfo(parseInt(session.user.id));
+    if (photos.length > photoLimit) {
+      return { success: false, message: `Your plan allows up to ${photoLimit} photos.` };
     }
 
     const parsedStateId = parseInt(stateId, 10);
@@ -164,23 +170,29 @@ export async function submitListing(formData: FormData): Promise<SubmitResult> {
       },
     });
 
-    // Fire-and-forget: enrich with Google Places data
-    const state = await prisma.state.findUnique({
-      where: { id: parsedStateId },
-      select: { abbreviation: true },
-    });
-    if (state) {
-      enrichListingFromGoogle(newListing.id, name, cityName, state.abbreviation);
+    const result = await tryAutoApproveListing(newListing.id);
+    if (result.approved) {
+      notifyAdmin(
+        `New listing is live: ${name}`,
+        `Published automatically. Nothing to do.\n\nShop: ${name}\nCity: ${cityName}\nSubmitted by: ${session.user.name} (${session.user.email})\n\nManage it: https://inklinktattoofinder.com/dashboard/admin?status=active&q=${encodeURIComponent(name)}`
+      );
+      return { success: true, message: "Your shop is live on InkLink! Add photos and hours from your dashboard to help it stand out." };
+    }
+    if (result.reason === NEEDS_EMAIL) {
+      return {
+        success: true,
+        message: "Almost there. Confirm your email address using the link we sent you, and your shop will go live automatically. You can resend the link from your dashboard.",
+      };
     }
 
     notifyAdmin(
-      `New listing: ${name}`,
-      `A new shop listing has been submitted.\n\nShop: ${name}\nCity: ${cityName}\nSubmitted by: ${session.user.name} (${session.user.email})\n\nReview it: https://inklinktattoofinder.com/dashboard/admin`
+      `Listing needs a look: ${name}`,
+      `This listing was held for review.\n\nWhy: ${result.reason}\nShop: ${name}\nCity: ${cityName}\nSubmitted by: ${session.user.name} (${session.user.email})\n\nReview it: https://inklinktattoofinder.com/dashboard/admin`
     );
 
     return {
       success: true,
-      message: "Your shop has been submitted successfully! It will appear on the site after review.",
+      message: "Your shop has been submitted. We need to take a quick look before it goes live.",
     };
   } catch (error) {
     console.error("Error submitting listing:", error);

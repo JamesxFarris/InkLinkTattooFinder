@@ -18,10 +18,14 @@ import {
   getAllStates,
   getPopularCategoriesInState,
   getListingsForCities,
+  toCardListing,
 } from "@/lib/queries";
 import { statePageMeta, fullMeta } from "@/lib/seo";
 import { CITY_PAGE_MIN_LISTINGS } from "@/lib/utils";
 import type { Metadata } from "next";
+
+// Built on first visit, then cached for an hour
+export const generateStaticParams = () => [];
 
 type Props = { params: Promise<{ state: string }> };
 
@@ -60,7 +64,7 @@ export default async function StatePillarPage({ params }: Props) {
   // Group listings by city ID (plain object for client serialization)
   const listingsByCityId: Record<number, typeof smallCityListings> = {};
   for (const listing of smallCityListings) {
-    (listingsByCityId[listing.cityId] ??= []).push(listing);
+    (listingsByCityId[listing.cityId] ??= []).push(toCardListing(listing));
   }
 
   const baseUrl = "https://inklinktattoofinder.com";

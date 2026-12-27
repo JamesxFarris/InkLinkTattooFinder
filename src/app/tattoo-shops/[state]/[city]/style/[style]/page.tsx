@@ -17,10 +17,14 @@ import {
   getCategoryBySlug,
   getTopCitiesForCategory,
   countListingsByCityAndCategory,
+  toCardListing,
 } from "@/lib/queries";
 import { cityCategoryPageMeta, fullMeta } from "@/lib/seo";
 import { CITY_PAGE_MIN_LISTINGS, STYLE_PAGE_MIN_LISTINGS } from "@/lib/utils";
 import type { Metadata } from "next";
+
+// Built on first visit, then cached for an hour
+export const generateStaticParams = () => [];
 
 type Props = {
   params: Promise<{ state: string; city: string; style: string }>;
@@ -79,9 +83,9 @@ export default async function CityStylePage({ params }: Props) {
     getTopCitiesForCategory(category.id, 8),
   ]);
 
-  const listings = allListings.filter((l) =>
-    l.categories.some((c) => c.category.slug === styleSlug)
-  );
+  const listings = allListings
+    .filter((l) => l.categories.some((c) => c.category.slug === styleSlug))
+    .map(toCardListing);
 
   const baseUrl = "https://inklinktattoofinder.com";
   const basePath = `/tattoo-shops/${stateSlug}/${citySlug}`;
@@ -136,7 +140,7 @@ export default async function CityStylePage({ params }: Props) {
       </h1>
       <p className="mt-2 max-w-2xl text-stone-600 dark:text-stone-400">
         Find the best {category.name.toLowerCase()} tattoo artists in{" "}
-        {city.name}, {city.state.name}. Browse portfolios, read reviews, and
+        {city.name}, {city.state.name}. Browse photos, check Google ratings, and
         book your next tattoo.
       </p>
 

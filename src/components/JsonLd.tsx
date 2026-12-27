@@ -1,4 +1,5 @@
 import type { BreadcrumbItem } from "@/types";
+import { parseDayHours } from "@/lib/hours";
 
 const SITE_URL = "https://inklinktattoofinder.com";
 const SITE_NAME = "InkLink Tattoo Finder";
@@ -8,10 +9,11 @@ type JsonLdProps = {
 };
 
 export function JsonLd({ data }: JsonLdProps) {
+  // Escaping "<" stops shop text such as "</script>" from breaking out of the tag
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
     />
   );
 }
@@ -28,15 +30,9 @@ const DAY_MAP: Record<string, string> = {
   sunday: "Sunday",
 };
 
-function convertTo24Hr(time12h: string): string {
-  const match = time12h.trim().match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
-  if (!match) return time12h;
-  let hours = parseInt(match[1], 10);
-  const minutes = match[2];
-  const period = match[3].toUpperCase();
-  if (period === "PM" && hours !== 12) hours += 12;
-  if (period === "AM" && hours === 12) hours = 0;
-  return `${hours.toString().padStart(2, "0")}:${minutes}`;
+function toClock(minutes: number): string {
+  const m = Math.min(minutes, 1439); // schema.org uses 23:59 for the end of the day
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
 
 const PRICE_SYMBOL: Record<string, string> = {
@@ -135,11 +131,11 @@ export function localBusinessJsonLd(listing: {
     };
   }
 
-  if (listing.googleRating) {
+  if (listing.googleRating && listing.googleReviewCount) {
     data.aggregateRating = {
       "@type": "AggregateRating",
       ratingValue: listing.googleRating,
-      reviewCount: listing.googleReviewCount || 0,
+      reviewCount: listing.googleReviewCount,
       bestRating: 5,
       worstRating: 1,
     };
@@ -158,14 +154,13 @@ export function localBusinessJsonLd(listing: {
     const specs: Record<string, unknown>[] = [];
     for (const [day, time] of Object.entries(listing.hours)) {
       const dayOfWeek = DAY_MAP[day.toLowerCase()];
-      if (!dayOfWeek || time.toLowerCase() === "closed") continue;
-      const parts = time.split(/\s*[-–]\s*/);
-      if (parts.length === 2) {
+      if (!dayOfWeek) continue;
+      for (const { open, close } of parseDayHours(time) ?? []) {
         specs.push({
           "@type": "OpeningHoursSpecification",
           dayOfWeek,
-          opens: convertTo24Hr(parts[0]),
-          closes: convertTo24Hr(parts[1]),
+          opens: toClock(open),
+          closes: toClock(close),
         });
       }
     }

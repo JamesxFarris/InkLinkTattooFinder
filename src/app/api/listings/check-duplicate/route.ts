@@ -72,7 +72,7 @@ export async function GET(request: NextRequest) {
       stateSlug: m.state.slug,
       stateAbbr: m.state.abbreviation,
       ownerId: m.ownerId,
-      url: `/${m.state.slug}/${m.city.slug}/${m.slug}`,
+      url: `/tattoo-shops/${m.state.slug}/${m.city.slug}/${m.slug}`,
     })),
   });
 }

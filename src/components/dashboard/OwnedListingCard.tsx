@@ -175,7 +175,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
                   Get more customers with Premium
                 </p>
                 <p className="mt-1 text-xs text-amber-700/70 dark:text-amber-400/70">
-                  Featured badge, priority search placement, 24 photos, and analytics — just $14/mo
+                  Featured badge, priority search placement, 24 photos, and a custom booking button for $14/mo
                 </p>
               </div>
               <span className="mt-0.5 shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-white">

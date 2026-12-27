@@ -11,6 +11,7 @@ type ListingFaqInput = {
   googleRating: number | null;
   googleReviewCount: number | null;
   hours: Record<string, string> | null;
+  address: string | null;
 };
 
 export function getListingFaqData(input: ListingFaqInput) {
@@ -27,6 +28,7 @@ export function getListingFaqData(input: ListingFaqInput) {
     googleRating,
     googleReviewCount,
     hours,
+    address,
   } = input;
 
   const faqs: { question: string; answer: string }[] = [];
@@ -59,7 +61,7 @@ export function getListingFaqData(input: ListingFaqInput) {
           : `up to $${hourlyRateMax} per hour`;
     faqs.push({
       question: `How much does a tattoo cost at ${name}?`,
-      answer: `Hourly rates at ${name} range ${rate}. Final pricing depends on the size, detail, and placement of the tattoo. Contact them directly for a custom quote.`,
+      answer: `Hourly rates at ${name} are ${rate}. Final pricing depends on the size, detail, and placement of the tattoo. Contact them directly for a custom quote.`,
     });
   }
 
@@ -84,13 +86,13 @@ export function getListingFaqData(input: ListingFaqInput) {
 
   // Hours
   if (hours) {
-    const openDays = Object.entries(hours)
-      .filter(([, v]) => v && v.toLowerCase() !== "closed")
-      .map(([day]) => day.charAt(0).toUpperCase() + day.slice(1));
-    if (openDays.length > 0) {
+    const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+      .filter((day) => hours[day] && hours[day].toLowerCase() !== "closed")
+      .map((day) => `${day[0].toUpperCase()}${day.slice(1)} ${hours[day]}`);
+    if (days.length > 0) {
       faqs.push({
         question: `What are the hours for ${name}?`,
-        answer: `${name} is open ${openDays.join(", ")}. Check the hours section on this page for exact opening and closing times.`,
+        answer: `${name} is open ${days.join("; ")}. Hours can change, so call ahead before you visit.`,
       });
     }
   }
@@ -98,7 +100,9 @@ export function getListingFaqData(input: ListingFaqInput) {
   // Location — always include
   faqs.push({
     question: `Where is ${name} located?`,
-    answer: `${name} is a tattoo shop located in ${loc}. Visit this page for their full address, phone number, and directions.`,
+    answer: address
+      ? `${name} is at ${address}.`
+      : `${name} is a tattoo shop in ${loc}.`,
   });
 
   return faqs;

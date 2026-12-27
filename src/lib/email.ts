@@ -117,7 +117,7 @@ export async function sendClaimApprovedEmail({
         </div>
 
         <p style="color:#6b7280;font-size:14px;line-height:1.5;margin:24px 0 0;">
-          A complete profile with photos and hours gets significantly more views. Questions? Just reply to this email.
+          Adding photos and hours helps people choose your shop. Questions? Just reply to this email.
         </p>
       </td>
     </tr>

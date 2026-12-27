@@ -1,5 +1,5 @@
+import { AuthSwitchLink } from "@/components/auth/AuthSwitchLink";
 import { Suspense } from "react";
-import Link from "@/components/Link";
 import { LoginForm } from "@/components/auth/LoginForm";
 import type { Metadata } from "next";
 
@@ -28,9 +28,9 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-sm text-stone-500 dark:text-stone-400">
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="text-teal-500 hover:underline">
-              Create one
-            </Link>
+            <Suspense fallback={null}>
+              <AuthSwitchLink href="/register">Create one</AuthSwitchLink>
+            </Suspense>
           </p>
         </div>
       </div>

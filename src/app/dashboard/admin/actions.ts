@@ -4,8 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { auditLog } from "@/lib/audit";
 import { revalidatePath } from "next/cache";
-import { enrichListingFromGoogle } from "@/lib/google-places";
-import { notifyIndexNow, listingChangedUrls } from "@/lib/indexnow";
+import { publishListing, revokeListingOwnership, runPendingApprovals } from "@/lib/approvals";
 import bcrypt from "bcryptjs";
 import crypto from "crypto";
 
@@ -19,39 +18,17 @@ async function requireAdmin() {
 
 export async function approveListing(id: number) {
   const session = await requireAdmin();
-  const listing = await prisma.listing.update({
-    where: { id },
-    data: { status: "active" },
-    select: {
-      id: true,
-      name: true,
-      slug: true,
-      googlePlaceId: true,
-      city: { select: { name: true, slug: true, state: { select: { slug: true } } } },
-      state: { select: { abbreviation: true } },
-    },
-  });
-  await auditLog({
-    userId: parseInt(session.user.id),
-    action: "listing.approve",
-    targetType: "listing",
-    targetId: id,
-  });
-
-  // Fire-and-forget: enrich with Google Places data if missing
-  if (!listing.googlePlaceId) {
-    enrichListingFromGoogle(
-      listing.id,
-      listing.name,
-      listing.city.name,
-      listing.state.abbreviation
-    );
-  }
-
-  // Notify search engines about the new page
-  notifyIndexNow(listingChangedUrls(listing));
-
+  await publishListing(id, parseInt(session.user.id));
   revalidatePath("/dashboard/admin");
+}
+
+/** Run the automatic checks over everything still waiting. */
+export async function autoApprovePending(): Promise<{ approved: number; held: number }> {
+  await requireAdmin();
+  const result = await runPendingApprovals();
+  revalidatePath("/dashboard/admin");
+  revalidatePath("/dashboard/admin/claims");
+  return result;
 }
 
 export async function rejectListing(id: number) {
@@ -71,20 +48,13 @@ export async function rejectListing(id: number) {
 
 export async function revokeOwnership(id: number) {
   const session = await requireAdmin();
-  await prisma.listing.update({
-    where: { id },
-    data: { ownerId: null },
-  });
-  // Mark any approved claims for this listing as denied so the slot reopens
-  await prisma.claim.updateMany({
-    where: { listingId: id, status: "approved" },
-    data: { status: "denied", adminNotes: "Ownership revoked by admin" },
-  });
+  const { restored } = await revokeListingOwnership(id);
   await auditLog({
     userId: parseInt(session.user.id),
     action: "listing.revokeOwnership",
     targetType: "listing",
     targetId: id,
+    details: { restored },
   });
   revalidatePath("/dashboard/admin");
 }

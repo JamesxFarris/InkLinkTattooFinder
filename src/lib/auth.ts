@@ -2,6 +2,8 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { prisma } from "./db";
+import { loginLimiter } from "./rate-limit";
+import { getClientIp } from "./request";
 
 // Emails that are auto-promoted to admin on login — but only once the account's
 // email is verified, so registering someone else's address never grants admin.
@@ -19,13 +21,18 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         email: { label: "Email", type: "email" },
         password: { label: "Password", type: "password" },
       },
-      async authorize(credentials) {
+      async authorize(credentials, request) {
         try {
           if (!credentials?.email || !credentials?.password) return null;
 
-          const user = await prisma.user.findUnique({
-            where: { email: credentials.email as string },
-          });
+          if (!loginLimiter.check(getClientIp(request.headers)).success) return null;
+
+          // Registration stores emails in lowercase; phones like to capitalise
+          // them. Older accounts may have mixed case, so try as typed first.
+          const email = String(credentials.email).trim();
+          const user =
+            (await prisma.user.findUnique({ where: { email } })) ??
+            (await prisma.user.findUnique({ where: { email: email.toLowerCase() } }));
 
           if (!user) return null;
 
@@ -78,10 +85,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           where: { id: parseInt(token.id as string, 10) },
           select: { role: true, plan: true },
         });
-        if (dbUser) {
-          token.role = dbUser.role;
-          token.plan = dbUser.plan;
-        }
+        if (!dbUser) return null; // account deleted: end the session
+        token.role = dbUser.role;
+        token.plan = dbUser.plan;
       }
       return token;
     },

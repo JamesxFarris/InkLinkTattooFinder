@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = fullMeta({
   title: "Claim & Manage Your Tattoo Shop Listing",
   description:
-    "Claim your free listing on InkLink Tattoo Finder. Update your hours, photos, and services to reach thousands of people searching for tattoo artists.",
+    "Claim your free listing on InkLink Tattoo Finder. Update your hours, photos, and services so people looking for a tattoo can find and contact you.",
   url: "/for-shop-owners",
 });
 
@@ -27,8 +27,8 @@ export default async function ForShopOwnersPage() {
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-stone-300">
             Join {shopCount} shops already on InkLink. Keep your listing
-            accurate, showcase your work, and get found by thousands of people
-            searching for tattoo artists near them.
+            accurate, showcase your work, and make it easy for
+            people looking for a tattoo to contact you.
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
@@ -70,7 +70,7 @@ export default async function ForShopOwnersPage() {
                 </svg>
               ),
               title: "Reach More Customers",
-              desc: "InkLink ranks in Google for thousands of tattoo-related searches. An accurate listing means more calls, DMs, and walk-ins.",
+              desc: "People can call, message, or get directions straight from your page, so the right details matter.",
             },
             {
               icon: (
@@ -110,7 +110,7 @@ export default async function ForShopOwnersPage() {
             {[
               { step: "1", title: "Search", desc: "Find your shop by name or location in our database." },
               { step: "2", title: "Register", desc: "Create a free account with your email address." },
-              { step: "3", title: "Claim", desc: "Submit a claim request. We'll verify and approve it quickly." },
+              { step: "3", title: "Claim", desc: "Confirm your email and claim your shop. Most claims are approved on the spot." },
             ].map((item) => (
               <div key={item.step} className="text-center">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-teal-500 text-lg font-bold text-white">
@@ -177,8 +177,8 @@ export default async function ForShopOwnersPage() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
                 </svg>
               ),
-              title: "View Analytics",
-              desc: "See how many people view your listing and click your contact info.",
+              title: "Booking Button",
+              desc: "Add your own button, such as \"Book Now\", linked to your booking page.",
             },
           ].map((item) => (
             <div
@@ -230,7 +230,7 @@ export default async function ForShopOwnersPage() {
             },
             {
               q: "How long does the claim process take?",
-              a: "Most claims are reviewed and approved within 24 hours. You'll receive an email notification once your claim is approved.",
+              a: "Usually right away. Confirm your email address and most claims are approved automatically. If someone else has already claimed the shop, we check it by hand.",
             },
             {
               q: "What if my shop isn't listed yet?",
@@ -238,7 +238,7 @@ export default async function ForShopOwnersPage() {
             },
             {
               q: "What does Premium include?",
-              a: "Premium ($14/mo or $9/mo billed yearly) gives you up to 24 photos, an \"Open Now\" badge, view-count analytics on your dashboard, and priority placement in search results.",
+              a: "Premium ($14/mo or $9/mo billed yearly) gives you up to 24 photos, a Featured badge, a custom booking button, and priority placement in search results and city pages.",
             },
           ].map((faq) => (
             <div key={faq.q}>

@@ -1,17 +1,15 @@
-export function CityFaq({
-  cityName,
-  stateAbbr,
-  listingCount,
-  styles,
-}: {
+type CityFaqInput = {
   cityName: string;
   stateAbbr: string;
   listingCount: number;
   styles: string[];
-}) {
+};
+
+/** One source for both the visible answers and the structured data. */
+export function getCityFaqData({ cityName, stateAbbr, listingCount, styles }: CityFaqInput) {
   const topStyles = styles.slice(0, 5).join(", ");
 
-  const faqs = [
+  return [
     {
       question: `How many tattoo shops are in ${cityName}, ${stateAbbr}?`,
       answer: `There are ${listingCount} tattoo shops listed in ${cityName}, ${stateAbbr} on InkLink Tattoo Finder. Browse all of them above to compare ratings, styles, and services.`,
@@ -27,6 +25,15 @@ export function CityFaq({
       answer: `Consider factors like Google ratings, specialty styles, pricing, and location. Each listing above includes ratings, services offered, and a link to the shop's full profile with hours and contact information.`,
     },
   ];
+}
+
+export function CityFaq({
+  cityName,
+  stateAbbr,
+  listingCount,
+  styles,
+}: CityFaqInput) {
+  const faqs = getCityFaqData({ cityName, stateAbbr, listingCount, styles });
 
   return (
     <section>
@@ -47,35 +54,4 @@ export function CityFaq({
       </div>
     </section>
   );
-}
-
-/** Return FAQ data for JSON-LD */
-export function getCityFaqData({
-  cityName,
-  stateAbbr,
-  listingCount,
-  styles,
-}: {
-  cityName: string;
-  stateAbbr: string;
-  listingCount: number;
-  styles: string[];
-}) {
-  const topStyles = styles.slice(0, 5).join(", ");
-  return [
-    {
-      question: `How many tattoo shops are in ${cityName}, ${stateAbbr}?`,
-      answer: `There are ${listingCount} tattoo shops listed in ${cityName}, ${stateAbbr} on InkLink Tattoo Finder.`,
-    },
-    {
-      question: `What tattoo styles are popular in ${cityName}?`,
-      answer: topStyles
-        ? `Popular tattoo styles in ${cityName} include ${topStyles}.`
-        : `${cityName} tattoo shops offer a wide variety of styles.`,
-    },
-    {
-      question: `How do I choose a tattoo shop in ${cityName}?`,
-      answer: `Consider factors like Google ratings, specialty styles, pricing, and location.`,
-    },
-  ];
 }

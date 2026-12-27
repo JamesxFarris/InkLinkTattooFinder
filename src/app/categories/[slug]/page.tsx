@@ -1,15 +1,19 @@
 export const revalidate = 3600;
 
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoryListings } from "./CategoryListings";
 import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/components/JsonLd";
-import { getCategoryBySlug, getListingsByCategoryNational, getTopCitiesForCategory } from "@/lib/queries";
+import { getCategoryBySlug, getListingsByCategoryNational, getTopCitiesForCategory, toCardListing } from "@/lib/queries";
 import { categoryPageMeta, fullMeta } from "@/lib/seo";
 import type { Metadata } from "next";
 
 const INITIAL_PAGE_SIZE = 24;
+
+// Built on first visit, then cached for an hour
+export const generateStaticParams = () => [];
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -53,7 +57,7 @@ export default async function CategoryPage({ params }: Props) {
       />
 
       <div className="flex items-center gap-3">
-        {category.icon && <span className="text-3xl">{category.icon}</span>}
+        <CategoryIcon slug={category.slug} className="h-16 w-16" />
         <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
           {category.name} Tattoo Artists
         </h1>
@@ -65,7 +69,8 @@ export default async function CategoryPage({ params }: Props) {
 
       <section className="mt-8">
         <CategoryListings
-          initialListings={listings}
+          initialListings={listings.map(toCardListing)}
+          categorySlug={category.slug}
           categoryId={category.id}
           totalCount={total}
           categoryName={category.name}

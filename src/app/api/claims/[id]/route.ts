@@ -2,8 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { auditLog } from "@/lib/audit";
-import { sendClaimApprovedEmail } from "@/lib/email";
-import { notifyIndexNow, listingChangedUrls } from "@/lib/indexnow";
+import { approveClaim } from "@/lib/approvals";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -41,58 +40,17 @@ export async function PATCH(request: Request, context: RouteContext) {
     }
 
     if (status === "approved") {
-      // Approve: update claim + set listing owner
-      const [updatedClaim] = await prisma.$transaction([
-        prisma.claim.update({
-          where: { id: claimId },
-          data: {
-            status: "approved",
-            adminNotes: adminNotes || null,
-            reviewedAt: new Date(),
-          },
-        }),
-        prisma.listing.update({
-          where: { id: claim.listingId },
-          data: { ownerId: claim.userId },
-        }),
-      ]);
-      await auditLog({
-        userId: parseInt(session.user.id),
-        action: "claim.approve",
-        targetType: "claim",
-        targetId: claimId,
-        details: { listingId: claim.listingId, claimUserId: claim.userId },
+      const granted = await approveClaim(claimId, {
+        reviewerId: parseInt(session.user.id),
+        adminNotes,
       });
-
-      // Send approval email (fire-and-forget)
-      const claimUser = await prisma.user.findUnique({
-        where: { id: claim.userId },
-        select: { email: true, name: true },
-      });
-      const listing = await prisma.listing.findUnique({
-        where: { id: claim.listingId },
-        select: {
-          name: true,
-          slug: true,
-          city: { select: { slug: true, state: { select: { slug: true } } } },
-        },
-      });
-      if (listing) {
-        // Notify search engines — listing now shows verified badge
-        notifyIndexNow(listingChangedUrls(listing));
+      if (!granted) {
+        return NextResponse.json(
+          { error: "This listing already belongs to someone else. Revoke their ownership first." },
+          { status: 409 }
+        );
       }
-      if (claimUser && listing) {
-        sendClaimApprovedEmail({
-          userEmail: claimUser.email,
-          userName: claimUser.name,
-          listingName: listing.name,
-          listingSlug: listing.slug,
-          listingId: claim.listingId,
-          editUrl: `https://inklinktattoofinder.com/dashboard/listings/${claim.listingId}/edit`,
-        }).catch(() => {});
-      }
-
-      return NextResponse.json(updatedClaim);
+      return NextResponse.json({ id: claimId, status: "approved" });
     } else {
       // Deny: update claim + clear listing owner if this claim had set it
       const [updatedClaim] = await prisma.$transaction([
@@ -104,9 +62,10 @@ export async function PATCH(request: Request, context: RouteContext) {
             reviewedAt: new Date(),
           },
         }),
-        prisma.listing.update({
-          where: { id: claim.listingId },
-          data: { ownerId: null },
+        // Only if this claimant is the owner: denying a rival must not evict them
+        prisma.listing.updateMany({
+          where: { id: claim.listingId, ownerId: claim.userId },
+          data: { ownerId: null, featured: false },
         }),
       ]);
       await auditLog({
@@ -161,9 +120,9 @@ export async function DELETE(request: Request, context: RouteContext) {
   if (claim.status === "approved") {
     await prisma.$transaction([
       prisma.claim.delete({ where: { id: claimId } }),
-      prisma.listing.update({
-        where: { id: claim.listingId },
-        data: { ownerId: null },
+      prisma.listing.updateMany({
+        where: { id: claim.listingId, ownerId: claim.userId },
+        data: { ownerId: null, featured: false },
       }),
     ]);
   } else {

@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import Link from "@/components/Link";
 import { prisma } from "@/lib/db";
 import { consumeAuthToken } from "@/lib/tokens";
+import { runPendingApprovals } from "@/lib/approvals";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -24,6 +25,10 @@ export default async function VerifyEmailPage(props: {
         data: { emailVerifiedAt: new Date() },
       });
       verified = true;
+      // Anything waiting on this confirmation can go live now
+      await runPendingApprovals(tokenRow.userId).catch((err) =>
+        console.error("Auto-approval after verification failed:", err)
+      );
     }
   }
 
@@ -38,13 +43,13 @@ export default async function VerifyEmailPage(props: {
           {verified ? (
             <>
               <div className="mt-6 rounded-lg bg-teal-50 p-4 text-sm text-teal-700 dark:bg-teal-500/10 dark:text-teal-400">
-                Thanks — your email address is confirmed.
+                Thanks, your email address is confirmed. Any shop you added or claimed is being approved now.
               </div>
               <Link
-                href="/login"
+                href="/dashboard"
                 className="mt-6 block w-full rounded-lg bg-teal-500 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-600"
               >
-                Sign In
+                Go to Your Dashboard
               </Link>
             </>
           ) : (

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { notifyAdmin } from "@/lib/email";
+import { tryAutoApproveClaim, NEEDS_EMAIL } from "@/lib/approvals";
 
 export async function POST(request: Request) {
   const session = await auth();
@@ -12,7 +13,7 @@ export async function POST(request: Request) {
   try {
     const { listingId, phone, message } = await request.json();
 
-    if (!listingId) {
+    if (!Number.isInteger(listingId)) {
       return NextResponse.json(
         { error: "listingId is required" },
         { status: 400 }
@@ -22,10 +23,16 @@ export async function POST(request: Request) {
     const listing = await prisma.listing.findUnique({
       where: { id: listingId },
     });
-    if (!listing) {
+    if (!listing || listing.status !== "active") {
       return NextResponse.json(
         { error: "Listing not found" },
         { status: 404 }
+      );
+    }
+    if (listing.ownerId) {
+      return NextResponse.json(
+        { error: "This listing already has an owner. If it's your shop, please contact us." },
+        { status: 409 }
       );
     }
 
@@ -53,12 +60,22 @@ export async function POST(request: Request) {
       },
     });
 
-    notifyAdmin(
-      `New claim: ${listing.name}`,
-      `A new claim has been submitted.\n\nShop: ${listing.name}\nUser: ${session.user.name} (${session.user.email})\nPhone: ${phone || "N/A"}\nMessage: ${message || "N/A"}\n\nReview it: https://inklinktattoofinder.com/dashboard/admin/claims`
-    );
+    const result = await tryAutoApproveClaim(claim.id);
+    if (!result.approved && result.reason !== NEEDS_EMAIL) {
+      notifyAdmin(
+        `Claim needs a look: ${listing.name}`,
+        `This claim was held for review.\n\nWhy: ${result.reason}\nShop: ${listing.name}\nUser: ${session.user.name} (${session.user.email})\nPhone: ${claim.phone || "N/A"}\nMessage: ${claim.message || "N/A"}\n\nReview it: https://inklinktattoofinder.com/dashboard/admin/claims`
+      );
+    }
 
-    return NextResponse.json(claim, { status: 201 });
+    return NextResponse.json(
+      {
+        id: claim.id,
+        status: result.approved ? "approved" : "pending",
+        needsEmail: !result.approved && result.reason === NEEDS_EMAIL,
+      },
+      { status: 201 }
+    );
   } catch {
     return NextResponse.json(
       { error: "Something went wrong" },

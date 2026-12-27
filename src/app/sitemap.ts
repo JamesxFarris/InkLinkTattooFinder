@@ -19,12 +19,16 @@ export async function generateSitemaps() {
     const listingChunks = Math.ceil(listingCount / URLS_PER_SITEMAP) || 1;
 
     const comboCount = await prisma.$queryRaw<[{ count: bigint }]>`
-      SELECT COUNT(DISTINCT CONCAT(l."cityId", '-', lc."categoryId")) AS count
+      SELECT COUNT(*) AS count FROM (
+      SELECT l."cityId", lc."categoryId"
       FROM "ListingCategory" lc
       JOIN "Listing" l ON l.id = lc."listingId"
       JOIN "City" c ON c.id = l."cityId"
       WHERE l.status = 'active'
         AND (SELECT COUNT(*) FROM "Listing" l2 WHERE l2."cityId" = c.id AND l2.status = 'active') >= ${CITY_PAGE_MIN_LISTINGS}
+      GROUP BY l."cityId", lc."categoryId"
+      HAVING COUNT(*) >= ${STYLE_PAGE_MIN_LISTINGS}
+      ) combos
     `;
     const totalCombos = Number(comboCount[0]?.count ?? 0);
     const comboChunks = Math.ceil(totalCombos / URLS_PER_SITEMAP) || 1;
@@ -54,18 +58,18 @@ async function buildSitemap(props: { id: Promise<string> }): Promise<MetadataRou
   // ID 0: static pages + states + qualifying cities + categories
   if (id === 0) {
     const staticPages: MetadataRoute.Sitemap = [
-      { url: baseUrl, lastModified: new Date(), changeFrequency: "daily", priority: 1 },
-      { url: `${baseUrl}/tattoo-shops`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 },
-      { url: `${baseUrl}/categories`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.8 },
-      { url: `${baseUrl}/styles`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-      { url: `${baseUrl}/about`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
-      { url: `${baseUrl}/contact`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.3 },
-      { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.2 },
-      { url: `${baseUrl}/list-your-shop`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.6 },
-      { url: `${baseUrl}/for-shop-owners`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-      { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.2 },
-      { url: `${baseUrl}/dmca`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.2 },
-      { url: `${baseUrl}/blog`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
+      { url: baseUrl, changeFrequency: "daily", priority: 1 },
+      { url: `${baseUrl}/tattoo-shops`, changeFrequency: "daily", priority: 0.9 },
+      { url: `${baseUrl}/categories`, changeFrequency: "weekly", priority: 0.8 },
+      { url: `${baseUrl}/styles`, changeFrequency: "monthly", priority: 0.8 },
+      { url: `${baseUrl}/about`, changeFrequency: "monthly", priority: 0.3 },
+      { url: `${baseUrl}/contact`, changeFrequency: "monthly", priority: 0.3 },
+      { url: `${baseUrl}/privacy`, changeFrequency: "monthly", priority: 0.2 },
+      { url: `${baseUrl}/list-your-shop`, changeFrequency: "monthly", priority: 0.6 },
+      { url: `${baseUrl}/for-shop-owners`, changeFrequency: "monthly", priority: 0.7 },
+      { url: `${baseUrl}/terms`, changeFrequency: "monthly", priority: 0.2 },
+      { url: `${baseUrl}/dmca`, changeFrequency: "monthly", priority: 0.2 },
+      { url: `${baseUrl}/blog`, changeFrequency: "daily", priority: 0.7 },
     ];
 
     // Blog posts
@@ -83,7 +87,6 @@ async function buildSitemap(props: { id: Promise<string> }): Promise<MetadataRou
     const states = await prisma.state.findMany({ select: { slug: true } });
     const statePages: MetadataRoute.Sitemap = states.map((s) => ({
       url: `${baseUrl}/tattoo-shops/${s.slug}`,
-      lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.8,
     }));
@@ -103,7 +106,6 @@ async function buildSitemap(props: { id: Promise<string> }): Promise<MetadataRou
       .filter((c) => c._count.listings >= CITY_PAGE_MIN_LISTINGS)
       .map((c) => ({
         url: `${baseUrl}/tattoo-shops/${c.state.slug}/${c.slug}`,
-        lastModified: new Date(),
         changeFrequency: "weekly" as const,
         priority: 0.9,
       }));
@@ -111,7 +113,6 @@ async function buildSitemap(props: { id: Promise<string> }): Promise<MetadataRou
     const categories = await prisma.category.findMany({ select: { slug: true } });
     const categoryPages: MetadataRoute.Sitemap = categories.map((c) => ({
       url: `${baseUrl}/categories/${c.slug}`,
-      lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     }));
@@ -190,10 +191,10 @@ async function buildSitemap(props: { id: Promise<string> }): Promise<MetadataRou
     comboCounts.set(key, (comboCounts.get(key) ?? 0) + 1);
   }
   const allCombos: MetadataRoute.Sitemap = [...comboCounts.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
     .filter(([, count]) => count >= STYLE_PAGE_MIN_LISTINGS)
     .map(([key]) => ({
       url: `${baseUrl}/tattoo-shops/${key}`,
-      lastModified: new Date(),
       changeFrequency: "weekly" as const,
       priority: 0.7,
     }));

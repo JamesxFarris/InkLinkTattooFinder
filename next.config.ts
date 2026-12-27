@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
       "terms",
       "dmca",
       "styles",
+      "style-art",
       "login",
       "register",
       "forgot-password",
@@ -73,6 +74,13 @@ const nextConfig: NextConfig = {
     ];
     const notReserved = `(?!${reservedTopLevel.join("|")})[a-z0-9-]+`;
     return [
+      // Old style-filter links: ?style=realism → /style/realism
+      {
+        source: "/tattoo-shops/:state/:city",
+        has: [{ type: "query", key: "style", value: "(?<style>[a-z0-9-]+)" }],
+        destination: "/tattoo-shops/:state/:city/style/:style",
+        permanent: false,
+      },
       // One canonical host. API routes are left alone so webhooks never meet a redirect.
       {
         source: "/:path((?!api/).*)",

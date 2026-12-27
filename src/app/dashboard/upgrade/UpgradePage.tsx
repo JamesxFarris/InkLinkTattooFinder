@@ -12,9 +12,11 @@ const features = [
 export function UpgradePage() {
   const [yearly, setYearly] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   async function handleCheckout() {
     setLoading(true);
+    setError("");
     try {
       const res = await fetch("/api/stripe/checkout", {
         method: "POST",
@@ -25,9 +27,11 @@ export function UpgradePage() {
       if (data.url) {
         window.location.href = data.url;
       } else {
+        setError(data.error || "Checkout didn't start. Please try again.");
         setLoading(false);
       }
     } catch {
+      setError("Checkout didn't start. Please try again.");
       setLoading(false);
     }
   }
@@ -134,7 +138,7 @@ export function UpgradePage() {
             </p>
           )}
           <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-            Maximize your visibility and attract more clients.
+            Appear above free listings and show more of your work.
           </p>
           <button
             onClick={handleCheckout}
@@ -143,6 +147,7 @@ export function UpgradePage() {
           >
             {loading ? "Redirecting..." : "Upgrade to Premium"}
           </button>
+          {error && <p role="alert" className="mt-2 text-sm text-red-600">{error}</p>}
           <ul className="mt-6 space-y-3">
             {features.map((f) => (
               <li key={f.name} className="flex items-center gap-3 text-sm">

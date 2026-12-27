@@ -209,7 +209,7 @@ export default async function OpenGraphImage() {
               }}
             >
               <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#14B8A6", display: "flex" }} />
-              <span style={{ fontSize: "16px", color: "#94A3B8", fontFamily: "system-ui, sans-serif" }}>Read Reviews</span>
+              <span style={{ fontSize: "16px", color: "#94A3B8", fontFamily: "system-ui, sans-serif" }}>Google Ratings</span>
             </div>
             <div
               style={{

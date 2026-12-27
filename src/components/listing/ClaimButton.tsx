@@ -4,6 +4,7 @@ import { useSession } from "next-auth/react";
 import Link from "@/components/Link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { gtagConversion, gtagEvent } from "@/lib/gtag";
 
 type ClaimButtonProps = {
   listingId: number;
@@ -49,10 +50,14 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
           <svg className="h-5 w-5 text-amber-600 dark:text-amber-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
           </svg>
-          <span className="font-semibold text-amber-600 dark:text-amber-400">Claim pending review</span>
+          <span className="font-semibold text-amber-600 dark:text-amber-400">Claim received</span>
         </div>
         <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
-          Your claim is being reviewed by our team.
+          If you haven&apos;t confirmed your email yet, open the link we sent you and
+          your claim will be approved automatically. You can resend it from your{" "}
+          <Link href="/dashboard" className="text-teal-600 hover:underline dark:text-teal-400">
+            dashboard
+          </Link>.
         </p>
       </div>
     );
@@ -80,7 +85,7 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
           Claim this listing to manage your shop&apos;s information.
         </p>
         <Link
-          href={`/register?callbackUrl=/tattoo-shops/${stateSlug}/${citySlug}/${listingSlug}`}
+          href={`/register?callbackUrl=${encodeURIComponent(`/tattoo-shops/${stateSlug}/${citySlug}/${listingSlug}#claim`)}`}
           className="mt-4 inline-block rounded-lg bg-teal-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-600"
         >
           Sign Up to Claim
@@ -108,6 +113,8 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
       return;
     }
 
+    gtagEvent("claim_submit", { listing_id: listingId });
+    gtagConversion("claim_submit");
     setSubmitted(true);
     router.refresh();
   }

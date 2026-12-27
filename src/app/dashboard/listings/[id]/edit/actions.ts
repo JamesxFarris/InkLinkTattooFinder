@@ -7,6 +7,8 @@ import { Prisma } from "@prisma/client";
 import { slugify } from "@/lib/utils";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { revalidateListing } from "@/lib/approvals";
+import { getUserPlanInfo } from "@/lib/premium";
 import { notifyIndexNow, listingChangedUrls } from "@/lib/indexnow";
 import {
   sanitizeString,
@@ -33,6 +35,7 @@ export async function deleteListing(listingId: number): Promise<{ success: boole
 
   const listing = await prisma.listing.findUnique({
     where: { id: listingId },
+    include: { city: { select: { slug: true, state: { select: { slug: true } } } } },
   });
   if (!listing) {
     return { success: false, message: "Listing not found." };
@@ -44,10 +47,17 @@ export async function deleteListing(listingId: number): Promise<{ success: boole
     return { success: false, message: "You are not authorized to delete this listing." };
   }
 
-  await prisma.listing.delete({ where: { id: listingId } });
+  // Owners hide the page rather than erase it, so a mistaken or bad-faith
+  // deletion can be undone. Admins can still delete for good.
+  if (isAdmin) {
+    await prisma.listing.delete({ where: { id: listingId } });
+  } else {
+    await prisma.listing.update({ where: { id: listingId }, data: { status: "inactive" } });
+  }
+  revalidateListing(listing);
   await auditLog({
     userId: parseInt(session.user.id),
-    action: "listing.delete",
+    action: isAdmin ? "listing.delete" : "listing.remove",
     targetType: "listing",
     targetId: listingId,
     details: { name: listing.name },
@@ -133,6 +143,14 @@ export async function updateListing(
       return { success: false, message: "One or more photo URLs are invalid. Please re-upload your photos." };
     }
 
+    // Same rules the form shows, enforced here as well
+    const planInfo = await getUserPlanInfo(listing.ownerId ?? parseInt(session.user.id));
+    const isPremium = planInfo.isPremium || listing.featured || isAdmin;
+    const currentPhotos = Array.isArray(listing.photos) ? listing.photos.length : 0;
+    if (!isAdmin && photos.length > Math.max(planInfo.photoLimit, currentPhotos)) {
+      return { success: false, message: `Your plan allows up to ${planInfo.photoLimit} photos.` };
+    }
+
     // Parse services JSON
     const servicesJsonRaw = formData.get("servicesJson") as string | null;
     let services: string[] = [];
@@ -215,8 +233,7 @@ export async function updateListing(
           photos: photos.length > 0 ? photos : Prisma.JsonNull,
           artists: artists.length > 0 ? (artists as unknown as Prisma.InputJsonValue) : Prisma.JsonNull,
           services: services.length > 0 ? (services as unknown as Prisma.InputJsonValue) : Prisma.JsonNull,
-          ctaLabel: ctaLabel?.trim() || null,
-          ctaUrl: ctaUrl?.trim() || null,
+          ...(isPremium ? { ctaLabel: ctaLabel?.trim() || null, ctaUrl: ctaUrl?.trim() || null } : {}),
           // status is NOT changed (edits stay live if active, stay pending if pending)
         },
       });
@@ -239,7 +256,7 @@ export async function updateListing(
     });
 
     revalidatePath("/dashboard");
-    revalidatePath(`/tattoo-shops/${listing.city.state.slug}/${listing.city.slug}/${listing.slug}`);
+    revalidateListing(listing);
 
     // Notify search engines about the updated content
     if (listing.status === "active") {

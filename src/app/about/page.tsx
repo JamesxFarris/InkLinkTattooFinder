@@ -213,7 +213,7 @@ export default async function AboutPage() {
                 <p>
                   Whether you&apos;re planning a sleeve or getting your first small
                   piece, InkLink gives you the tools to compare artists by style,
-                  read real reviews, check pricing, and find someone whose work
+                  see Google ratings, check pricing, and find someone whose work
                   speaks to you —{" "}
                   <strong className="text-stone-900 dark:text-stone-200">
                     regardless of your location
@@ -264,7 +264,7 @@ export default async function AboutPage() {
               Own a Tattoo Shop?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-stone-400">
-              Get your shop in front of thousands of people searching for their
+              Get your shop in front of people searching for their
               next tattoo artist. Listing on InkLink is fast, easy, and helps new
               clients find you.
             </p>

@@ -64,8 +64,9 @@ export default function TermsPage() {
           discover tattoo shops and artists across the United States. Our
           services include browsable shop listings, business listing claims for
           shop owners, user-submitted shop information, a contact form, and
-          photo uploads. We do not process payments, sell products, or
-          facilitate transactions between users and tattoo shops.
+          photo uploads. Shop owners can buy an optional Premium
+          subscription, which is billed through Stripe. We do not take
+          bookings or handle payments between users and tattoo shops.
         </p>
 
         {/* 3. Account Registration and Responsibilities */}

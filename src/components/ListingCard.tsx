@@ -2,7 +2,7 @@ import Link from "@/components/Link";
 import { Badge } from "./ui/Badge";
 import { ImageCarousel } from "./ui/ImageCarousel";
 import { listingUrl, formatPhone } from "@/lib/utils";
-import { isOpenNow } from "@/lib/hours";
+import { OpenStatus } from "./OpenStatus";
 import type { ListingWithRelations } from "@/types";
 
 export function ListingCard({ listing }: { listing: ListingWithRelations }) {
@@ -10,7 +10,6 @@ export function ListingCard({ listing }: { listing: ListingWithRelations }) {
   const photos = listing.photos as string[] | null;
   const hasPhotos = photos && photos.length >= 1;
   const hours = listing.hours as Record<string, string> | null;
-  const openStatus = hours ? isOpenNow(hours, listing.state.abbreviation) : null;
 
   if (!hasPhotos) {
     return <NoPhotoCard listing={listing} categoryNames={categoryNames} />;
@@ -37,13 +36,13 @@ export function ListingCard({ listing }: { listing: ListingWithRelations }) {
           </span>
         )}
 
-        {/* Verified badge — icon-only on small screens */}
+        {/* Claimed badge — icon-only on small screens */}
         {listing.ownerId && (
           <span className="absolute top-3 right-2 flex items-center gap-1 rounded-full bg-teal-600 p-1.5 text-xs font-semibold text-white shadow-lg sm:right-3 sm:px-2.5 sm:py-1">
             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span className="hidden sm:inline">Verified</span>
+            <span className="sr-only sm:not-sr-only">Claimed</span>
           </span>
         )}
 
@@ -63,11 +62,13 @@ export function ListingCard({ listing }: { listing: ListingWithRelations }) {
         )}
 
         {/* Open Now badge */}
-        {openStatus?.label && (
-          <span className={`absolute bottom-3 right-3 rounded-full px-2.5 py-1 text-xs font-semibold shadow-lg ${openStatus.open ? "bg-green-500 text-white" : "bg-stone-400 text-white"}`}>
-            {openStatus.label}
-          </span>
-        )}
+        <OpenStatus
+          hours={hours}
+          state={listing.state.abbreviation}
+          className="absolute bottom-3 right-3 rounded-full px-2.5 py-1 text-xs font-semibold text-white shadow-lg"
+          openClass="bg-green-600"
+          closedClass="bg-stone-500"
+        />
       </div>
 
       <CardContent listing={listing} categoryNames={categoryNames} />
@@ -83,7 +84,6 @@ function NoPhotoCard({
   categoryNames: string[];
 }) {
   const hours = listing.hours as Record<string, string> | null;
-  const openStatus = hours ? isOpenNow(hours, listing.state.abbreviation) : null;
 
   return (
     <Link
@@ -105,7 +105,7 @@ function NoPhotoCard({
             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span className="hidden sm:inline">Verified</span>
+            <span className="sr-only sm:not-sr-only">Claimed</span>
           </span>
         )}
         {listing.googleRating ? (
@@ -119,11 +119,13 @@ function NoPhotoCard({
         ) : null}
 
         {/* Open Now badge */}
-        {openStatus?.label && (
-          <span className={`absolute bottom-3 right-3 rounded-full px-2.5 py-1 text-xs font-semibold shadow-lg ${openStatus.open ? "bg-green-500 text-white" : "bg-stone-400 text-white"}`}>
-            {openStatus.label}
-          </span>
-        )}
+        <OpenStatus
+          hours={hours}
+          state={listing.state.abbreviation}
+          className="absolute bottom-3 right-3 rounded-full px-2.5 py-1 text-xs font-semibold text-white shadow-lg"
+          openClass="bg-green-600"
+          closedClass="bg-stone-500"
+        />
       </div>
 
       {/* Content */}
@@ -150,9 +152,6 @@ function NoPhotoCard({
         )}
 
         {/* Contact info */}
-        {!listing.phone && !listing.website && !listing.facebookUrl && !listing.instagramUrl && (
-          <p className="mt-3 text-sm text-stone-400 dark:text-stone-500">No website or socials found</p>
-        )}
         {(listing.phone || listing.website || listing.facebookUrl || listing.instagramUrl) && (
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-stone-500 dark:text-stone-400">
             {listing.phone && (

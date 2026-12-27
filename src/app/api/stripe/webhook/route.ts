@@ -12,6 +12,15 @@ function getSubscriptionPeriodEnd(subscription: Stripe.Subscription): Date | nul
   return null;
 }
 
+/** Late events about an old subscription must not touch the one that replaced it. */
+async function isCurrentSubscription(userId: number, subscriptionId: string): Promise<boolean> {
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { stripeSubscriptionId: true },
+  });
+  return !!user && (!user.stripeSubscriptionId || user.stripeSubscriptionId === subscriptionId);
+}
+
 export async function POST(req: NextRequest) {
   const body = await req.text();
   const signature = req.headers.get("stripe-signature");
@@ -75,6 +84,8 @@ export async function POST(req: NextRequest) {
       const userId = parseInt(subscription.metadata.userId);
       if (!userId) break;
 
+      if (!(await isCurrentSubscription(userId, subscription.id))) break;
+
       const periodEnd = getSubscriptionPeriodEnd(subscription);
 
       if (subscription.status === "active" || subscription.status === "trialing") {
@@ -98,6 +109,7 @@ export async function POST(req: NextRequest) {
       const subscription = event.data.object as Stripe.Subscription;
       const userId = parseInt(subscription.metadata.userId);
       if (!userId) break;
+      if (!(await isCurrentSubscription(userId, subscription.id))) break;
 
       await prisma.user.update({
         where: { id: userId },

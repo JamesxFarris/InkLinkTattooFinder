@@ -15,7 +15,7 @@ export function Footer() {
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-stone-400">
               Find the best tattoo artists and shops near you. Browse by style,
-              city, and read reviews to find your perfect artist.
+              city, and compare Google ratings to find your perfect artist.
             </p>
           </div>
 

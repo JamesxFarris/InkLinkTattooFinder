@@ -34,43 +34,33 @@ type DayState = {
   closed: boolean;
   open: string;
   close: string;
+  /** Hours the two dropdowns can't show (split shifts, 24 hours), kept as they are */
+  raw?: string;
 };
 
-function parseHoursString(value: string): { closed: boolean; open: string; close: string } {
+function parseHoursString(value: string): Omit<DayState, "day"> {
   if (!value || value.toLowerCase() === "closed") {
     return { closed: true, open: "9:00 AM", close: "5:00 PM" };
   }
-  const parts = value.split(" - ");
-  if (parts.length === 2) {
-    const open = parts[0].trim();
-    const close = parts[1].trim();
-    // Only use parsed values if they exist in our options
-    return {
-      closed: false,
-      open: TIME_OPTIONS.includes(open) ? open : "9:00 AM",
-      close: TIME_OPTIONS.includes(close) ? close : "5:00 PM",
-    };
+  const [open, close, ...rest] = value.split(/\s*[-–]\s*/);
+  if (rest.length === 0 && TIME_OPTIONS.includes(open) && TIME_OPTIONS.includes(close)) {
+    return { closed: false, open, close };
   }
-  return { closed: false, open: "9:00 AM", close: "5:00 PM" };
+  return { closed: false, open: "9:00 AM", close: "5:00 PM", raw: value };
 }
 
 function buildInitialState(existing?: Record<string, string> | null): DayState[] {
   return DAYS.map((day) => {
     const value = existing?.[day];
     const parsed = parseHoursString(value ?? "");
-    return {
-      day,
-      closed: value === undefined ? true : parsed.closed,
-      open: parsed.open,
-      close: parsed.close,
-    };
+    return { day, ...parsed };
   });
 }
 
 function serialize(days: DayState[]): string {
   const obj: Record<string, string> = {};
   for (const d of days) {
-    obj[d.day] = d.closed ? "closed" : `${d.open} - ${d.close}`;
+    obj[d.day] = d.closed ? "closed" : (d.raw ?? `${d.open} - ${d.close}`);
   }
   return JSON.stringify(obj);
 }
@@ -82,7 +72,11 @@ export function HoursEditor({
 }) {
   const [days, setDays] = useState<DayState[]>(() => buildInitialState(existingHours));
 
+  // Until someone fills these in, "no hours given" must not turn into "always closed"
+  const [known, setKnown] = useState(!!existingHours);
+
   const update = useCallback((index: number, patch: Partial<DayState>) => {
+    setKnown(true);
     setDays((prev) => prev.map((d, i) => (i === index ? { ...d, ...patch } : d)));
   }, []);
 
@@ -107,7 +101,19 @@ export function HoursEditor({
             Closed
           </label>
 
-          {!d.closed && (
+          {!d.closed && d.raw && (
+            <>
+              <span className="text-sm text-stone-700 dark:text-stone-300">{d.raw}</span>
+              <button
+                type="button"
+                onClick={() => update(i, { raw: undefined })}
+                className="text-sm font-medium text-teal-600 hover:underline"
+              >
+                Change
+              </button>
+            </>
+          )}
+          {!d.closed && !d.raw && (
             <>
               <select
                 value={d.open}
@@ -137,7 +143,7 @@ export function HoursEditor({
         </div>
       ))}
 
-      <input type="hidden" name="hours" value={serialize(days)} />
+      <input type="hidden" name="hours" value={known ? serialize(days) : ""} />
     </div>
   );
 }

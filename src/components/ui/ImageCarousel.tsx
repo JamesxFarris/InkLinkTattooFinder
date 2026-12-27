@@ -16,7 +16,6 @@ export function ImageCarousel({
   const images = useMemo(() => rawImages.map(ensureHttps), [rawImages]);
   const [current, setCurrent] = useState(0);
   const touchStart = useRef(0);
-  const touchEnd = useRef(0);
 
   const prev = useCallback(
     (e: React.MouseEvent) => {
@@ -40,13 +39,9 @@ export function ImageCarousel({
     touchStart.current = e.targetTouches[0].clientX;
   }
 
-  function onTouchMove(e: React.TouchEvent) {
-    touchEnd.current = e.targetTouches[0].clientX;
-  }
-
   function onTouchEnd(e: React.TouchEvent) {
-    const diff = touchStart.current - touchEnd.current;
-    if (Math.abs(diff) > 50) {
+    const diff = touchStart.current - e.changedTouches[0].clientX;
+    if (images.length > 1 && Math.abs(diff) > 50) {
       e.preventDefault();
       if (diff > 0) {
         setCurrent((c) => (c === images.length - 1 ? 0 : c + 1));
@@ -62,7 +57,6 @@ export function ImageCarousel({
     <div
       className={`group/carousel relative h-full w-full bg-stone-100 dark:bg-stone-800 ${className}`}
       onTouchStart={onTouchStart}
-      onTouchMove={onTouchMove}
       onTouchEnd={onTouchEnd}
     >
       <Image
@@ -79,7 +73,7 @@ export function ImageCarousel({
         <>
           <button
             onClick={prev}
-            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 opacity-0 shadow transition-opacity group-hover/carousel:opacity-100 dark:bg-stone-800/80"
+            className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 opacity-0 shadow transition-opacity focus-visible:opacity-100 group-hover/carousel:opacity-100 dark:bg-stone-800/80"
             aria-label="Previous photo"
           >
             <svg className="h-4 w-4 text-stone-700 dark:text-stone-200" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -88,7 +82,7 @@ export function ImageCarousel({
           </button>
           <button
             onClick={next}
-            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 opacity-0 shadow transition-opacity group-hover/carousel:opacity-100 dark:bg-stone-800/80"
+            className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/80 p-1 opacity-0 shadow transition-opacity focus-visible:opacity-100 group-hover/carousel:opacity-100 dark:bg-stone-800/80"
             aria-label="Next photo"
           >
             <svg className="h-4 w-4 text-stone-700 dark:text-stone-200" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">

@@ -23,16 +23,17 @@ import {
   getCityStats,
   getCategoriesForCity,
   getCitiesByState,
+  toCardListing,
 } from "@/lib/queries";
 import { cityPageMeta, fullMeta } from "@/lib/seo";
 import { CITY_PAGE_MIN_LISTINGS } from "@/lib/utils";
 import { CITY_INTROS } from "@/lib/city-intros";
 import type { Metadata } from "next";
 
-type Props = {
-  params: Promise<{ state: string; city: string }>;
-  searchParams: Promise<{ style?: string }>;
-};
+// Built on first visit, then cached for an hour
+export const generateStaticParams = () => [];
+
+type Props = { params: Promise<{ state: string; city: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { state: stateSlug, city: citySlug } = await params;
@@ -52,14 +53,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return fullMeta({ ...meta, url: `/tattoo-shops/${stateSlug}/${citySlug}` });
 }
 
-export default async function CityPillarPage({ params, searchParams }: Props) {
+export default async function CityPillarPage({ params }: Props) {
   const { state: stateSlug, city: citySlug } = await params;
-  const { style } = await searchParams;
-
-  // Redirect ?style= to dedicated /style/ route
-  if (style) {
-    redirect(`/tattoo-shops/${stateSlug}/${citySlug}/style/${style}`);
-  }
 
   const city = await getCityBySlug(citySlug, stateSlug);
   if (!city) notFound();
@@ -80,7 +75,7 @@ export default async function CityPillarPage({ params, searchParams }: Props) {
   ]);
 
   const featured = listings.filter((l) => l.featured);
-  const regular = listings.filter((l) => !l.featured);
+  const regular = listings.filter((l) => !l.featured).map(toCardListing);
 
   const styleNames = categories.map((c) => c.name);
   const uniqueStyleCount = categories.length;
@@ -187,13 +182,13 @@ export default async function CityPillarPage({ params, searchParams }: Props) {
         </div>
       )}
 
-      {/* Verified legend */}
+      {/* Claimed legend */}
       {listings.some((l) => l.ownerId) && (
         <div className="mt-8 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
           <svg className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
-          <span>= Owner Verified</span>
+          <span>= Claimed by the owner</span>
         </div>
       )}
 
@@ -212,18 +207,20 @@ export default async function CityPillarPage({ params, searchParams }: Props) {
       )}
 
       {/* All Listings with search */}
-      <section className="mt-10">
-        {featured.length > 0 && regular.length > 0 && (
-          <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-100">
-            All Shops
-          </h2>
-        )}
-        <ListingSearch
-          listings={regular.length > 0 ? regular : listings}
-          placeholder={`Search shops in ${city.name}...`}
-          emptyMessage={`No tattoo shops found in ${city.name} yet. Check back soon!`}
-        />
-      </section>
+      {regular.length > 0 && (
+        <section className="mt-10">
+          {featured.length > 0 && (
+            <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-100">
+              All Shops
+            </h2>
+          )}
+          <ListingSearch
+            listings={regular}
+            placeholder={`Search shops in ${city.name}...`}
+            emptyMessage={`No tattoo shops found in ${city.name} yet. Check back soon!`}
+          />
+        </section>
+      )}
 
       {/* FAQ */}
       <div className="mt-16">

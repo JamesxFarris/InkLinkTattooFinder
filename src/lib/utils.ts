@@ -89,7 +89,7 @@ export function isOptimizableImage(url: string): boolean {
 
 export const SITE_NAME = "InkLink Tattoo Finder";
 export const SITE_DESCRIPTION =
-  "Find the best tattoo artists and shops near you. Browse by style, city, and read reviews.";
+  "Find the best tattoo artists and shops near you. Browse by style, city, and compare Google ratings.";
 export const ITEMS_PER_PAGE = 12;
 
 /** Minimum active listings for a city to get its own dedicated page.
@@ -99,3 +99,20 @@ export const CITY_PAGE_MIN_LISTINGS = 10;
 /** Minimum matching listings for a city+style page to be indexed and sitemapped.
  *  Pages below this are still reachable (noindex, follow) but don't spend crawl budget. */
 export const STYLE_PAGE_MIN_LISTINGS = 3;
+
+/** The street part of an address that may already end in "Austin, TX 78704, USA". */
+export function streetAddress(
+  address: string | null | undefined,
+  city: string,
+  stateAbbr: string
+): string | null {
+  if (!address) return null;
+  const escaped = city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const tail = new RegExp(`(^|,)\\s*${escaped}\\s*,?\\s*${stateAbbr}\\b.*$`, "i");
+  return address.replace(tail, "").trim().replace(/,$/, "") || null;
+}
+
+/** Only allow redirects to our own pages, never to another site. */
+export function safeCallbackUrl(url: string | null): string {
+  return url && /^\/(?![/\\])/.test(url) ? url : "/dashboard";
+}

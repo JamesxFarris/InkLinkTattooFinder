@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import Link from "@/components/Link";
 import { CityCard } from "./CityCard";
 import { ListingCard } from "./ListingCard";
+import { listingUrl } from "@/lib/utils";
 import type { CityWithCount, ListingWithRelations } from "@/types";
 
 type SortMode = "alpha" | "shops-desc" | "shops-asc";
@@ -26,6 +27,20 @@ export function StatePageClient({
   const [expandedCities, setExpandedCities] = useState<Set<number>>(
     new Set()
   );
+
+  // Small-city URLs land here as #city-<slug>: open that city and scroll to it
+  useEffect(() => {
+    const openFromHash = () => {
+      const slug = window.location.hash.replace(/^#city-/, "");
+      const city = smallCities.find((c) => c.slug === slug);
+      if (!city) return;
+      setExpandedCities((prev) => new Set(prev).add(city.id));
+      document.getElementById(`city-${slug}`)?.scrollIntoView({ block: "start" });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [smallCities]);
 
   const q = search.toLowerCase().trim();
 
@@ -271,7 +286,7 @@ export function StatePageClient({
                   id={anchorId}
                   className="scroll-mt-24"
                 >
-                  <div className="flex w-full items-center justify-between transition-colors hover:bg-stone-50 dark:hover:bg-stone-800/60">
+                  <div id={`city-${city.slug}`} className="flex w-full scroll-mt-24 items-center justify-between transition-colors hover:bg-stone-50 dark:hover:bg-stone-800/60">
                     <div className="flex flex-1 items-center gap-3 px-4 py-3">
                       <button
                         onClick={() => toggleCity(city.id)}
@@ -285,6 +300,7 @@ export function StatePageClient({
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
+                          aria-hidden="true"
                         >
                           <path
                             strokeLinecap="round"
@@ -293,19 +309,29 @@ export function StatePageClient({
                             d="M9 5l7 7-7 7"
                           />
                         </svg>
+                        <span className="font-medium text-stone-800 hover:text-teal-600 dark:text-stone-200 dark:hover:text-teal-400">
+                          {city.name}
+                        </span>
                       </button>
-                      <Link
-                        href={`/tattoo-shops/${city.state.slug}/${city.slug}`}
-                        className="font-medium text-stone-800 hover:text-teal-600 hover:underline dark:text-stone-200 dark:hover:text-teal-400"
-                      >
-                        {city.name}
-                      </Link>
                     </div>
                     <span className="px-4 text-sm text-stone-500 dark:text-stone-400">
                       {listings.length}{" "}
                       {listings.length === 1 ? "shop" : "shops"}
                     </span>
                   </div>
+                  {/* Plain links while closed, so every shop can be reached and crawled */}
+                  {!expanded && (
+                    <p className="px-4 pb-3 pl-11 text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+                      {listings.map((listing, i) => (
+                        <span key={listing.id}>
+                          {i > 0 && " · "}
+                          <Link href={listingUrl(listing)} className="hover:text-teal-600 hover:underline">
+                            {listing.name}
+                          </Link>
+                        </span>
+                      ))}
+                    </p>
+                  )}
                   {expanded && listings.length > 0 && (
                     <div className="border-t border-stone-100 bg-stone-50/50 px-4 py-4 dark:border-stone-800 dark:bg-stone-900/30">
                       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

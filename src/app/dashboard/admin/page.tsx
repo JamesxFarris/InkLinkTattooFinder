@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 import Link from "@/components/Link";
+import { AutoApproveButton } from "./AutoApproveButton";
 import type { Metadata } from "next";
 import { AdminListingRow } from "./AdminListingRow";
 
@@ -65,6 +66,7 @@ export default async function AdminPage({
       <h1 className="mb-6 font-display text-2xl font-bold text-stone-900 dark:text-stone-100">
         Review Listings
       </h1>
+      <AutoApproveButton />
 
       {/* Pending count banner */}
       {pendingCount > 0 && filter !== "pending" && (

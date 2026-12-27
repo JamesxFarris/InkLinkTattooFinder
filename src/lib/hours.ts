@@ -78,7 +78,7 @@ function getLocalTime(timeZone: string): { day: number; hours: number; minutes: 
   let minutes = 0;
   let weekday = "";
   for (const p of parts) {
-    if (p.type === "hour") hours = parseInt(p.value);
+    if (p.type === "hour") hours = parseInt(p.value) % 24; // midnight can be "24"
     if (p.type === "minute") minutes = parseInt(p.value);
     if (p.type === "weekday") weekday = p.value;
   }
@@ -87,16 +87,33 @@ function getLocalTime(timeZone: string): { day: number; hours: number; minutes: 
   return { day: dayMap[weekday] ?? 0, hours, minutes };
 }
 
-function parseTime(str: string): { hours: number; minutes: number } | null {
-  // Matches "9:00 AM", "10:30 PM", "9AM", etc.
-  const match = str.trim().match(/^(\d{1,2}):?(\d{2})?\s*(am|pm)$/i);
-  if (!match) return null;
-  let hours = parseInt(match[1]);
-  const minutes = match[2] ? parseInt(match[2]) : 0;
-  const period = match[3].toLowerCase();
-  if (period === "pm" && hours !== 12) hours += 12;
-  if (period === "am" && hours === 12) hours = 0;
-  return { hours, minutes };
+function parseTime(str: string, fallbackPeriod?: string): number | null {
+  // Matches "9:00 AM", "10:30 PM", "9AM", and "1:00" when the period is implied
+  const match = str.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);
+  const period = (match?.[3] ?? fallbackPeriod)?.toLowerCase();
+  if (!match || !period) return null;
+  let hours = parseInt(match[1]) % 12;
+  if (period === "pm") hours += 12;
+  return hours * 60 + (match[2] ? parseInt(match[2]) : 0);
+}
+
+/**
+ * Opening periods for one day, in minutes since midnight. Handles split shifts
+ * ("10:00 AM - 2:00 PM, 3:00 PM - 7:00 PM") and "Open 24 hours". A close at or
+ * before the open means it runs past midnight. Null means unreadable.
+ */
+export function parseDayHours(value: string): { open: number; close: number }[] | null {
+  const text = value.trim();
+  if (!text || /^closed$/i.test(text)) return [];
+  if (/24 hours/i.test(text)) return [{ open: 0, close: 1440 }];
+  const periods = text.split(",").map((range) => {
+    const [from, to, extra] = range.split(/\s*[-–—]\s*/);
+    if (!from || !to || extra) return null;
+    const close = parseTime(to);
+    const open = parseTime(from, to.match(/(am|pm)\s*$/i)?.[1]);
+    return open === null || close === null ? null : { open, close };
+  });
+  return periods.every((p) => p !== null) ? periods : null;
 }
 
 export function isOpenNow(
@@ -110,30 +127,15 @@ export function isOpenNow(
     : "America/New_York";
 
   const local = getLocalTime(timeZone);
-  const dayName = DAY_NAMES[local.day];
-  const todayHours = hours[dayName];
+  const now = local.hours * 60 + local.minutes;
+  const today = parseDayHours(hours[DAY_NAMES[local.day]] ?? "");
+  const yesterday = parseDayHours(hours[DAY_NAMES[(local.day + 6) % 7]] ?? "");
 
-  if (!todayHours || todayHours.toLowerCase() === "closed") {
-    return { open: false, label: "Closed" };
-  }
-
-  // Parse "9:00 AM - 5:00 PM" format
-  const parts = todayHours.split(/\s*[-–]\s*/);
-  if (parts.length !== 2) return { open: false, label: "" };
-
-  const open = parseTime(parts[0]);
-  const close = parseTime(parts[1]);
-  if (!open || !close) return { open: false, label: "" };
-
-  const nowMinutes = local.hours * 60 + local.minutes;
-  const openMinutes = open.hours * 60 + open.minutes;
-  const closeMinutes = close.hours * 60 + close.minutes;
-
-  // Handle overnight hours (e.g. 10 PM - 2 AM)
   const isOpen =
-    closeMinutes > openMinutes
-      ? nowMinutes >= openMinutes && nowMinutes < closeMinutes
-      : nowMinutes >= openMinutes || nowMinutes < closeMinutes;
+    (today ?? []).some(({ open, close }) => now >= open && (close <= open || now < close)) ||
+    // Last night's hours can run past midnight into today
+    (yesterday ?? []).some(({ open, close }) => close <= open && now < close);
 
-  return { open: isOpen, label: isOpen ? "Open Now" : "Closed" };
+  if (isOpen) return { open: true, label: "Open Now" };
+  return { open: false, label: today ? "Closed" : "" };
 }

@@ -9,24 +9,31 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const body = await req.json();
+  // The price always comes from our own settings, never from the browser
+  const body = await req.json().catch(() => ({}));
   const priceId =
-    body.priceId ||
-    (body.yearly === false
+    body.yearly === false
       ? process.env.STRIPE_PRICE_MONTHLY
-      : process.env.STRIPE_PRICE_YEARLY);
+      : process.env.STRIPE_PRICE_YEARLY;
   if (!priceId) {
-    return NextResponse.json({ error: "Missing priceId" }, { status: 400 });
+    return NextResponse.json({ error: "Checkout isn't available right now." }, { status: 503 });
   }
 
   const userId = parseInt(session.user.id);
   const user = await prisma.user.findUnique({
     where: { id: userId },
-    select: { email: true, stripeCustomerId: true },
+    select: { email: true, stripeCustomerId: true, stripeSubscriptionId: true },
   });
 
   if (!user) {
     return NextResponse.json({ error: "User not found" }, { status: 404 });
+  }
+
+  if (user.stripeSubscriptionId) {
+    return NextResponse.json(
+      { error: "You already have a subscription. Use Manage Subscription to change it." },
+      { status: 409 }
+    );
   }
 
   // Look up or create Stripe Customer
