@@ -58,7 +58,7 @@ export default async function CategoryPage({ params }: Props) {
 
       <div className="flex items-center gap-3">
         <CategoryIcon slug={category.slug} className="h-16 w-16" />
-        <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+        <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
           {category.name} Tattoo Artists
         </h1>
       </div>

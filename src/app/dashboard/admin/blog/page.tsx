@@ -31,7 +31,7 @@ export default async function AdminBlogPage() {
         </h1>
         <Link
           href="/dashboard/admin/blog/new"
-          className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-700"
+          className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-800"
         >
           New Post
         </Link>
@@ -57,7 +57,7 @@ export default async function AdminBlogPage() {
         <div className="rounded-xl border border-stone-200 bg-stone-50 p-12 text-center dark:border-stone-800 dark:bg-stone-900">
           <p className="text-stone-500 dark:text-stone-400">
             No blog posts yet.{" "}
-            <Link href="/dashboard/admin/blog/new" className="text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300">
+            <Link href="/dashboard/admin/blog/new" className="text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300">
               Create your first post
             </Link>
           </p>

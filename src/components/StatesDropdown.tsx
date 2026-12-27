@@ -28,7 +28,7 @@ export function StatesDropdown({ states }: { states: StateItem[] }) {
     <div className="relative" ref={ref}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 text-sm font-medium text-stone-500 transition-colors hover:text-teal-500 dark:text-stone-400 dark:hover:text-teal-400"
+        className="flex items-center gap-1 text-sm font-medium text-stone-500 transition-colors hover:text-teal-700 dark:text-stone-400 dark:hover:text-teal-400"
         aria-expanded={open}
         aria-haspopup="true"
       >

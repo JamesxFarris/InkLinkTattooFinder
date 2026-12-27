@@ -36,7 +36,7 @@ export default async function CategoriesPage() {
       })))} />
       <Breadcrumbs items={[{ label: "Styles & Categories" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Tattoo Styles & Categories
       </h1>
       <p className="mt-2 text-stone-600 dark:text-stone-400">
@@ -49,7 +49,7 @@ export default async function CategoriesPage() {
         <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-100">
           Tattoo Styles
         </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {shopStyles.map((category) => (
             <CategoryCard
               key={category.id}
@@ -66,7 +66,7 @@ export default async function CategoriesPage() {
           <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-100">
             Additional Services
           </h2>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {additionalServices.map((category) => (
               <CategoryCard
                 key={category.id}

@@ -26,7 +26,7 @@ export default function DmcaPage() {
       />
       <Breadcrumbs items={[{ label: "DMCA / Takedown Request" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         DMCA / Takedown Request
       </h1>
 
@@ -92,7 +92,7 @@ export default function DmcaPage() {
         Or email us directly at{" "}
         <a
           href="mailto:inklinktattoofinder@gmail.com"
-          className="text-teal-500 hover:underline"
+          className="text-teal-700 hover:underline"
         >
           inklinktattoofinder@gmail.com
         </a>

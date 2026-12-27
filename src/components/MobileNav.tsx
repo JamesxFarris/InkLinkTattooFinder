@@ -51,8 +51,8 @@ export function MobileNav() {
       {/* Drawer */}
       <div
         inert={!open}
-        className={`fixed top-0 right-0 z-50 h-full w-72 bg-white shadow-2xl transition-transform duration-300 dark:bg-stone-900 ${
-          open ? "translate-x-0" : "translate-x-full"
+        className={`fixed top-0 right-0 z-50 h-full w-72 bg-white transition-transform duration-300 dark:bg-stone-900 ${
+          open ? "translate-x-0 shadow-2xl" : "translate-x-full"
         }`}
       >
         {/* Close button */}
@@ -107,14 +107,14 @@ export function MobileNav() {
           <Link
             href="/list-your-shop"
             onClick={() => setOpen(false)}
-            className="mt-3 rounded-full bg-teal-500 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-600"
+            className="mt-3 rounded-full bg-teal-700 px-5 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-800"
           >
             List Your Shop
           </Link>
           <Link
             href="/for-shop-owners"
             onClick={() => setOpen(false)}
-            className="mt-2 rounded-full border border-teal-500 px-5 py-3 text-center text-sm font-semibold text-teal-600 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-500/10"
+            className="mt-2 rounded-full border border-teal-500 px-5 py-3 text-center text-sm font-semibold text-teal-700 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-500/10"
           >
             Claim Your Shop
           </Link>

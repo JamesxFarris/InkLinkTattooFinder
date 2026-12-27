@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/components/JsonLd";
 import { prisma } from "@/lib/db";
@@ -106,30 +107,14 @@ export default async function AboutPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-stone-950">
-        {/* Decorative background pattern */}
-        <div className="absolute inset-0 opacity-[0.03]" aria-hidden="true">
-          <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
-        </div>
-        {/* Teal glow */}
-        <div
-          className="absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-[800px] rounded-full bg-teal-500/10 blur-3xl"
-          aria-hidden="true"
-        />
 
         <div className="relative mx-auto max-w-4xl px-4 pb-20 pt-12 sm:px-6 sm:pb-28 sm:pt-16 lg:px-8">
-          <Breadcrumbs items={[{ label: "About" }]} />
+          <Breadcrumbs items={[{ label: "About" }]} onDark />
 
           <div className="mt-4 text-center">
             <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Finding Great Ink,{" "}
-              <span className="text-teal-400">Made Simple</span>
+              Made Simple
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-stone-300">
               We built InkLink because finding a quality tattoo artist shouldn&apos;t
@@ -162,34 +147,10 @@ export default async function AboutPage() {
           <div className="mx-auto grid max-w-5xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
             {/* Illustration */}
             <div className="flex justify-center" aria-hidden="true">
-              <div className="relative">
-                <div className="absolute -inset-4 rounded-2xl bg-teal-500/10 blur-2xl" />
-                <div className="relative rounded-2xl border border-stone-200 bg-white p-8 shadow-lg dark:border-stone-700 dark:bg-stone-800">
-                  <svg viewBox="0 0 200 200" className="h-48 w-48 sm:h-56 sm:w-56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    {/* US map outline (simplified) */}
-                    <rect x="20" y="50" width="160" height="100" rx="12" className="stroke-stone-300 dark:stroke-stone-600" strokeWidth="1.5" strokeDasharray="4 4" />
-                    {/* Location pins */}
-                    <circle cx="55" cy="85" r="6" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" />
-                    <circle cx="55" cy="85" r="2" className="fill-teal-500" />
-                    <circle cx="130" cy="75" r="6" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" />
-                    <circle cx="130" cy="75" r="2" className="fill-teal-500" />
-                    <circle cx="90" cy="115" r="6" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" />
-                    <circle cx="90" cy="115" r="2" className="fill-teal-500" />
-                    <circle cx="155" cy="105" r="6" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" />
-                    <circle cx="155" cy="105" r="2" className="fill-teal-500" />
-                    <circle cx="45" cy="125" r="6" className="fill-teal-500/20 stroke-teal-500" strokeWidth="1.5" />
-                    <circle cx="45" cy="125" r="2" className="fill-teal-500" />
-                    {/* Connection lines */}
-                    <line x1="55" y1="85" x2="130" y2="75" className="stroke-teal-500/30" strokeWidth="1" strokeDasharray="3 3" />
-                    <line x1="130" y1="75" x2="155" y2="105" className="stroke-teal-500/30" strokeWidth="1" strokeDasharray="3 3" />
-                    <line x1="55" y1="85" x2="90" y2="115" className="stroke-teal-500/30" strokeWidth="1" strokeDasharray="3 3" />
-                    <line x1="90" y1="115" x2="155" y2="105" className="stroke-teal-500/30" strokeWidth="1" strokeDasharray="3 3" />
-                    <line x1="45" y1="125" x2="90" y2="115" className="stroke-teal-500/30" strokeWidth="1" strokeDasharray="3 3" />
-                    {/* Needle icon center */}
-                    <line x1="88" y1="65" x2="112" y2="89" className="stroke-stone-400 dark:stroke-stone-500" strokeWidth="2" strokeLinecap="round" />
-                    <circle cx="114" cy="91" r="3" className="fill-stone-400 dark:fill-stone-500" />
-                  </svg>
-                </div>
+              <div className="grid grid-cols-2 gap-3">
+                {["traditional", "japanese", "default", "neo-traditional"].map((slug) => (
+                  <CategoryIcon key={slug} slug={slug} className="h-36 w-36 sm:h-44 sm:w-44" />
+                ))}
               </div>
             </div>
 
@@ -242,7 +203,7 @@ export default async function AboutPage() {
               key={feature.title}
               className="group rounded-xl border border-stone-200/60 bg-white p-6 transition-all hover:border-teal-500/40 hover:shadow-lg dark:border-stone-700/60 dark:bg-stone-800/50 dark:hover:border-teal-500/40"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-teal-500/10 text-teal-500 transition-colors group-hover:bg-teal-500/20">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-teal-500/10 text-teal-700 transition-colors group-hover:bg-teal-500/20">
                 {feature.icon}
               </div>
               <h3 className="mt-4 text-lg font-semibold text-stone-900 dark:text-stone-100">
@@ -271,7 +232,7 @@ export default async function AboutPage() {
             <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
               <Link
                 href="/list-your-shop"
-                className="inline-flex rounded-full bg-teal-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/25 transition-all hover:bg-teal-600 hover:shadow-xl hover:shadow-teal-500/30"
+                className="inline-flex rounded-full bg-teal-700 px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-teal-800 hover:shadow-xl"
               >
                 List Your Shop
               </Link>

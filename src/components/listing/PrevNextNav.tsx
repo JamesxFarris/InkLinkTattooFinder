@@ -24,7 +24,7 @@ export function PrevNextNav({
       {prev ? (
         <Link
           href={listingUrl(prev)}
-          className="flex flex-1 items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 transition-colors hover:border-teal-500 hover:text-teal-600 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-teal-500 dark:hover:text-teal-400"
+          className="flex flex-1 items-center gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-teal-500 dark:hover:text-teal-400"
         >
           <svg
             className="h-5 w-5 shrink-0 text-stone-400"
@@ -56,7 +56,7 @@ export function PrevNextNav({
       {next ? (
         <Link
           href={listingUrl(next)}
-          className="flex flex-1 items-center justify-end gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-right transition-colors hover:border-teal-500 hover:text-teal-600 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-teal-500 dark:hover:text-teal-400"
+          className="flex flex-1 items-center justify-end gap-3 rounded-xl border border-stone-200 bg-white px-4 py-3 text-right transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-stone-700 dark:bg-stone-900 dark:hover:border-teal-500 dark:hover:text-teal-400"
         >
           <span className="min-w-0">
             <span className="block text-xs text-stone-500 dark:text-stone-400">

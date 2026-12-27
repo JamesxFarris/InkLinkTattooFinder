@@ -55,7 +55,7 @@ function MobileStyleDropdown({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className="flex w-full items-center justify-between rounded-lg border border-stone-700 bg-stone-900 px-3 py-2 text-sm text-stone-100"
+        className="flex w-full items-center justify-between rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900"
       >
         <span className="truncate">{label}</span>
         <svg
@@ -70,19 +70,19 @@ function MobileStyleDropdown({
       </button>
 
       {open && (
-        <div className="absolute left-0 z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-stone-700 bg-stone-900 py-1 shadow-lg">
+        <div className="absolute left-0 z-50 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-stone-200 bg-white py-1 shadow-lg">
           {categories.map((cat) => {
             const checked = selectedSlugs.includes(cat.slug);
             return (
               <label
                 key={cat.slug}
-                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-stone-200 hover:bg-stone-800"
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-sm text-stone-700 hover:bg-stone-100"
               >
                 <input
                   type="checkbox"
                   checked={checked}
                   onChange={() => toggle(cat.slug)}
-                  className="rounded border-stone-600 bg-stone-800 text-teal-500 focus:ring-teal-500 focus:ring-offset-0"
+                  className="rounded border-stone-300 text-teal-700 focus:ring-teal-500 focus:ring-offset-0"
                 />
                 <span>{cat.name}</span>
               </label>
@@ -92,7 +92,7 @@ function MobileStyleDropdown({
             <button
               type="button"
               onClick={() => onChange([])}
-              className="w-full border-t border-stone-700 px-3 py-2 text-left text-sm text-teal-400 hover:bg-stone-800"
+              className="w-full border-t border-stone-200 px-3 py-2 text-left text-sm text-teal-700 hover:bg-stone-100"
             >
               Clear all
             </button>
@@ -182,7 +182,7 @@ export function FilterSidebar({
             onClick={() => updateParam("category", null)}
             className={`block w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
               selectedSlugs.length === 0
-                ? "bg-teal-50 font-medium text-teal-600 dark:bg-teal-950 dark:text-teal-300"
+                ? "bg-teal-50 font-medium text-teal-700 dark:bg-teal-950 dark:text-teal-300"
                 : "text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800"
             }`}
           >
@@ -199,7 +199,7 @@ export function FilterSidebar({
               }}
               className={`block w-full rounded-lg px-3 py-1.5 text-left text-sm transition-colors ${
                 selectedSlugs.includes(cat.slug)
-                  ? "bg-teal-50 font-medium text-teal-600 dark:bg-teal-950 dark:text-teal-300"
+                  ? "bg-teal-50 font-medium text-teal-700 dark:bg-teal-950 dark:text-teal-300"
                   : "text-stone-600 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800"
               }`}
             >
@@ -221,7 +221,7 @@ export function FilterSidebar({
             onChange={(e) =>
               updateParam("walkIns", e.target.checked ? "true" : null)
             }
-            className="rounded border-stone-300 text-teal-500 focus:ring-teal-500"
+            className="rounded border-stone-300 text-teal-700 focus:ring-teal-500"
           />
           <span className="text-sm text-stone-700 dark:text-stone-300">
             Walk-ins Welcome

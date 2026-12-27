@@ -25,7 +25,7 @@ export default function TermsPage() {
       />
       <Breadcrumbs items={[{ label: "Terms of Service" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Terms of Service
       </h1>
 
@@ -41,7 +41,7 @@ export default function TermsPage() {
           &quot;us,&quot; or &quot;our&quot;), accessible at{" "}
           <a
             href="https://inklinktattoofinder.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder.com
           </a>
@@ -91,7 +91,7 @@ export default function TermsPage() {
             Notify us immediately at{" "}
             <a
               href="mailto:inklinktattoofinder@gmail.com"
-              className="text-teal-500 hover:underline"
+              className="text-teal-700 hover:underline"
             >
               inklinktattoofinder@gmail.com
             </a>{" "}
@@ -340,7 +340,7 @@ export default function TermsPage() {
           authorized representative and believe that your content is displayed
           on our platform without authorization, you may submit a formal
           takedown request through our{" "}
-          <a href="/dmca" className="text-teal-500 hover:underline">
+          <a href="/dmca" className="text-teal-700 hover:underline">
             DMCA / Takedown Request
           </a>{" "}
           page.
@@ -352,7 +352,7 @@ export default function TermsPage() {
           us at{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>
@@ -426,7 +426,7 @@ export default function TermsPage() {
           us at{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>

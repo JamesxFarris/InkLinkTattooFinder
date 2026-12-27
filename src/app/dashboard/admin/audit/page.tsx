@@ -92,7 +92,7 @@ export default async function AuditLogPage({
           </select>
           <button
             type="submit"
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-700"
+            className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-800"
           >
             Filter
           </button>

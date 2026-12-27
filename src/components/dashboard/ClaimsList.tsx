@@ -7,7 +7,7 @@ export function ClaimsList({ claims }: { claims: ClaimWithRelations[] }) {
     return (
       <p className="text-sm text-stone-500 dark:text-stone-400">
         You haven&apos;t submitted any claims yet.{" "}
-        <Link href="/dashboard/claim" className="text-teal-600 hover:underline dark:text-teal-400">
+        <Link href="/dashboard/claim" className="text-teal-700 hover:underline dark:text-teal-400">
           Find a shop to claim
         </Link>.
       </p>
@@ -24,7 +24,7 @@ export function ClaimsList({ claims }: { claims: ClaimWithRelations[] }) {
           <div>
             <Link
               href={listingUrl(claim.listing)}
-              className="font-medium text-stone-900 hover:text-teal-600 dark:text-stone-100 dark:hover:text-teal-400"
+              className="font-medium text-stone-900 hover:text-teal-700 dark:text-stone-100 dark:hover:text-teal-400"
             >
               {claim.listing.name}
             </Link>
@@ -34,17 +34,17 @@ export function ClaimsList({ claims }: { claims: ClaimWithRelations[] }) {
           </div>
           <div className="flex items-center gap-2">
             {claim.status === "pending" && (
-              <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-400">
+              <span className="rounded-full bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-800">
                 Pending
               </span>
             )}
             {claim.status === "approved" && (
-              <span className="rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-400">
+              <span className="rounded-full bg-green-500/10 px-3 py-1 text-xs font-medium text-green-800">
                 Approved
               </span>
             )}
             {claim.status === "denied" && (
-              <span className="rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400">
+              <span className="rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-red-800">
                 Denied
               </span>
             )}

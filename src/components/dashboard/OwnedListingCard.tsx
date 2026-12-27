@@ -37,7 +37,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
           <div className="flex flex-wrap items-center gap-2">
             <Link
               href={listingUrl(listing)}
-              className="font-medium text-stone-900 hover:text-teal-600 dark:text-stone-100 dark:hover:text-teal-400"
+              className="font-medium text-stone-900 hover:text-teal-700 dark:text-stone-100 dark:hover:text-teal-400"
             >
               {listing.name}
             </Link>
@@ -55,7 +55,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
             {listing.city.name}, {listing.city.state.abbreviation}
           </p>
           {listing.googleRating && (
-            <p className="mt-1 text-sm text-stone-400 dark:text-stone-500">
+            <p className="mt-1 text-sm text-stone-600">
               {listing.googleRating} stars ({listing.googleReviewCount} reviews)
             </p>
           )}
@@ -70,7 +70,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
             };
             const totalClicks = (ext.phoneClicks ?? 0) + (ext.websiteClicks ?? 0) + (ext.instagramClicks ?? 0) + (ext.facebookClicks ?? 0) + (ext.ctaClicks ?? 0);
             return (
-              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-stone-400 dark:text-stone-500">
+              <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-sm text-stone-600">
                 <span className="flex items-center gap-1">
                   <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
@@ -87,13 +87,13 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
                   </span>
                 )}
                 {(ext.phoneClicks ?? 0) > 0 && (
-                  <span className="text-xs text-stone-300 dark:text-stone-600">{ext.phoneClicks} calls</span>
+                  <span className="text-xs text-stone-600">{ext.phoneClicks} calls</span>
                 )}
                 {(ext.websiteClicks ?? 0) > 0 && (
-                  <span className="text-xs text-stone-300 dark:text-stone-600">{ext.websiteClicks} web</span>
+                  <span className="text-xs text-stone-600">{ext.websiteClicks} web</span>
                 )}
                 {(ext.ctaClicks ?? 0) > 0 && (
-                  <span className="text-xs text-stone-300 dark:text-stone-600">{ext.ctaClicks} CTA</span>
+                  <span className="text-xs text-stone-600">{ext.ctaClicks} CTA</span>
                 )}
               </div>
             );
@@ -101,7 +101,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
         </div>
         <div className="flex items-center gap-2">
           {listing.featured && (
-            <span className="rounded-full bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-600 dark:text-teal-400">
+            <span className="rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-stone-900 dark:text-teal-400">
               Featured
             </span>
           )}
@@ -118,7 +118,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
               await deleteListing(listing.id);
             }}
             disabled={deleting}
-            className="rounded-lg border border-red-300 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/20"
+            className="rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:border-red-700 dark:text-red-400 dark:hover:bg-red-900/20"
           >
             {deleting ? "Deleting..." : "Delete"}
           </button>
@@ -149,14 +149,14 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
                   key={item}
                   className="flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400"
                 >
-                  <span className="text-stone-400 dark:text-stone-500">+</span>
+                  <span className="text-stone-600">+</span>
                   {item}
                 </li>
               ))}
             </ul>
             <Link
               href={`/dashboard/listings/${listing.id}/edit`}
-              className="mt-2 inline-block text-xs font-medium text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+              className="mt-2 inline-block text-xs font-medium text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
             >
               Complete your profile &rarr;
             </Link>
@@ -178,7 +178,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
                   Featured badge, priority search placement, 24 photos, and a custom booking button for $14/mo
                 </p>
               </div>
-              <span className="mt-0.5 shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-white">
+              <span className="mt-0.5 shrink-0 rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-stone-900">
                 Upgrade
               </span>
             </div>
@@ -190,7 +190,7 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
       <div className="mt-3 border-t border-stone-100 pt-3 dark:border-stone-700">
         <button
           onClick={() => setShowBadge(!showBadge)}
-          className="text-xs font-medium text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+          className="text-xs font-medium text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
         >
           {showBadge ? "Hide Badge" : "Get Badge"}
         </button>
@@ -210,12 +210,12 @@ export function OwnedListingCard({ listing, isPremium = false }: { listing: List
               </pre>
               <button
                 onClick={handleCopy}
-                className="absolute right-2 top-2 rounded bg-teal-500 px-2 py-1 text-xs font-medium text-white transition hover:bg-teal-600"
+                className="absolute right-2 top-2 rounded bg-teal-700 px-2 py-1 text-xs font-medium text-white transition hover:bg-teal-800"
               >
                 {copied ? "Copied!" : "Copy"}
               </button>
             </div>
-            <p className="text-xs text-stone-400 dark:text-stone-500">
+            <p className="text-xs text-stone-600">
               Add this badge to your website to link back to your InkLink listing.
             </p>
           </div>

@@ -76,7 +76,7 @@ export function ClaimReviewCard({ claim }: ClaimReviewCardProps) {
         <div>
           <Link
             href={`/tattoo-shops/${claim.listing.city.state.slug}/${claim.listing.city.slug}/${claim.listing.slug}`}
-            className="font-medium text-stone-900 hover:text-teal-600 dark:text-stone-100 dark:hover:text-teal-400"
+            className="font-medium text-stone-900 hover:text-teal-700 dark:text-stone-100 dark:hover:text-teal-400"
           >
             {claim.listing.name}
           </Link>
@@ -85,7 +85,7 @@ export function ClaimReviewCard({ claim }: ClaimReviewCardProps) {
           </p>
           {claim.listing.phone && (
             <p className="mt-0.5 text-sm text-stone-500 dark:text-stone-400">
-              <a href={`tel:${claim.listing.phone}`} className="text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300">
+              <a href={`tel:${claim.listing.phone}`} className="text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300">
                 {claim.listing.phone}
               </a>
             </p>
@@ -105,23 +105,23 @@ export function ClaimReviewCard({ claim }: ClaimReviewCardProps) {
       </div>
 
       <div className="mt-3 rounded-lg bg-stone-50 p-3 dark:bg-stone-900">
-        <p className="text-xs font-medium text-stone-400 dark:text-stone-500">Claimed by</p>
+        <p className="text-xs font-medium text-stone-500 dark:text-stone-500">Claimed by</p>
         <p className="text-sm text-stone-700 dark:text-stone-300">
           {claim.user.name} ({claim.user.email})
         </p>
         {claim.phone && (
           <>
-            <p className="mt-2 text-xs font-medium text-stone-400 dark:text-stone-500">Phone</p>
+            <p className="mt-2 text-xs font-medium text-stone-500 dark:text-stone-500">Phone</p>
             <p className="text-sm text-stone-700 dark:text-stone-300">{claim.phone}</p>
           </>
         )}
         {claim.message && (
           <>
-            <p className="mt-2 text-xs font-medium text-stone-400 dark:text-stone-500">Message</p>
+            <p className="mt-2 text-xs font-medium text-stone-500 dark:text-stone-500">Message</p>
             <p className="text-sm text-stone-700 dark:text-stone-300">{claim.message}</p>
           </>
         )}
-        <p className="mt-2 text-xs text-stone-400 dark:text-stone-500">
+        <p className="mt-2 text-xs text-stone-500 dark:text-stone-500">
           Submitted {new Date(claim.createdAt).toLocaleDateString()}
         </p>
       </div>
@@ -177,7 +177,7 @@ export function ClaimReviewCard({ claim }: ClaimReviewCardProps) {
         <div className="mt-4 flex items-center justify-between">
           {claim.adminNotes && (
             <div>
-              <p className="text-xs font-medium text-stone-400 dark:text-stone-500">Admin Notes</p>
+              <p className="text-xs font-medium text-stone-500 dark:text-stone-500">Admin Notes</p>
               <p className="text-sm text-stone-600 dark:text-stone-400">{claim.adminNotes}</p>
             </div>
           )}

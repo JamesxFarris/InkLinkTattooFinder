@@ -40,7 +40,7 @@ export function StateGrid({ states }: { states: StateWithCount[] }) {
         </div>
         <div className="flex items-center gap-3">
           <p className="text-sm text-stone-500 dark:text-stone-400">
-            {filtered.length} {filtered.length === 1 ? "state" : "states"}
+            {filtered.length} {filtered.length === 1 ? "result" : "states and DC"}
           </p>
           <select
             value={sort}
@@ -54,7 +54,7 @@ export function StateGrid({ states }: { states: StateWithCount[] }) {
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
         {filtered.map((state) => (
           <StateCard key={state.id} state={state} />
         ))}

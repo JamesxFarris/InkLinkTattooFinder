@@ -176,7 +176,7 @@ export function StatePageClient({
       {sort === "alpha" && !q && letters.length > 3 && (
         <nav
           aria-label="Jump to letter"
-          className="mb-6 flex flex-wrap gap-1"
+          className="-mx-4 mb-6 flex gap-1 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0"
         >
           {"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((letter) => {
             const active = letters.includes(letter);
@@ -189,10 +189,10 @@ export function StatePageClient({
                     .getElementById(`letter-${letter}`)
                     ?.scrollIntoView({ behavior: "smooth", block: "start" });
                 }}
-                className={`flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded text-sm sm:text-xs font-medium transition-colors ${
+                className={`h-10 w-10 shrink-0 sm:h-8 sm:w-8 items-center justify-center rounded text-sm sm:text-xs font-medium transition-colors ${
                   active
-                    ? "bg-teal-50 text-teal-700 hover:bg-teal-100 dark:bg-teal-900/30 dark:text-teal-400 dark:hover:bg-teal-900/50"
-                    : "text-stone-300 dark:text-stone-600 cursor-default"
+                    ? "flex bg-teal-50 text-teal-700 hover:bg-teal-100 dark:bg-teal-900/30 dark:text-teal-400 dark:hover:bg-teal-900/50"
+                    : "hidden sm:flex text-stone-400 cursor-default"
                 }`}
               >
                 {letter}
@@ -252,7 +252,7 @@ export function StatePageClient({
               <div className="flex gap-1">
                 <button
                   onClick={expandAll}
-                  className="rounded-lg px-3 py-1.5 text-xs font-medium text-teal-600 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-900/30"
+                  className="rounded-lg px-3 py-1.5 text-xs font-medium text-teal-700 transition-colors hover:bg-teal-50 dark:text-teal-400 dark:hover:bg-teal-900/30"
                 >
                   Expand All
                 </button>
@@ -309,7 +309,7 @@ export function StatePageClient({
                             d="M9 5l7 7-7 7"
                           />
                         </svg>
-                        <span className="font-medium text-stone-800 hover:text-teal-600 dark:text-stone-200 dark:hover:text-teal-400">
+                        <span className="font-medium text-stone-800 hover:text-teal-700 dark:text-stone-200 dark:hover:text-teal-400">
                           {city.name}
                         </span>
                       </button>
@@ -321,11 +321,11 @@ export function StatePageClient({
                   </div>
                   {/* Plain links while closed, so every shop can be reached and crawled */}
                   {!expanded && (
-                    <p className="px-4 pb-3 pl-11 text-sm leading-relaxed text-stone-500 dark:text-stone-400">
+                    <p className="mb-3 ml-11 mr-4 line-clamp-1 text-sm leading-relaxed sm:line-clamp-none text-stone-500 dark:text-stone-400">
                       {listings.map((listing, i) => (
                         <span key={listing.id}>
                           {i > 0 && " · "}
-                          <Link href={listingUrl(listing)} className="hover:text-teal-600 hover:underline">
+                          <Link href={listingUrl(listing)} className="hover:text-teal-700 hover:underline">
                             {listing.name}
                           </Link>
                         </span>

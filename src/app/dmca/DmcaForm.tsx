@@ -70,7 +70,7 @@ export function DmcaForm() {
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
-            className="h-8 w-8 text-teal-500"
+            className="h-8 w-8 text-teal-700"
           >
             <path
               strokeLinecap="round"
@@ -215,7 +215,7 @@ export function DmcaForm() {
           id="sworn"
           name="sworn"
           required
-          className="mt-1 h-4 w-4 rounded border-stone-300 text-teal-500 focus:ring-teal-500 dark:border-stone-600 dark:bg-stone-800"
+          className="mt-1 h-4 w-4 rounded border-stone-300 text-teal-700 focus:ring-teal-500 dark:border-stone-600 dark:bg-stone-800"
         />
         <label
           htmlFor="sworn"

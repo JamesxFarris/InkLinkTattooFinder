@@ -9,7 +9,7 @@ export function ExpandableHours({ hours }: { hours: Record<string, string> }) {
     <div>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1.5 text-sm font-medium text-teal-500 hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
+        className="flex items-center gap-1.5 text-sm font-medium text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
       >
         <svg
           className={`h-4 w-4 transition-transform ${open ? "rotate-90" : ""}`}

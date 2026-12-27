@@ -42,7 +42,7 @@ export function DashboardNav({ isAdmin, isPremium = false }: { isAdmin: boolean;
   const adminActiveClass =
     "bg-teal-500/10 text-teal-700 dark:bg-teal-500/10 dark:text-teal-300";
   const adminInactiveClass =
-    "text-teal-600 hover:bg-stone-100 hover:text-teal-700 dark:text-teal-400 dark:hover:bg-stone-800 dark:hover:text-teal-300";
+    "text-teal-700 hover:bg-stone-100 hover:text-teal-700 dark:text-teal-400 dark:hover:bg-stone-800 dark:hover:text-teal-300";
 
   const upgradeActiveClass =
     "bg-amber-500/10 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300";

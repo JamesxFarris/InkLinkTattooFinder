@@ -1,4 +1,5 @@
 import Link from "@/components/Link";
+import { Logo } from "@/components/Logo";
 
 export function Footer() {
   return (
@@ -7,11 +8,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:pr-8">
-            <Link href="/" className="inline-flex items-baseline gap-1.5" aria-label="InkLink Tattoo Finder">
-              <span className="text-xl font-bold text-teal-500">InkLink</span>
-              <span className="text-xs font-medium text-stone-500">
-                Tattoo Finder
-              </span>
+            <Link href="/" className="inline-flex" aria-label="InkLink Tattoo Finder">
+              <Logo onDark />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-stone-400">
               Find the best tattoo artists and shops near you. Browse by style,
@@ -35,7 +33,7 @@ export function Footer() {
                 <li key={style.slug}>
                   <Link
                     href={`/categories/${style.slug}`}
-                    className="text-sm text-stone-400 transition-colors hover:text-teal-400"
+                    className="text-sm text-stone-400 transition-colors hover:text-teal-300"
                   >
                     {style.name}
                   </Link>
@@ -44,7 +42,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/styles"
-                  className="text-sm font-medium text-teal-500 transition-colors hover:text-teal-400"
+                  className="text-sm font-medium text-teal-400 transition-colors hover:text-teal-300"
                 >
                   All Styles Guide
                 </Link>
@@ -73,7 +71,7 @@ export function Footer() {
                 <li key={city.path}>
                   <Link
                     href={city.path}
-                    className="text-sm text-stone-400 transition-colors hover:text-teal-400"
+                    className="text-sm text-stone-400 transition-colors hover:text-teal-300"
                   >
                     {city.name}
                   </Link>
@@ -82,7 +80,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/tattoo-shops"
-                  className="text-sm font-medium text-teal-500 transition-colors hover:text-teal-400"
+                  className="text-sm font-medium text-teal-400 transition-colors hover:text-teal-300"
                 >
                   Browse All States
                 </Link>
@@ -109,7 +107,7 @@ export function Footer() {
                 <li key={state.slug}>
                   <Link
                     href={`/tattoo-shops/${state.slug}`}
-                    className="text-sm text-stone-400 transition-colors hover:text-teal-400"
+                    className="text-sm text-stone-400 transition-colors hover:text-teal-300"
                   >
                     {state.name}
                   </Link>
@@ -118,7 +116,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/tattoo-shops"
-                  className="text-sm font-medium text-teal-500 transition-colors hover:text-teal-400"
+                  className="text-sm font-medium text-teal-400 transition-colors hover:text-teal-300"
                 >
                   All States
                 </Link>
@@ -143,7 +141,7 @@ export function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-stone-400 transition-colors hover:text-teal-400"
+                    className="text-sm text-stone-400 transition-colors hover:text-teal-300"
                   >
                     {link.name}
                   </Link>

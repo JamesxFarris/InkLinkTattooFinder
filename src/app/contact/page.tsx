@@ -23,7 +23,7 @@ export default function ContactPage() {
       })} />
       <Breadcrumbs items={[{ label: "Contact" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Contact Us
       </h1>
 
@@ -46,7 +46,7 @@ export default function ContactPage() {
           Or email us directly at{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>

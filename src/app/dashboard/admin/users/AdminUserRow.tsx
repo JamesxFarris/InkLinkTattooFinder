@@ -60,7 +60,7 @@ export function AdminUserRow({ user, isSelf }: AdminUserRowProps) {
             <h2 className="font-semibold text-stone-900 dark:text-stone-100">
               {user.name}
               {isSelf && (
-                <span className="ml-2 text-xs font-normal text-stone-400 dark:text-stone-500">(you)</span>
+                <span className="ml-2 text-xs font-normal text-stone-500 dark:text-stone-500">(you)</span>
               )}
             </h2>
             <span
@@ -72,7 +72,7 @@ export function AdminUserRow({ user, isSelf }: AdminUserRowProps) {
           <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
             {user.email}
           </p>
-          <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
+          <p className="mt-1 text-xs text-stone-500 dark:text-stone-500">
             Joined {new Date(user.createdAt).toLocaleDateString()}
             <span className="ml-3">{user.listingCount} {user.listingCount === 1 ? "listing" : "listings"}</span>
             <span className="ml-3">{user.claimCount} {user.claimCount === 1 ? "claim" : "claims"}</span>
@@ -84,7 +84,7 @@ export function AdminUserRow({ user, isSelf }: AdminUserRowProps) {
             <button
               onClick={handleResetPassword}
               disabled={loading}
-              className="rounded-lg bg-amber-600/20 px-3 py-1.5 text-xs font-medium text-amber-400 transition hover:bg-amber-600/30 disabled:opacity-50"
+              className="rounded-lg bg-amber-600/20 px-3 py-1.5 text-xs font-medium text-amber-400 transition hover:bg-amber-400/30 disabled:opacity-50"
             >
               Reset Password
             </button>
@@ -119,7 +119,7 @@ export function AdminUserRow({ user, isSelf }: AdminUserRowProps) {
               onClick={() => {
                 navigator.clipboard.writeText(tempPassword);
               }}
-              className="rounded bg-amber-600/30 px-2 py-1 text-xs text-amber-300 hover:bg-amber-600/40"
+              className="rounded bg-amber-600/30 px-2 py-1 text-xs text-amber-300 hover:bg-amber-400/40"
             >
               Copy
             </button>

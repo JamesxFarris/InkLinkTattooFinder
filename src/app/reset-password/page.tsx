@@ -40,7 +40,7 @@ export default async function ResetPasswordPage(props: {
                 This password reset link is invalid or has expired.
               </div>
               <p className="mt-6 text-center text-sm text-stone-500 dark:text-stone-400">
-                <Link href="/forgot-password" className="text-teal-500 hover:underline">
+                <Link href="/forgot-password" className="text-teal-700 hover:underline">
                   Request a new reset link
                 </Link>
               </p>

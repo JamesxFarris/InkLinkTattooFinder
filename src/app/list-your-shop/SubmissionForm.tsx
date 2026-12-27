@@ -85,7 +85,7 @@ export function SubmissionForm({ states }: { states: State[] }) {
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
-            className="h-8 w-8 text-teal-500"
+            className="h-8 w-8 text-teal-700"
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
@@ -200,7 +200,7 @@ export function SubmissionForm({ states }: { states: State[] }) {
                       href={d.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-3 shrink-0 text-sm font-medium text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+                      className="ml-3 shrink-0 text-sm font-medium text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
                     >
                       {d.ownerId ? "View listing" : "Claim this listing"}
                       <span className="ml-0.5">&rarr;</span>
@@ -373,7 +373,7 @@ export function SubmissionForm({ states }: { states: State[] }) {
           <input
             type="checkbox"
             name="acceptsWalkIns"
-            className="rounded border-stone-300 text-teal-500 focus:ring-teal-500 dark:border-stone-600"
+            className="rounded border-stone-300 text-teal-700 focus:ring-teal-500 dark:border-stone-600"
           />
           Accepts walk-ins
         </label>
@@ -381,7 +381,7 @@ export function SubmissionForm({ states }: { states: State[] }) {
           <input
             type="checkbox"
             name="piercingServices"
-            className="rounded border-stone-300 text-teal-500 focus:ring-teal-500 dark:border-stone-600"
+            className="rounded border-stone-300 text-teal-700 focus:ring-teal-500 dark:border-stone-600"
           />
           Offers piercing services
         </label>

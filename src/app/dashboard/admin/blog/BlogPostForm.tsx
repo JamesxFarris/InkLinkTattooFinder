@@ -86,7 +86,7 @@ export function BlogPostForm({ action, initial }: BlogPostFormProps) {
           className="mt-1 block w-full rounded-lg border border-stone-200 bg-white px-4 py-2.5 text-sm font-mono text-stone-900 placeholder-stone-400 focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder-stone-500"
           placeholder="how-much-does-a-sleeve-tattoo-cost"
         />
-        <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
+        <p className="mt-1 text-xs text-stone-500 dark:text-stone-500">
           URL: /blog/{slug || "..."}
         </p>
       </div>
@@ -173,7 +173,7 @@ export function BlogPostForm({ action, initial }: BlogPostFormProps) {
               {content ? (
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{content}</ReactMarkdown>
               ) : (
-                <p className="text-stone-400 dark:text-stone-500">
+                <p className="text-stone-500 dark:text-stone-500">
                   Nothing to preview yet...
                 </p>
               )}
@@ -203,7 +203,7 @@ export function BlogPostForm({ action, initial }: BlogPostFormProps) {
         <button
           type="submit"
           disabled={submitting}
-          className="rounded-lg bg-teal-600 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-teal-700 disabled:opacity-50"
+          className="rounded-lg bg-teal-700 px-6 py-2.5 text-sm font-medium text-white transition hover:bg-teal-800 disabled:opacity-50"
         >
           {submitting ? "Saving..." : initial ? "Update Post" : "Create Post"}
         </button>

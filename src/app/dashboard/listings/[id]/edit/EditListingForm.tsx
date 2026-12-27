@@ -355,7 +355,7 @@ export function EditListingForm({
             type="checkbox"
             name="acceptsWalkIns"
             defaultChecked={listing.acceptsWalkIns}
-            className="rounded border-stone-300 text-teal-500 focus:ring-teal-500 dark:border-stone-600"
+            className="rounded border-stone-300 text-teal-700 focus:ring-teal-500 dark:border-stone-600"
           />
           Accepts walk-ins
         </label>
@@ -364,7 +364,7 @@ export function EditListingForm({
             type="checkbox"
             name="piercingServices"
             defaultChecked={listing.piercingServices}
-            className="rounded border-stone-300 text-teal-500 focus:ring-teal-500 dark:border-stone-600"
+            className="rounded border-stone-300 text-teal-700 focus:ring-teal-500 dark:border-stone-600"
           />
           Offers piercing services
         </label>
@@ -373,7 +373,7 @@ export function EditListingForm({
             type="checkbox"
             name="tattooRemoval"
             defaultChecked={listing.tattooRemoval}
-            className="rounded border-stone-300 text-teal-500 focus:ring-teal-500 dark:border-stone-600"
+            className="rounded border-stone-300 text-teal-700 focus:ring-teal-500 dark:border-stone-600"
           />
           Offers tattoo removal
         </label>

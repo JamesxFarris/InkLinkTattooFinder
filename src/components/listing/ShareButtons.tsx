@@ -48,7 +48,7 @@ export function ShareButtons({ path, title }: { path: string; title: string }) {
       {/* Copy link */}
       <button
         onClick={copyLink}
-        className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-stone-100 hover:text-teal-600 dark:hover:bg-stone-800 dark:hover:text-teal-400"
+        className="rounded-lg p-1.5 text-stone-400 transition-colors hover:bg-stone-100 hover:text-teal-700 dark:hover:bg-stone-800 dark:hover:text-teal-400"
         aria-label="Copy link"
       >
         {copied ? (

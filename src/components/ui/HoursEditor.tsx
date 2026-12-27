@@ -107,7 +107,7 @@ export function HoursEditor({
               <button
                 type="button"
                 onClick={() => update(i, { raw: undefined })}
-                className="text-sm font-medium text-teal-600 hover:underline"
+                className="text-sm font-medium text-teal-700 hover:underline"
               >
                 Change
               </button>

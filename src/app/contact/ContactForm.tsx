@@ -17,7 +17,7 @@ export function ContactForm() {
             fill="none"
             stroke="currentColor"
             strokeWidth={2}
-            className="h-8 w-8 text-teal-500"
+            className="h-8 w-8 text-teal-700"
           >
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>

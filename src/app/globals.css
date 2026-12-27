@@ -72,19 +72,10 @@ a, button {
 }
 
 /* Section heading accent */
-.section-heading {
-  position: relative;
-  display: inline-block;
-}
 
-.section-heading::after {
-  content: "";
-  position: absolute;
-  bottom: -8px;
-  left: 0;
-  width: 48px;
-  height: 3px;
-  background: var(--primary);
-  border-radius: 2px;
-}
 
+/* Blends the square edge of the flash art into a cream panel */
+.flash-fade {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}

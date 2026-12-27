@@ -136,7 +136,7 @@ export function PhotoUpload({ existingPhotos = [], maxPhotos = 6 }: PhotoUploadP
             ? "Uploading..."
             : "Drag & drop photos here, or click to browse"}
         </p>
-        <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
+        <p className="mt-1 text-xs text-stone-500 dark:text-stone-500">
           JPEG, PNG, or WebP &middot; Max 5MB each &middot; Up to {maxPhotos} photos
         </p>
         <input
@@ -196,7 +196,7 @@ export function PhotoUpload({ existingPhotos = [], maxPhotos = 6 }: PhotoUploadP
             ))}
           </div>
           {photos.length > 1 && (
-            <p className="mt-1 text-xs text-stone-400 dark:text-stone-500">
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-500">
               Drag to reorder &middot; First photo is the cover image
             </p>
           )}

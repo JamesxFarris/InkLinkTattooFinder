@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { StatePageClient } from "@/components/StatePageClient";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { StatsBar } from "@/components/StatsBar";
 import { BrowseStates } from "@/components/BrowseStates";
 import {
@@ -95,7 +96,7 @@ export default async function StatePillarPage({ params }: Props) {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Best Tattoo Shops & Artists in {state.name}
       </h1>
       <p className="mt-2 max-w-2xl text-stone-600 dark:text-stone-400">
@@ -138,8 +139,8 @@ export default async function StatePillarPage({ params }: Props) {
                 href={`/categories/${cat.slug}`}
                 className="rounded-xl border border-stone-200 bg-white p-4 text-center transition-all hover:-translate-y-0.5 hover:border-teal-500/50 hover:shadow-lg dark:border-stone-700 dark:bg-stone-800 dark:hover:border-teal-500/40"
               >
-                {cat.icon && <span className="text-2xl">{cat.icon}</span>}
-                <span className="mt-1 block text-sm font-semibold text-stone-800 dark:text-stone-200">
+                <CategoryIcon slug={cat.slug} className="mx-auto h-24 w-24" />
+                <span className="mt-2 block text-sm font-semibold text-stone-800 dark:text-stone-200">
                   {cat.name}
                 </span>
                 <span className="mt-0.5 block text-xs text-stone-500 dark:text-stone-400">

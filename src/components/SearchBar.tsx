@@ -12,7 +12,7 @@ export function SearchBar({ className, size = "default" }: { className?: string;
   useEffect(() => {
     const mql = window.matchMedia("(min-width: 768px)");
     const update = (e: MediaQueryList | MediaQueryListEvent) => {
-      setPlaceholder(e.matches ? "Search by shop name, city, or zip code..." : "Zip code");
+      setPlaceholder(e.matches ? "Search by shop name, city, or zip code..." : "City or zip");
     };
     update(mql);
     mql.addEventListener("change", update);
@@ -46,7 +46,7 @@ export function SearchBar({ className, size = "default" }: { className?: string;
   return (
     <form onSubmit={handleSubmit} className={`${isLarge ? "w-full" : ""} ${className || ""}`} role="search" aria-label="Search tattoo shops">
       <div className={`flex w-full overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-stone-900/5 dark:bg-stone-900 dark:ring-white/10 ${isLarge ? "shadow-2xl" : "max-w-2xl"}`}>
-        <div className="flex flex-1 items-center px-3 md:px-5">
+        <div className="flex min-w-0 flex-1 items-center px-3 md:px-5">
           <svg
             className={`shrink-0 text-stone-400 ${isLarge ? "h-6 w-6" : "h-5 w-5"}`}
             fill="none"
@@ -67,14 +67,14 @@ export function SearchBar({ className, size = "default" }: { className?: string;
             onChange={(e) => setQuery(e.target.value)}
             placeholder={placeholder}
             aria-label="Search by shop name, city, or zip code"
-            className={`w-full bg-transparent px-4 text-stone-900 outline-none placeholder:text-stone-400 dark:text-stone-100 ${isLarge ? "py-5 text-lg" : "py-3.5 text-base"}`}
+            className={`w-full bg-transparent min-w-0 px-2 text-stone-900 outline-none sm:px-4 placeholder:text-stone-400 dark:text-stone-100 ${isLarge ? "py-5 text-lg" : "py-3.5 text-base"}`}
           />
         </div>
         <button
           type="button"
           onClick={handleGeolocation}
           disabled={geoLoading}
-          className={`flex shrink-0 items-center justify-center border-l border-stone-200 text-stone-400 transition-colors hover:text-teal-500 disabled:opacity-50 dark:border-stone-700 ${isLarge ? "px-4" : "px-3"}`}
+          className={`flex shrink-0 items-center justify-center border-l border-stone-200 text-stone-400 transition-colors hover:text-teal-700 disabled:opacity-50 dark:border-stone-700 ${isLarge ? "px-4" : "px-3"}`}
           aria-label="Use my location"
           title="Use my location"
         >
@@ -89,7 +89,7 @@ export function SearchBar({ className, size = "default" }: { className?: string;
         </button>
         <button
           type="submit"
-          className={`bg-teal-500 font-semibold text-white transition-colors hover:bg-teal-600 ${isLarge ? "px-10 text-lg" : "px-6 text-sm"}`}
+          className={`bg-teal-700 font-semibold text-white transition-colors hover:bg-teal-800 ${isLarge ? "px-4 text-base sm:px-10 sm:text-lg" : "px-6 text-sm"}`}
         >
           Search
         </button>

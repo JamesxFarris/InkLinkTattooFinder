@@ -43,7 +43,7 @@ export default async function ListYourShopPage() {
       />
       <Breadcrumbs items={[{ label: "List Your Shop" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         List Your Shop
       </h1>
       <p className="mt-2 text-stone-600 dark:text-stone-400">
@@ -79,7 +79,7 @@ function SignedOutIntro() {
           "Views and contact taps on your dashboard",
         ].map((item) => (
           <li key={item} className="flex gap-3">
-            <span className="font-bold text-teal-600" aria-hidden="true">&#10003;</span>
+            <span className="font-bold text-teal-700" aria-hidden="true">&#10003;</span>
             {item}
           </li>
         ))}
@@ -99,7 +99,7 @@ function SignedOutIntro() {
               placeholder="Shop name"
               className="w-full min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 text-base"
             />
-            <button className="shrink-0 rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700">
+            <button className="shrink-0 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800">
               Find it
             </button>
           </form>
@@ -112,7 +112,7 @@ function SignedOutIntro() {
           </p>
           <Link
             href="/register?callbackUrl=/list-your-shop"
-            className="mt-4 inline-block rounded-lg bg-teal-600 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-700"
+            className="mt-4 inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white hover:bg-teal-800"
           >
             Add your shop
           </Link>

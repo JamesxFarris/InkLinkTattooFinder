@@ -55,7 +55,6 @@ export const affiliateCategories: AffiliateCategory[] = [
         image: "",
         price: "$14.99",
         affiliateUrl: "https://www.amazon.com/dp/B00CCQNLSE?tag=YOUR_TAG",
-        badge: "Most Popular",
       },
       {
         id: "saniderm",
@@ -65,7 +64,6 @@ export const affiliateCategories: AffiliateCategory[] = [
         image: "",
         price: "$19.99",
         affiliateUrl: "https://www.amazon.com/dp/B00K8L5LNS?tag=YOUR_TAG",
-        badge: "Artist Approved",
       },
       {
         id: "h2ocean",
@@ -132,7 +130,6 @@ export const affiliateCategories: AffiliateCategory[] = [
         image: "",
         price: "$17.99",
         affiliateUrl: "https://www.amazon.com/dp/B001GFSPHS?tag=YOUR_TAG",
-        badge: "Industry Standard",
       },
       {
         id: "thermal-paper",

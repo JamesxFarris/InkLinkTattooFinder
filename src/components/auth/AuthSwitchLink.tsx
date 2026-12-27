@@ -11,7 +11,7 @@ export function AuthSwitchLink({ href, children }: { href: string; children: Rea
     ? `${href}?callbackUrl=${encodeURIComponent(safeCallbackUrl(callbackUrl))}`
     : href;
   return (
-    <Link href={target} className="text-teal-500 hover:underline">
+    <Link href={target} className="text-teal-700 hover:underline">
       {children}
     </Link>
   );

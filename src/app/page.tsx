@@ -1,11 +1,11 @@
 export const dynamic = "force-dynamic";
 
+import Image from "next/image";
 import Link from "@/components/Link";
 import { SearchBar } from "@/components/SearchBar";
 import { CategoryCard } from "@/components/CategoryCard";
 import { CityImageCard } from "@/components/CityImageCard";
 import { JsonLd, websiteJsonLd, organizationJsonLd, faqJsonLd } from "@/components/JsonLd";
-import { HERO_IMAGE, getCityImageUrl } from "@/lib/images";
 import { getAllCategories, getTopCities, getAllStates, getPopularSearchCombos, getTotalListingCount, formatApproxCount } from "@/lib/queries";
 import type { FaqItem } from "@/lib/faq";
 import type { Metadata } from "next";
@@ -57,6 +57,10 @@ export default async function HomePage() {
     getTotalListingCount(),
   ]);
 
+  // Phones show the 12 states with the most shops; larger screens show them all
+  const topStates = new Set(
+    [...states].sort((a, b) => b._count.listings - a._count.listings).slice(0, 12).map((s) => s.id)
+  );
   const shopCount = formatApproxCount(totalCount);
 
   return (
@@ -65,20 +69,15 @@ export default async function HomePage() {
       <JsonLd data={organizationJsonLd()} />
       <JsonLd data={faqJsonLd(homepageFaq)} />
 
-      {/* Hero — immersive background image with search */}
-      <section className="relative min-h-[480px] overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-[center_25%]"
-          style={{ backgroundImage: `url(${HERO_IMAGE})` }}
-          aria-hidden="true"
-        />
-        <div className="absolute inset-0 bg-stone-900/65" aria-hidden="true" />
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-[#0d0f13]">
+        {/* Flash art down both sides on wide screens, along the bottom on small ones */}
+        <Image src="/style-art/hero-left.webp" alt="" width={370} height={1024} unoptimized className="absolute inset-y-0 left-0 hidden h-full w-[15vw] object-cover object-left lg:block" />
+        <Image src="/style-art/hero-right.webp" alt="" width={376} height={1024} unoptimized className="absolute inset-y-0 right-0 hidden h-full w-[15vw] object-cover object-right lg:block" />
 
-        <div className="relative mx-auto max-w-4xl px-4 pb-20 pt-16 text-center sm:pb-28 sm:pt-24">
+        <div className="relative mx-auto max-w-3xl px-4 pb-10 pt-12 text-center sm:pt-20 lg:pb-24">
           <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Find the Best{" "}
-            <span className="text-teal-400">Tattoo Artists</span>{" "}
-            Near You
+            Find Your Tattoo Artist
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-stone-300">
             Browse {shopCount} tattoo shops and artists by style, city, and ratings.
@@ -111,7 +110,7 @@ export default async function HomePage() {
 
           {/* Quick browse links */}
           <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2">
-            <span className="text-xs text-stone-400">Popular:</span>
+            <span className="text-xs text-stone-300">Popular:</span>
             {[
               { label: "Traditional", href: "/categories/traditional" },
               { label: "Realism", href: "/categories/realism" },
@@ -129,20 +128,21 @@ export default async function HomePage() {
             ))}
           </div>
         </div>
+        <Image src="/style-art/hero-strip.webp" alt="" width={1024} height={370} unoptimized className="mx-auto w-full max-w-xl lg:hidden" />
       </section>
 
       {/* Popular Styles */}
       <section className="border-y border-stone-200/60 bg-stone-100/40 dark:border-stone-800/40 dark:bg-stone-900/30">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <h2 className="section-heading font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
+            <h2 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
               Browse by Style
             </h2>
             <p className="mt-4 text-stone-500 dark:text-stone-400">
               Find artists who specialize in your preferred tattoo style.
             </p>
           </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             {categories.slice(0, 12).map((category) => (
               <CategoryCard
                 key={category.id}
@@ -155,27 +155,27 @@ export default async function HomePage() {
       </section>
 
       {/* Top Cities */}
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
         <div className="mb-10">
-          <h2 className="section-heading font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
+          <h2 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
             Top Cities
           </h2>
           <p className="mt-4 text-stone-500 dark:text-stone-400">
             Explore the best tattoo scenes in major cities across the US.
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {cities.map((city) => (
-            <CityImageCard key={city.id} city={city} imageUrl={getCityImageUrl(city)} />
+        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
+          {cities.map((city, i) => (
+            <CityImageCard key={city.id} city={city} index={i} />
           ))}
         </div>
       </section>
 
       {/* Browse by State */}
       <section className="border-t border-stone-200/60 bg-stone-100/40 dark:border-stone-800/40 dark:bg-stone-900/30">
-        <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <h2 className="section-heading font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
+            <h2 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
               Browse by State
             </h2>
             <p className="mt-4 text-stone-500 dark:text-stone-400">
@@ -187,28 +187,33 @@ export default async function HomePage() {
               <Link
                 key={state.id}
                 href={`/tattoo-shops/${state.slug}`}
-                className="group flex h-24 w-[calc(50%-0.375rem)] flex-col items-center justify-center rounded-xl border border-stone-200/60 bg-white text-center transition-all hover:-translate-y-0.5 hover:border-teal-500/50 hover:shadow-lg sm:w-[calc(33.333%-0.5rem)] md:w-[calc(25%-0.5625rem)] lg:w-[calc(20%-0.6rem)] xl:w-[calc(16.666%-0.625rem)] dark:border-stone-700/50 dark:bg-stone-800/60 dark:hover:border-teal-500/40"
+                className={`group h-20 w-[calc(50%-0.375rem)] flex-col items-center justify-center rounded-xl border border-stone-200/60 bg-white text-center transition-all hover:-translate-y-0.5 hover:border-teal-500/50 hover:shadow-lg sm:w-[calc(33.333%-0.5rem)] md:w-[calc(25%-0.5625rem)] lg:w-[calc(20%-0.6rem)] xl:w-[calc(16.666%-0.625rem)] dark:border-stone-700/50 dark:bg-stone-800/60 dark:hover:border-teal-500/40 ${topStates.has(state.id) ? "flex" : "hidden sm:flex"}`}
               >
-                <span className="text-xs font-bold tracking-widest text-teal-500 dark:text-teal-400">
+                <span className="text-xs font-bold tracking-widest text-teal-700 dark:text-teal-400">
                   {state.abbreviation}
                 </span>
-                <span className="mt-1 block text-sm font-semibold text-stone-800 transition-colors group-hover:text-teal-600 dark:text-stone-200 dark:group-hover:text-teal-400">
+                <span className="mt-1 block text-sm font-semibold text-stone-800 transition-colors group-hover:text-teal-700 dark:text-stone-200 dark:group-hover:text-teal-400">
                   {state.name}
                 </span>
-                <span className="mt-0.5 text-xs text-stone-400 dark:text-stone-500">
+                <span className="mt-0.5 text-xs text-stone-500 dark:text-stone-500">
                   {state._count.listings} {state._count.listings === 1 ? "shop" : "shops"}
                 </span>
               </Link>
             ))}
+          </div>
+          <div className="mt-6 text-center sm:hidden">
+            <Link href="/tattoo-shops" className="font-semibold text-teal-700 underline">
+              See all states
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Popular Searches */}
       {popularSearches.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <section className="mx-auto max-w-7xl px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
           <div className="mb-10">
-            <h2 className="section-heading font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
+            <h2 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
               Popular Searches
             </h2>
             <p className="mt-4 text-stone-500 dark:text-stone-400">
@@ -220,7 +225,7 @@ export default async function HomePage() {
               <Link
                 key={combo.href}
                 href={combo.href}
-                className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-all hover:-translate-y-0.5 hover:border-teal-500 hover:text-teal-600 hover:shadow-md dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
+                className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-all hover:-translate-y-0.5 hover:border-teal-500 hover:text-teal-700 hover:shadow-md dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
               >
                 {combo.label}
               </Link>
@@ -230,7 +235,7 @@ export default async function HomePage() {
       )}
 
       {/* FAQ */}
-      <section className="mx-auto max-w-3xl px-4 py-20 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-3xl px-4 py-12 sm:py-20 sm:px-6 lg:px-8">
         <div className="mb-10 text-center">
           <h2 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
             Frequently Asked Questions
@@ -255,7 +260,7 @@ export default async function HomePage() {
 
       {/* CTA Section */}
       <section className="bg-stone-900">
-        <div className="mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:py-20 text-center sm:px-6 lg:px-8">
           <h2 className="font-display text-3xl font-bold text-white">
             Own a tattoo shop?
           </h2>
@@ -267,7 +272,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/for-shop-owners"
-              className="inline-flex rounded-full bg-teal-500 px-8 py-3.5 text-sm font-semibold text-white shadow-lg shadow-teal-500/25 transition-all hover:bg-teal-600 hover:shadow-xl hover:shadow-teal-500/30"
+              className="inline-flex rounded-full bg-teal-700 px-8 py-3.5 text-sm font-semibold text-white shadow-lg transition-all hover:bg-teal-800 hover:shadow-xl"
             >
               Claim Your Shop
             </Link>

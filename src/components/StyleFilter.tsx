@@ -17,13 +17,13 @@ type StyleFilterProps = {
 
 export function StyleFilter({ categories, basePath, activeStyle }: StyleFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0 sm:pb-0">
       <Link
         href={basePath}
         className={cn(
-          "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+          "shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
           !activeStyle
-            ? "bg-teal-500 text-white"
+            ? "bg-teal-700 text-white"
             : "bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
         )}
       >
@@ -34,9 +34,9 @@ export function StyleFilter({ categories, basePath, activeStyle }: StyleFilterPr
           key={cat.id}
           href={`${basePath}/style/${cat.slug}`}
           className={cn(
-            "rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
+            "shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors",
             activeStyle === cat.slug
-              ? "bg-teal-500 text-white"
+              ? "bg-teal-700 text-white"
               : "bg-stone-100 text-stone-700 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"
           )}
         >

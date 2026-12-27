@@ -35,14 +35,26 @@ export function PhotoGallery({
       ? Math.min(lightboxIndex, items.length - 1)
       : null;
 
+  // The first photo widens when needed so the last row has no gap
+  const n = items.length;
+  const firstPhoto = [
+    n % 2 ? "col-span-2 aspect-[2/1]" : "aspect-square",
+    n === 2 || n === 4 || n % 3 === 0
+      ? "sm:col-span-1 sm:aspect-square"
+      : n % 3 === 2
+        ? "sm:col-span-2 sm:aspect-[2/1]"
+        : "sm:col-span-3 sm:aspect-[2/1]",
+  ].join(" ");
+
   return (
     <>
-      {/* Uniform grid — all photos same size */}
-      <div className="mt-6 grid grid-cols-2 gap-1.5 overflow-hidden rounded-xl sm:grid-cols-3">
+      <div className={`mt-6 grid gap-1.5 overflow-hidden rounded-xl ${items.length === 1 ? "grid-cols-1" : items.length === 2 || items.length === 4 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"}`}>
         {items.map((src, i) => (
-          <div
+          <button
+            type="button"
             key={src}
-            className="relative aspect-square cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-800"
+            aria-label={`Open photo ${i + 1} of ${items.length}`}
+            className={`relative ${items.length === 1 ? "aspect-[4/3]" : i === 0 ? firstPhoto : "aspect-square"} cursor-pointer overflow-hidden bg-stone-100 dark:bg-stone-800`}
             onClick={() => setLightboxIndex(i)}
           >
             <Image
@@ -54,7 +66,7 @@ export function PhotoGallery({
               sizes="(max-width: 640px) 50vw, 33vw"
               onError={() => handleImageError(src)}
             />
-          </div>
+          </button>
         ))}
       </div>
 

@@ -35,28 +35,14 @@ export default function TattooProductsPage() {
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
       <section className="relative overflow-hidden bg-stone-950">
-        <div className="absolute inset-0 opacity-[0.03]" aria-hidden="true">
-          <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" strokeWidth="1" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#grid)" />
-          </svg>
-        </div>
-        <div
-          className="absolute left-1/2 top-0 -translate-x-1/2 h-[400px] w-[700px] rounded-full bg-teal-500/10 blur-3xl"
-          aria-hidden="true"
-        />
 
         <div className="relative mx-auto max-w-4xl px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
-          <Breadcrumbs items={breadcrumbs} />
+          <Breadcrumbs items={breadcrumbs} onDark />
 
           <div className="mt-4 text-center">
             <h1 className="font-display text-4xl font-bold tracking-tight text-white sm:text-5xl">
               Products We{" "}
-              <span className="text-teal-400">Actually Recommend</span>
+              Actually Recommend
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-stone-300">
               Aftercare that works, sun protection worth using, and supplies trusted
@@ -113,9 +99,8 @@ export default function TattooProductsPage() {
                     key={product.id}
                     className="group flex flex-col overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:shadow-md dark:border-stone-800 dark:bg-stone-900"
                   >
-                    {/* Product image or placeholder */}
-                    <div className="relative aspect-square w-full overflow-hidden bg-stone-100 dark:bg-stone-800">
-                      {product.image ? (
+                    {product.image && (
+                      <div className="relative aspect-square w-full overflow-hidden bg-stone-100">
                         <Image
                           src={product.image}
                           alt={product.name}
@@ -123,34 +108,16 @@ export default function TattooProductsPage() {
                           className="object-contain p-4 transition group-hover:scale-105"
                           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                         />
-                      ) : (
-                        <div className="flex h-full items-center justify-center">
-                          <svg
-                            className="h-16 w-16 text-stone-300 dark:text-stone-600"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth={1}
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z"
-                            />
-                          </svg>
-                        </div>
-                      )}
+                      </div>
+                    )}
 
-                      {/* Badge */}
+                    {/* Product info */}
+                    <div className="flex flex-1 flex-col p-5">
                       {product.badge && (
-                        <span className="absolute top-3 left-3 rounded-full bg-teal-500 px-2.5 py-0.5 text-xs font-semibold text-white shadow-sm">
+                        <span className="mb-2 self-start rounded-full bg-[#F3E3C8] px-2.5 py-0.5 text-xs font-semibold text-stone-900">
                           {product.badge}
                         </span>
                       )}
-                    </div>
-
-                    {/* Product info */}
-                    <div className="flex flex-1 flex-col p-4">
                       <h3 className="font-semibold text-stone-900 leading-snug dark:text-stone-100">
                         {product.name}
                       </h3>
@@ -166,7 +133,7 @@ export default function TattooProductsPage() {
                           href={product.affiliateUrl}
                           target="_blank"
                           rel="nofollow noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-teal-700"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-teal-700 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-teal-800"
                         >
                           Shop Now
                           <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -193,7 +160,7 @@ export default function TattooProductsPage() {
           </p>
           <Link
             href="/search"
-            className="mt-6 inline-flex rounded-full bg-teal-600 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 transition hover:bg-teal-700"
+            className="mt-6 inline-flex rounded-full bg-teal-700 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-600/20 transition hover:bg-teal-800"
           >
             Find a Tattoo Artist
           </Link>

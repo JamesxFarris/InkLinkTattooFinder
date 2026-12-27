@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
 
           <p className="mt-6 text-center text-sm text-stone-500 dark:text-stone-400">
             Remember your password?{" "}
-            <Link href="/login" className="text-teal-500 hover:underline">
+            <Link href="/login" className="text-teal-700 hover:underline">
               Sign in
             </Link>
           </p>

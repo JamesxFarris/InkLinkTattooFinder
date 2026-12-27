@@ -121,7 +121,7 @@ export function UpgradePage() {
 
         {/* Premium Plan */}
         <div className="relative rounded-2xl border-2 border-amber-400 bg-gradient-to-br from-amber-50 via-white to-amber-50/30 p-6 shadow-lg dark:from-amber-950/20 dark:via-stone-900 dark:to-amber-950/10 dark:border-amber-600">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 px-3 py-0.5 text-xs font-semibold text-white">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-amber-500 px-3 py-0.5 text-xs font-semibold text-stone-900">
             Recommended
           </div>
           <h2 className="flex items-center gap-2 text-lg font-semibold text-stone-900 dark:text-stone-100">
@@ -143,7 +143,7 @@ export function UpgradePage() {
           <button
             onClick={handleCheckout}
             disabled={loading}
-            className="mt-6 w-full rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-600 disabled:opacity-50"
+            className="mt-6 w-full rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-stone-900 transition-colors hover:bg-amber-400 disabled:opacity-50"
           >
             {loading ? "Redirecting..." : "Upgrade to Premium"}
           </button>

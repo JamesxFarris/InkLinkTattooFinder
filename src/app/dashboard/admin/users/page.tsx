@@ -61,7 +61,7 @@ export default async function AdminUsersPage({
         </div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
           <p className="text-sm text-stone-500 dark:text-stone-400">Admins</p>
-          <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">{adminCount}</p>
+          <p className="text-2xl font-bold text-teal-700 dark:text-teal-400">{adminCount}</p>
         </div>
         <div className="rounded-xl border border-stone-200 bg-white p-4 dark:border-stone-800 dark:bg-stone-900">
           <p className="text-sm text-stone-500 dark:text-stone-400">Last 7 Days</p>
@@ -81,7 +81,7 @@ export default async function AdminUsersPage({
           />
           <button
             type="submit"
-            className="rounded-lg bg-teal-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-700"
+            className="rounded-lg bg-teal-700 px-4 py-2 text-sm font-medium text-white transition hover:bg-teal-800"
           >
             Search
           </button>

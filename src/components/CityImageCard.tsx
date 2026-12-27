@@ -1,45 +1,28 @@
+import Image from "next/image";
 import Link from "@/components/Link";
-import { StockImage } from "./StockImage";
 import type { CityWithCount } from "@/types";
 
-export function CityImageCard({ city, imageUrl }: { city: CityWithCount; imageUrl: string }) {
+const ART = ["traditional", "neo-traditional", "japanese", "new-school", "flash-tattoos", "biomechanical"];
+
+/** Dark flash-sheet tile: city name over a chalk-line version of the flash art */
+export function CityImageCard({ city, index }: { city: CityWithCount; index: number }) {
   return (
     <Link
       href={`/tattoo-shops/${city.state.slug}/${city.slug}`}
-      className="group relative block h-48 overflow-hidden rounded-2xl shadow-[var(--card-shadow)] ring-1 ring-stone-900/[0.04] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--card-shadow-hover)] dark:ring-stone-700"
+      className="group relative isolate flex h-32 flex-col justify-end overflow-hidden rounded-2xl bg-stone-900 p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--card-shadow-hover)] sm:h-40 sm:p-5"
     >
-      <StockImage
-        src={imageUrl}
-        alt={`${city.name}, ${city.state.name} cityscape`}
-        fill
-        className="object-cover transition-transform duration-500 group-hover:scale-105"
+      <Image
+        src={`/style-art/${ART[index % ART.length]}.webp`}
+        alt=""
+        width={192}
+        height={192}
+        unoptimized
+        className="absolute -right-6 -top-6 -z-10 h-32 w-32 opacity-40 mix-blend-screen [filter:grayscale(1)_invert(1)_brightness(.85)_contrast(1.6)] transition-opacity duration-300 group-hover:opacity-60 sm:h-44 sm:w-44"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/25 to-transparent" />
-      <div className="absolute inset-0 flex flex-col justify-end p-5">
-        <h3 className="text-xl font-bold text-white">
-          {city.name}
-        </h3>
-        <p className="mt-1 text-sm text-white/80">
-          {city.state.name} &middot; {city._count.listings}{" "}
-          {city._count.listings === 1 ? "shop" : "shops"}
-        </p>
-      </div>
-      <div className="absolute top-4 right-4 flex h-8 w-8 items-center justify-center rounded-full bg-white/20 opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
-        <svg
-          className="h-4 w-4 text-white"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth={2}
-            d="M9 5l7 7-7 7"
-          />
-        </svg>
-      </div>
+      <h3 className="font-display text-lg font-bold leading-tight text-[#F3E3C8] sm:text-2xl">{city.name}</h3>
+      <p className="mt-1 text-xs text-stone-300 sm:text-sm">
+        {city.state.abbreviation} &middot; {city._count.listings} {city._count.listings === 1 ? "shop" : "shops"}
+      </p>
     </Link>
   );
 }

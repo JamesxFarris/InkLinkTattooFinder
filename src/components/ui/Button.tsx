@@ -18,7 +18,7 @@ export function Button({
       className={cn(
         "inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none",
         variant === "primary" &&
-          "bg-teal-500 text-white hover:bg-teal-600 focus:ring-teal-500",
+          "bg-teal-700 text-white hover:bg-teal-800 focus:ring-teal-500",
         variant === "secondary" &&
           "bg-stone-900 text-white hover:bg-stone-800 focus:ring-stone-500 dark:bg-stone-100 dark:text-stone-900 dark:hover:bg-stone-200",
         variant === "outline" &&

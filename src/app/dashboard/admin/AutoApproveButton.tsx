@@ -25,7 +25,7 @@ export function AutoApproveButton() {
             router.refresh();
           })
         }
-        className="mt-3 rounded-lg bg-teal-600 px-4 py-2 font-medium text-white transition hover:bg-teal-700 disabled:opacity-50"
+        className="mt-3 rounded-lg bg-teal-700 px-4 py-2 font-medium text-white transition hover:bg-teal-800 disabled:opacity-50"
       >
         {isPending ? "Checking..." : "Check everything waiting now"}
       </button>

@@ -27,14 +27,14 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
     return (
       <div className="rounded-xl border border-teal-500/30 bg-teal-500/10 p-6">
         <div className="flex items-center gap-2">
-          <svg className="h-5 w-5 text-teal-600 dark:text-teal-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+          <svg className="h-5 w-5 text-teal-700 dark:text-teal-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
           </svg>
-          <span className="font-semibold text-teal-600 dark:text-teal-400">You own this listing</span>
+          <span className="font-semibold text-teal-700 dark:text-teal-400">You own this listing</span>
         </div>
         <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
           Manage this listing from your{" "}
-          <Link href="/dashboard" className="text-teal-600 hover:underline dark:text-teal-400">
+          <Link href="/dashboard" className="text-teal-700 hover:underline dark:text-teal-400">
             dashboard
           </Link>.
         </p>
@@ -55,7 +55,7 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
         <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
           If you haven&apos;t confirmed your email yet, open the link we sent you and
           your claim will be approved automatically. You can resend it from your{" "}
-          <Link href="/dashboard" className="text-teal-600 hover:underline dark:text-teal-400">
+          <Link href="/dashboard" className="text-teal-700 hover:underline dark:text-teal-400">
             dashboard
           </Link>.
         </p>
@@ -70,7 +70,7 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
         <h3 className="font-semibold text-stone-900 dark:text-stone-100">Own this business?</h3>
         <p className="mt-2 text-sm text-stone-500 dark:text-stone-400">
           Your previous claim was not approved.{" "}
-          <Link href="/contact" className="text-teal-600 hover:underline dark:text-teal-400">Contact us</Link> if you believe this was an error.
+          <Link href="/contact" className="text-teal-700 hover:underline dark:text-teal-400">Contact us</Link> if you believe this was an error.
         </p>
       </div>
     );
@@ -86,7 +86,7 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
         </p>
         <Link
           href={`/register?callbackUrl=${encodeURIComponent(`/tattoo-shops/${stateSlug}/${citySlug}/${listingSlug}#claim`)}`}
-          className="mt-4 inline-block rounded-lg bg-teal-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-600"
+          className="mt-4 inline-block rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800"
         >
           Sign Up to Claim
         </Link>
@@ -133,7 +133,7 @@ export function ClaimButton({ listingId, listingSlug, citySlug, stateSlug, exist
       <button
         onClick={handleClaim}
         disabled={loading}
-        className="mt-4 rounded-lg bg-teal-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-600 disabled:opacity-50"
+        className="mt-4 rounded-lg bg-teal-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-50"
       >
         {loading ? "Claiming..." : "Claim this Business"}
       </button>

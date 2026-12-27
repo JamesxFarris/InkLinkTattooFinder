@@ -1,6 +1,7 @@
 export const dynamic = "force-dynamic";
 
 import Link from "@/components/Link";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
 import { getAllCategories } from "@/lib/queries";
@@ -17,7 +18,6 @@ export const metadata: Metadata = fullMeta({
 type StyleGuide = {
   slug: string;
   name: string;
-  icon: string;
   headline: string;
   description: string;
   characteristics: string[];
@@ -29,7 +29,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "traditional",
     name: "Traditional (American Traditional)",
-    icon: "⚓",
     headline: "Bold lines, bright colors, and timeless Americana",
     description:
       "American Traditional is one of the oldest and most recognizable tattoo styles. Pioneered by legends like Sailor Jerry, it features thick black outlines, a limited but vibrant color palette (red, green, yellow, blue), and iconic imagery like anchors, eagles, roses, and pin-up girls. The style is built to age well — those bold lines hold up for decades.",
@@ -48,7 +47,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "neo-traditional",
     name: "Neo-Traditional",
-    icon: "🌹",
     headline: "Traditional roots with modern detail and color range",
     description:
       "Neo-Traditional takes the bold outlines of American Traditional and expands the palette and detail. You get richer color gradients, more complex compositions, and a wider range of subject matter — from ornate animal portraits to elaborate floral arrangements. Think of it as Traditional's more detailed, art-nouveau-influenced sibling.",
@@ -67,7 +65,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "realism",
     name: "Realism",
-    icon: "📷",
     headline: "Photorealistic imagery brought to life on skin",
     description:
       "Realism tattoos aim to replicate photographs or real life as closely as possible. This style demands exceptional technical skill — artists use subtle shading, precise detail, and careful light/shadow work to create tattoos that look like actual photos on skin. Portraits, nature scenes, and animals are popular subjects.",
@@ -86,7 +83,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "japanese",
     name: "Japanese (Irezumi)",
-    icon: "🐉",
     headline: "Large-scale, story-driven art rooted in centuries of tradition",
     description:
       "Japanese tattooing (Irezumi) is one of the most respected traditions in the tattoo world. Designs typically feature large-scale compositions with specific symbolic imagery — koi fish (perseverance), dragons (wisdom and strength), cherry blossoms (the fleeting nature of life), and waves. Background elements like wind bars, clouds, and water tie the composition together into a cohesive bodysuit or sleeve.",
@@ -105,7 +101,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "blackwork",
     name: "Blackwork",
-    icon: "◼",
     headline: "Bold, graphic, and striking in pure black ink",
     description:
       "Blackwork encompasses any tattoo done primarily or entirely in black ink. This ranges from heavy solid black fills and geometric patterns to ornamental designs and illustrative work. The style is versatile — it can be minimalist or maximalist, delicate or bold. What ties it together is the commitment to black ink as the sole medium.",
@@ -124,7 +119,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "watercolor",
     name: "Watercolor",
-    icon: "🎨",
     headline: "Painterly splashes of color that look like art on canvas",
     description:
       "Watercolor tattoos mimic the look of watercolor paintings — soft color gradients, splashes, drips, and blends that appear to flow freely on the skin. Many artists combine watercolor backgrounds with fine-line or illustrative elements to give the design structure. Pure watercolor (without outlines) can fade faster, so many artists incorporate subtle line work for longevity.",
@@ -143,7 +137,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "fine-line",
     name: "Fine Line",
-    icon: "✨",
     headline: "Delicate, precise, and beautifully understated",
     description:
       "Fine line tattooing uses thin, precise needles to create delicate designs with incredible detail. Popular subjects include botanicals, small symbols, script, micro-portraits, and minimalist illustrations. The style has surged in popularity thanks to its elegant, understated look. Fine line work requires a very steady hand and specialized equipment.",
@@ -162,7 +155,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "tribal",
     name: "Tribal",
-    icon: "🔱",
     headline: "Bold black patterns rooted in indigenous traditions",
     description:
       "Tribal tattooing has roots in cultures worldwide — Polynesian, Maori, Samoan, Celtic, and many others. Authentic tribal work carries deep cultural significance, with patterns that tell stories of heritage, rank, and personal history. Modern tribal tattoos often draw from these traditions with bold black patterns, flowing curves, and sharp points designed to complement the body's natural contours.",
@@ -181,7 +173,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "geometric",
     name: "Geometric",
-    icon: "🔷",
     headline: "Sacred geometry, patterns, and mathematical precision",
     description:
       "Geometric tattoos use shapes, patterns, and mathematical precision to create visually striking designs. From sacred geometry (Flower of Life, Metatron's Cube) to animal portraits built from geometric shapes, this style appeals to those who find beauty in symmetry and structure. Precision is everything — even small inconsistencies are visible.",
@@ -200,7 +191,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "minimalist",
     name: "Minimalist",
-    icon: "○",
     headline: "Less is more — simple, clean, and intentional",
     description:
       "Minimalist tattoos strip designs down to their essence. Using clean lines, simple shapes, and plenty of negative space, this style makes a statement through restraint. Small symbols, single-line drawings, tiny icons, and simple text are all popular choices. The appeal is in the elegance of simplicity.",
@@ -219,7 +209,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "dotwork",
     name: "Dotwork",
-    icon: "⠿",
     headline: "Intricate designs created entirely from individual dots",
     description:
       "Dotwork is exactly what it sounds like — tattoos created by placing thousands of individual dots to build up shading, patterns, and imagery. The technique creates a distinctive textured look that differs from traditional line-and-shade work. Dotwork is commonly used for mandalas, geometric designs, and ornamental patterns, but skilled artists can create virtually anything with dots alone.",
@@ -238,7 +227,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "chicano",
     name: "Chicano",
-    icon: "🙏",
     headline: "Black and grey storytelling rooted in Mexican-American culture",
     description:
       "Chicano tattooing emerged from Mexican-American communities in Southern California. The style is characterized by fine black and grey work, smooth shading, and cultural imagery — religious iconography (praying hands, the Virgin Mary), lowriders, sugar skulls, roses, and script lettering. The style carries deep cultural significance and tells stories of faith, family, struggle, and pride.",
@@ -257,7 +245,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "illustrative",
     name: "Illustrative",
-    icon: "🖊️",
     headline: "Where drawing and illustration meet skin",
     description:
       "Illustrative tattooing bridges the gap between fine art illustration and tattoo. It looks like a drawing or print brought to life on skin — think book illustrations, editorial art, or graphic novel imagery. The style is broad and flexible, borrowing techniques from etching, woodcut, sketch work, and pen-and-ink illustration.",
@@ -276,7 +263,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "script-lettering",
     name: "Script & Lettering",
-    icon: "𝓐",
     headline: "Words that matter, crafted in custom typography",
     description:
       "Script and lettering tattoos transform words into art. From elegant cursive and calligraphy to bold block letters and graffiti-inspired fonts, the style of lettering sets the tone for the message. Good lettering artists understand typography, spacing, flow, and how text reads on curved body surfaces — this is harder than it looks.",
@@ -295,7 +281,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "trash-polka",
     name: "Trash Polka",
-    icon: "🔴",
     headline: "Chaotic, collage-style art in red and black",
     description:
       "Trash Polka was created by German artists Simone Pfaff and Volko Merschky. It combines realistic imagery with abstract, graphic elements — smeared paint strokes, geometric shapes, text fragments, and bold splashes of red and black. The result looks like a mixed-media collage on skin. It's intentionally chaotic, breaking traditional tattoo rules in favor of artistic expression.",
@@ -314,7 +299,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "new-school",
     name: "New School",
-    icon: "🎪",
     headline: "Cartoon-like, exaggerated, and bursting with color",
     description:
       "New School is the loud, fun cousin of Traditional tattooing. It features exaggerated proportions, cartoon-like characters, wild color palettes, and a sense of humor. Think graffiti art, comic books, and 90s cartoons. Heavy outlines are still present (borrowed from Traditional), but everything is cranked up — bigger, brighter, and more expressive.",
@@ -333,7 +317,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "surrealism",
     name: "Surrealism",
-    icon: "🌀",
     headline: "Dreamlike imagery that bends reality",
     description:
       "Surrealist tattoos draw from the art movement pioneered by Salvador Dalí and René Magritte. Expect melting objects, impossible scenes, dreamlike compositions, and imagery that challenges perception. The style often combines realistic rendering with impossible or fantastical elements, creating tattoos that are conversation starters.",
@@ -352,7 +335,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "biomechanical",
     name: "Biomechanical",
-    icon: "⚙️",
     headline: "Mechanical and organic fusion beneath the skin",
     description:
       "Biomechanical tattoos create the illusion that the skin has been peeled back to reveal mechanical or alien structures underneath — gears, pistons, cables, and circuits intertwined with muscle and bone. Popularized by H.R. Giger's art for the Alien franchise, this style requires exceptional understanding of anatomy, perspective, and 3D rendering.",
@@ -371,7 +353,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "portrait",
     name: "Portrait",
-    icon: "👤",
     headline: "Realistic faces of people and pets preserved in ink",
     description:
       "Portrait tattoos capture the likeness of real people, beloved pets, or iconic figures. This is widely considered one of the most difficult tattoo styles — even slight inaccuracies in proportions or shading are immediately noticeable because our brains are wired to recognize faces. The best portrait artists can capture not just appearance but emotion and personality.",
@@ -390,7 +371,6 @@ const styleGuides: StyleGuide[] = [
   {
     slug: "cover-up",
     name: "Cover-Up",
-    icon: "🔄",
     headline: "Transform an old tattoo into something you love",
     description:
       "Cover-up tattooing is the art of designing a new tattoo that completely conceals an existing one. This requires specialized skill — the artist must work with (not against) the existing ink, using strategic design choices, darker tones, and clever placement to hide what's underneath. A good cover-up artist can turn a tattoo you regret into one you're proud of.",
@@ -434,7 +414,7 @@ export default async function StylesGuidePage() {
       />
 
       <div className="max-w-3xl">
-        <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100 sm:text-4xl">
+        <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100 sm:text-4xl">
           Tattoo Styles Guide
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-stone-600 dark:text-stone-400">
@@ -454,9 +434,9 @@ export default async function StylesGuidePage() {
             <a
               key={s.slug}
               href={`#${s.slug}`}
-              className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 transition-colors hover:border-teal-500 hover:text-teal-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
+              className="rounded-full border border-stone-200 bg-white px-3 py-1.5 text-sm font-medium text-stone-700 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
             >
-              {s.icon} {s.name.split(" (")[0]}
+              {s.name.split(" (")[0]}
             </a>
           ))}
         </div>
@@ -473,12 +453,12 @@ export default async function StylesGuidePage() {
               className="scroll-mt-24 rounded-2xl border border-stone-200 bg-white p-6 dark:border-stone-700 dark:bg-stone-900 sm:p-8"
             >
               <div className="flex items-start gap-4">
-                <span className="text-4xl">{style.icon}</span>
+                <CategoryIcon slug={style.slug} className="h-20 w-20 sm:h-24 sm:w-24" />
                 <div>
                   <h2 className="text-2xl font-bold text-stone-900 dark:text-stone-100">
                     {style.name}
                   </h2>
-                  <p className="mt-1 text-lg font-medium text-teal-600 dark:text-teal-400">
+                  <p className="mt-1 text-lg font-medium text-teal-700 dark:text-teal-400">
                     {style.headline}
                   </p>
                 </div>
@@ -500,7 +480,7 @@ export default async function StylesGuidePage() {
                         className="flex items-start gap-2 text-sm text-stone-600 dark:text-stone-400"
                       >
                         <svg
-                          className="mt-0.5 h-4 w-4 shrink-0 text-teal-500"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-teal-700"
                           fill="currentColor"
                           viewBox="0 0 20 20"
                           aria-hidden="true"
@@ -542,7 +522,7 @@ export default async function StylesGuidePage() {
                 <div className="mt-6 border-t border-stone-100 pt-4 dark:border-stone-800">
                   <Link
                     href={`/categories/${style.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-teal-500 transition-colors hover:text-teal-600 dark:text-teal-400 dark:hover:text-teal-300"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-teal-700 transition-colors hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
                   >
                     Find {style.name.split(" (")[0]} Artists Near You
                     <svg
@@ -579,7 +559,7 @@ export default async function StylesGuidePage() {
         <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/search"
-            className="rounded-full bg-teal-500 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-500/25 transition-all hover:bg-teal-600 hover:shadow-xl"
+            className="rounded-full bg-teal-700 px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:bg-teal-800 hover:shadow-xl"
           >
             Search Artists
           </Link>

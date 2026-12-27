@@ -54,7 +54,7 @@ export default async function DashboardPage() {
           ) : (
             <p className="text-sm text-stone-500 dark:text-stone-400">
               You don&apos;t own any listings yet.{" "}
-              <Link href="/dashboard/claim" className="text-teal-600 hover:underline dark:text-teal-400">
+              <Link href="/dashboard/claim" className="text-teal-700 hover:underline dark:text-teal-400">
                 Claim a listing
               </Link>{" "}
               to get started.
@@ -93,7 +93,7 @@ export default async function DashboardPage() {
                   <div className="flex items-center gap-2">
                     <span className="text-amber-500">&#9733;</span>
                     <span className="font-semibold text-stone-900 dark:text-stone-100">Upgrade to Premium</span>
-                    <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-white">$14/mo</span>
+                    <span className="rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-stone-900">$14/mo</span>
                   </div>
                   <p className="mt-1.5 text-sm text-stone-600 dark:text-stone-400">
                     Get a featured badge, priority placement in search results, 24 photos, and a custom booking button.
@@ -102,7 +102,7 @@ export default async function DashboardPage() {
                 </div>
                 <Link
                   href="/dashboard/upgrade"
-                  className="shrink-0 rounded-lg bg-amber-500 px-5 py-2.5 text-center text-sm font-semibold text-white shadow-sm shadow-amber-500/25 transition-all hover:bg-amber-600 hover:shadow-md hover:shadow-amber-500/30"
+                  className="shrink-0 rounded-lg bg-amber-500 px-5 py-2.5 text-center text-sm font-semibold text-stone-900 shadow-sm transition-all hover:bg-amber-400 hover:shadow-md"
                 >
                   Upgrade Now
                 </Link>

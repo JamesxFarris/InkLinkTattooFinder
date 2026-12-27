@@ -35,7 +35,7 @@ export default async function StatesIndexPage() {
 
       <Breadcrumbs items={[{ label: "Tattoo Shops" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Find Tattoo Shops & Artists in Every State
       </h1>
       <p className="mt-2 max-w-2xl text-stone-600 dark:text-stone-400">
@@ -46,7 +46,7 @@ export default async function StatesIndexPage() {
       <div className="mt-8">
         <StatsBar
           stats={[
-            { label: "States", value: states.length },
+            { label: "States and DC", value: states.length },
             { label: "Total Shops", value: totalListings.toLocaleString() },
             { label: "Cities Covered", value: totalCities.toLocaleString() },
           ]}

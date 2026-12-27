@@ -133,7 +133,7 @@ export default async function CityStylePage({ params }: Props) {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         {listings.length} {category.name} Tattoo{" "}
         {listings.length === 1 ? "Artist" : "Artists"} in {city.name},{" "}
         {city.state.abbreviation}
@@ -181,7 +181,7 @@ export default async function CityStylePage({ params }: Props) {
       <div className="mt-10 text-center">
         <Link
           href={basePath}
-          className="text-sm font-semibold text-teal-500 hover:text-teal-600 dark:text-teal-400"
+          className="text-sm font-semibold text-teal-700 hover:text-teal-700 dark:text-teal-400"
         >
           &larr; All tattoo shops in {city.name}
         </Link>
@@ -216,7 +216,7 @@ export default async function CityStylePage({ params }: Props) {
       <section className="mt-10">
         <Link
           href={`/categories/${styleSlug}`}
-          className="text-sm font-semibold text-teal-500 hover:text-teal-600 dark:text-teal-400"
+          className="text-sm font-semibold text-teal-700 hover:text-teal-700 dark:text-teal-400"
         >
           Browse all {category.name} tattoo artists nationwide &rarr;
         </Link>

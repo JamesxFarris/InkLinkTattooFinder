@@ -40,11 +40,11 @@ export function AdminCityRow({ city }: CityRowProps) {
           <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
             {city.listingCount} {city.listingCount === 1 ? "listing" : "listings"}
             {city.population && (
-              <span className="ml-3 text-stone-400 dark:text-stone-500">
+              <span className="ml-3 text-stone-500 dark:text-stone-500">
                 Pop. {city.population.toLocaleString()}
               </span>
             )}
-            <span className="ml-3 text-stone-400 dark:text-stone-500">
+            <span className="ml-3 text-stone-500 dark:text-stone-500">
               /{city.slug}
             </span>
           </p>

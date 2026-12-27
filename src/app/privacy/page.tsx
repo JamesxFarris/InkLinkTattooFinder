@@ -22,7 +22,7 @@ export default function PrivacyPage() {
       })} />
       <Breadcrumbs items={[{ label: "Privacy Policy" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Privacy Policy
       </h1>
 
@@ -34,14 +34,14 @@ export default function PrivacyPage() {
           &quot;us,&quot; or &quot;our&quot;), accessible at{" "}
           <a
             href="https://inklinktattoofinder.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             https://inklinktattoofinder.com
           </a>
           . This Privacy Policy explains how we collect, use, disclose, and
           safeguard your information when you visit our website. Please also
           review our{" "}
-          <Link href="/terms" className="text-teal-500 hover:underline">
+          <Link href="/terms" className="text-teal-700 hover:underline">
             Terms of Service
           </Link>{" "}
           for the rules governing your use of InkLink.
@@ -115,7 +115,7 @@ export default function PrivacyPage() {
           owners may request updates or removal by contacting us at{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>
@@ -139,7 +139,7 @@ export default function PrivacyPage() {
               href="https://cloudinary.com/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-teal-500 hover:underline"
+              className="text-teal-700 hover:underline"
             >
               Cloudinary Privacy Policy
             </a>
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
               href="https://railway.app/legal/privacy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-teal-500 hover:underline"
+              className="text-teal-700 hover:underline"
             >
               Railway Privacy Policy
             </a>
@@ -176,7 +176,7 @@ export default function PrivacyPage() {
               href="https://osmfoundation.org/wiki/Privacy_Policy"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-teal-500 hover:underline"
+              className="text-teal-700 hover:underline"
             >
               OpenStreetMap Foundation Privacy Policy
             </a>
@@ -295,7 +295,7 @@ export default function PrivacyPage() {
           To exercise any of these rights, please contact us at{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>{" "}
@@ -315,7 +315,7 @@ export default function PrivacyPage() {
           us with personal information, please contact us at{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>{" "}
@@ -353,7 +353,7 @@ export default function PrivacyPage() {
           no method of transmission over the Internet or electronic storage is
           100% secure, and we cannot guarantee absolute security. Please see
           our{" "}
-          <Link href="/terms" className="text-teal-500 hover:underline">
+          <Link href="/terms" className="text-teal-700 hover:underline">
             Terms of Service
           </Link>{" "}
           for additional details on liability limitations.
@@ -386,7 +386,7 @@ export default function PrivacyPage() {
           Email:{" "}
           <a
             href="mailto:inklinktattoofinder@gmail.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             inklinktattoofinder@gmail.com
           </a>
@@ -394,14 +394,14 @@ export default function PrivacyPage() {
           Website:{" "}
           <a
             href="https://inklinktattoofinder.com"
-            className="text-teal-500 hover:underline"
+            className="text-teal-700 hover:underline"
           >
             https://inklinktattoofinder.com
           </a>
         </p>
         <p>
           Please also review our{" "}
-          <Link href="/terms" className="text-teal-500 hover:underline">
+          <Link href="/terms" className="text-teal-700 hover:underline">
             Terms of Service
           </Link>{" "}
           for the complete terms governing your use of InkLink Tattoo Finder.

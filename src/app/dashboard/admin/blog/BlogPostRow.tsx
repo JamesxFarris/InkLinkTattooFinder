@@ -5,8 +5,8 @@ import Link from "@/components/Link";
 import { deletePost } from "./actions";
 
 const statusStyles: Record<string, string> = {
-  published: "bg-green-500/10 text-green-400 border-green-500/30",
-  draft: "bg-yellow-500/10 text-yellow-400 border-yellow-500/30",
+  published: "bg-green-500/10 text-green-800 border-green-500/30",
+  draft: "bg-yellow-500/10 text-yellow-800 border-yellow-500/30",
 };
 
 type BlogPostRowProps = {
@@ -62,14 +62,14 @@ export function BlogPostRow({ post }: BlogPostRowProps) {
             {post.status === "published" && (
               <Link
                 href={`/blog/${post.slug}`}
-                className="text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+                className="text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
               >
                 View
               </Link>
             )}
             <Link
               href={`/dashboard/admin/blog/${post.id}/edit`}
-              className="text-teal-600 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
+              className="text-teal-700 hover:text-teal-700 dark:text-teal-400 dark:hover:text-teal-300"
             >
               Edit
             </Link>
@@ -86,7 +86,7 @@ export function BlogPostRow({ post }: BlogPostRowProps) {
           <button
             onClick={handleDelete}
             disabled={loading}
-            className="rounded-lg bg-red-600/20 px-3 py-1.5 text-xs font-medium text-red-400 transition hover:bg-red-600/30 disabled:opacity-50"
+            className="rounded-lg bg-red-600/20 px-3 py-1.5 text-xs font-medium text-red-800 transition hover:bg-red-600/30 disabled:opacity-50"
           >
             Delete
           </button>

@@ -137,7 +137,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
         {isGeoSearch && (
           <div className="mb-6 rounded-xl bg-teal-50 p-4 ring-1 ring-teal-200 dark:bg-teal-950/30 dark:ring-teal-800">
             <div className="flex items-start gap-3">
-              <svg className="mt-0.5 h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
               </svg>
               <div>
@@ -148,7 +148,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
                   Within {radius} miles &middot; {total} {total === 1 ? "shop" : "shops"} found
                 </p>
                 {nearestCities.length > 0 && (
-                  <p className="mt-1 text-xs text-teal-600 dark:text-teal-400">
+                  <p className="mt-1 text-xs text-teal-700 dark:text-teal-400">
                     Nearest cities: {nearestCities.map((c) => `${c.name} (${c.distance} mi)`).join(", ")}
                   </p>
                 )}
@@ -170,7 +170,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
                     href={`/search?${radiusParams.toString()}`}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       r === radius
-                        ? "bg-teal-600 text-white"
+                        ? "bg-teal-700 text-white"
                         : "bg-teal-100 text-teal-700 hover:bg-teal-200 dark:bg-teal-900 dark:text-teal-300 dark:hover:bg-teal-800"
                     }`}
                   >
@@ -186,7 +186,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
         {isZip && geoResult && (
           <div className="mb-6 rounded-xl bg-teal-50 p-4 ring-1 ring-teal-200 dark:bg-teal-950/30 dark:ring-teal-800">
             <div className="flex items-start gap-3">
-              <svg className="mt-0.5 h-5 w-5 shrink-0 text-teal-600 dark:text-teal-400" fill="currentColor" viewBox="0 0 20 20">
+              <svg className="mt-0.5 h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clipRule="evenodd" />
               </svg>
               <div>
@@ -197,7 +197,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
                   Within {radius} miles &middot; {total} {total === 1 ? "shop" : "shops"} found
                 </p>
                 {nearestCities.length > 0 && (
-                  <p className="mt-1 text-xs text-teal-600 dark:text-teal-400">
+                  <p className="mt-1 text-xs text-teal-700 dark:text-teal-400">
                     Nearest cities: {nearestCities.map((c) => `${c.name} (${c.distance} mi)`).join(", ")}
                   </p>
                 )}
@@ -218,7 +218,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
                     href={`/search?${radiusParams.toString()}`}
                     className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       r === radius
-                        ? "bg-teal-600 text-white"
+                        ? "bg-teal-700 text-white"
                         : "bg-teal-100 text-teal-700 hover:bg-teal-200 dark:bg-teal-900 dark:text-teal-300 dark:hover:bg-teal-800"
                     }`}
                   >
@@ -252,7 +252,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
         {/* Claimed legend */}
         {listings.some((l) => l.ownerId) && (
           <div className="mb-4 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
-            <svg className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="h-3.5 w-3.5 text-teal-700 dark:text-teal-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>= Claimed by the owner</span>
@@ -267,7 +267,7 @@ async function SearchResults({ searchParams }: { searchParams: Props["searchPara
               return (
                 <div key={listing.id} className="relative">
                   {dist != null && (
-                    <span className="absolute -top-2 -right-2 z-10 rounded-full bg-teal-600 px-2 py-0.5 text-xs font-bold text-white shadow-md">
+                    <span className="absolute -top-2 -right-2 z-10 rounded-full bg-teal-700 px-2 py-0.5 text-xs font-bold text-white shadow-md">
                       {dist < 1 ? "< 1 mi" : `${Math.round(dist)} mi`}
                     </span>
                   )}
@@ -296,7 +296,7 @@ export default async function SearchPage({ searchParams }: Props) {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       <Breadcrumbs items={[{ label: "Search" }]} />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         Search Tattoo Shops
       </h1>
       <div className="mt-4 mb-8">

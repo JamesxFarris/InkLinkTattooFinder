@@ -14,9 +14,9 @@ export function CategoryCard({
   return (
     <Link
       href={href}
-      className="group flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-3 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500 hover:shadow-md"
+      className="group flex flex-col items-center gap-2 rounded-2xl border border-stone-200 bg-white p-3 text-center shadow-sm sm:flex-row sm:gap-4 sm:text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-teal-500 hover:shadow-md"
     >
-      <CategoryIcon slug={category.slug} />
+      <CategoryIcon slug={category.slug} className="h-28 w-28 sm:h-24 sm:w-24" />
       <div className="min-w-0 flex-1">
         <h3 className="font-bold text-stone-900 transition-colors group-hover:text-teal-700">
           {category.name}
@@ -26,7 +26,7 @@ export function CategoryCard({
         </p>
       </div>
       <svg
-        className="mr-2 h-5 w-5 shrink-0 text-stone-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-teal-600"
+        className="mr-2 hidden h-5 w-5 shrink-0 sm:block text-stone-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-teal-700"
         fill="none"
         stroke="currentColor"
         viewBox="0 0 24 24"

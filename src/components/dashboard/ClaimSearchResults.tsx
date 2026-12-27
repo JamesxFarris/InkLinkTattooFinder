@@ -83,7 +83,7 @@ export function ClaimSearchResults() {
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-teal-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-600 disabled:opacity-50"
+          className="rounded-lg bg-teal-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-50"
         >
           {loading ? "Searching..." : "Search"}
         </button>
@@ -100,9 +100,9 @@ export function ClaimSearchResults() {
           <p className="text-stone-500 dark:text-stone-400">
             No shops found matching &ldquo;{query}&rdquo;.
           </p>
-          <p className="mt-2 text-sm text-stone-400 dark:text-stone-500">
+          <p className="mt-2 text-sm text-stone-500 dark:text-stone-500">
             Don&apos;t see your shop?{" "}
-            <Link href="/list-your-shop" className="text-teal-600 hover:underline dark:text-teal-400">
+            <Link href="/list-your-shop" className="text-teal-700 hover:underline dark:text-teal-400">
               Add it as a new listing
             </Link>.
           </p>
@@ -119,7 +119,7 @@ export function ClaimSearchResults() {
               <div>
                 <Link
                   href={`/tattoo-shops/${listing.stateSlug}/${listing.citySlug}/${listing.slug}`}
-                  className="font-medium text-stone-900 hover:text-teal-600 dark:text-stone-100 dark:hover:text-teal-400"
+                  className="font-medium text-stone-900 hover:text-teal-700 dark:text-stone-100 dark:hover:text-teal-400"
                 >
                   {listing.name}
                 </Link>
@@ -140,7 +140,7 @@ export function ClaimSearchResults() {
                   <button
                     onClick={() => handleClaim(listing.id)}
                     disabled={claimingId === listing.id}
-                    className="rounded-lg bg-teal-500 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-600 disabled:opacity-50"
+                    className="rounded-lg bg-teal-700 px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-teal-800 disabled:opacity-50"
                   >
                     {claimingId === listing.id ? "Claiming..." : "Claim"}
                   </button>

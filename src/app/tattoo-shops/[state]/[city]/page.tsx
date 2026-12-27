@@ -134,7 +134,7 @@ export default async function CityPillarPage({ params }: Props) {
         ]}
       />
 
-      <h1 className="text-3xl font-bold text-stone-900 dark:text-stone-100">
+      <h1 className="font-display text-3xl font-bold text-stone-900 dark:text-stone-100">
         {stats.listingCount} Best Tattoo Shops in {city.name},{" "}
         {city.state.abbreviation}
       </h1>
@@ -143,7 +143,7 @@ export default async function CityPillarPage({ params }: Props) {
         {city.state.name}. Compare ratings, styles, and hours all in one place.
       </p>
 
-      <div className="mt-8">
+      <div className="mt-5">
         <StatsBar
           stats={[
             { label: "Total Shops", value: stats.listingCount },
@@ -156,16 +156,9 @@ export default async function CityPillarPage({ params }: Props) {
         />
       </div>
 
-      {/* City SEO intro */}
-      {CITY_INTROS[citySlug] && (
-        <p className="mt-6 max-w-3xl text-stone-600 dark:text-stone-400 leading-relaxed">
-          {CITY_INTROS[citySlug]}
-        </p>
-      )}
-
       {/* Style filter */}
       {categories.length > 0 && (
-        <div className="mt-8">
+        <div className="mt-5">
           <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
             Filter by Style
           </h2>
@@ -182,19 +175,9 @@ export default async function CityPillarPage({ params }: Props) {
         </div>
       )}
 
-      {/* Claimed legend */}
-      {listings.some((l) => l.ownerId) && (
-        <div className="mt-8 flex items-center gap-1.5 text-xs text-stone-500 dark:text-stone-400">
-          <svg className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden="true">
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span>= Claimed by the owner</span>
-        </div>
-      )}
-
       {/* Featured Listings */}
       {featured.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-6 sm:mt-10">
           <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-100">
             Featured Shops
           </h2>
@@ -208,7 +191,7 @@ export default async function CityPillarPage({ params }: Props) {
 
       {/* All Listings with search */}
       {regular.length > 0 && (
-        <section className="mt-10">
+        <section className="mt-6 sm:mt-10">
           {featured.length > 0 && (
             <h2 className="mb-4 text-xl font-semibold text-stone-900 dark:text-stone-100">
               All Shops
@@ -220,6 +203,13 @@ export default async function CityPillarPage({ params }: Props) {
             emptyMessage={`No tattoo shops found in ${city.name} yet. Check back soon!`}
           />
         </section>
+      )}
+
+      {/* City SEO intro */}
+      {CITY_INTROS[citySlug] && (
+        <p className="mt-12 max-w-3xl text-stone-600 dark:text-stone-400 leading-relaxed">
+          {CITY_INTROS[citySlug]}
+        </p>
       )}
 
       {/* FAQ */}
@@ -248,7 +238,7 @@ export default async function CityPillarPage({ params }: Props) {
               <Link
                 key={cat.id}
                 href={`/categories/${cat.slug}`}
-                className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-teal-500 hover:text-teal-600 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
+                className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-teal-500 hover:text-teal-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:border-teal-500 dark:hover:text-teal-400"
               >
                 {cat.name} Nationwide
               </Link>
@@ -274,7 +264,7 @@ export default async function CityPillarPage({ params }: Props) {
       <div className="mt-10 text-center">
         <Link
           href={`/tattoo-shops/${city.state.slug}`}
-          className="text-sm font-semibold text-teal-500 hover:text-teal-600 dark:text-teal-400"
+          className="text-sm font-semibold text-teal-700 hover:text-teal-700 dark:text-teal-400"
         >
           &larr; All cities in {city.state.name}
         </Link>

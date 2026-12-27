@@ -47,7 +47,7 @@ export default async function VerifyEmailPage(props: {
               </div>
               <Link
                 href="/dashboard"
-                className="mt-6 block w-full rounded-lg bg-teal-500 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-600"
+                className="mt-6 block w-full rounded-lg bg-teal-700 px-4 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-teal-800"
               >
                 Go to Your Dashboard
               </Link>
@@ -59,7 +59,7 @@ export default async function VerifyEmailPage(props: {
                 already verified your email, you can simply sign in.
               </div>
               <p className="mt-6 text-center text-sm text-stone-500 dark:text-stone-400">
-                <Link href="/login" className="text-teal-500 hover:underline">
+                <Link href="/login" className="text-teal-700 hover:underline">
                   Go to sign in
                 </Link>
               </p>
