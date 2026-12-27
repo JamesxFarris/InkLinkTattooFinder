@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { prisma } from "@/lib/db";
 import { fullMeta } from "@/lib/seo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";

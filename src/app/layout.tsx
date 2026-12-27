@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import { headers } from "next/headers";
 import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SessionProvider } from "@/components/auth/SessionProvider";
+import { shouldTrack } from "@/lib/request";
 import "./globals.css";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -62,15 +64,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const track = shouldTrack(await headers());
+
   return (
     <html lang="en" className={`${playfair.variable} ${inter.variable}`}>
       <head>
-        {GA_ID && (
+        {track && GA_ID && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
@@ -87,11 +91,13 @@ gtag('config', '${GA_ID}', {
             </Script>
           </>
         )}
-        <Script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="DDuYLpll8VzMdUzVsBDFyw"
-          strategy="afterInteractive"
-        />
+        {track && (
+          <Script
+            src="https://analytics.ahrefs.com/analytics.js"
+            data-key="DDuYLpll8VzMdUzVsBDFyw"
+            strategy="afterInteractive"
+          />
+        )}
       </head>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <SessionProvider>

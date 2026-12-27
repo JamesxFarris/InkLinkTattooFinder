@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { getTotalListingCount, formatApproxCount } from "@/lib/queries";
 import type { Metadata } from "next";
 import { fullMeta } from "@/lib/seo";

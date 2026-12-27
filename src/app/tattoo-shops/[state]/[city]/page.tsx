@@ -2,7 +2,7 @@ export const revalidate = 3600;
 
 import { notFound, redirect } from "next/navigation";
 import { Suspense } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { StatsBar } from "@/components/StatsBar";
 import { ListingCard } from "@/components/ListingCard";

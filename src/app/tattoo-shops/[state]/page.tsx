@@ -1,7 +1,7 @@
 export const revalidate = 3600;
 
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { StatePageClient } from "@/components/StatePageClient";
 import { StatsBar } from "@/components/StatsBar";

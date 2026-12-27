@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Suspense } from "react";
 import { RegisterForm } from "@/components/auth/RegisterForm";
 import type { Metadata } from "next";

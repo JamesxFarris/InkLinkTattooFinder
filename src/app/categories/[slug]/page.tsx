@@ -1,7 +1,7 @@
 export const revalidate = 3600;
 
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CategoryListings } from "./CategoryListings";
 import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/components/JsonLd";

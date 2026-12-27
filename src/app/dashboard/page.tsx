@@ -6,7 +6,7 @@ import { OwnedListingCard } from "@/components/dashboard/OwnedListingCard";
 import { ManageSubscriptionButton } from "@/components/dashboard/ManageSubscriptionButton";
 import { ChangePasswordForm } from "./ChangePasswordForm";
 import { getUserPlanInfo } from "@/lib/premium";
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

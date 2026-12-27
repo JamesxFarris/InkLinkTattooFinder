@@ -1,7 +1,7 @@
 "use client";
 
 import { signOut, useSession } from "next-auth/react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useState, useRef, useEffect } from "react";
 
 export function UserMenu() {

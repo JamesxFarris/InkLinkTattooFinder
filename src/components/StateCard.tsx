@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { StateWithCount } from "@/types";
 
 export function StateCard({ state }: { state: StateWithCount }) {

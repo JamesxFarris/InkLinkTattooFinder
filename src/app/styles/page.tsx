@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, faqJsonLd, breadcrumbJsonLd } from "@/components/JsonLd";
 import { getAllCategories } from "@/lib/queries";

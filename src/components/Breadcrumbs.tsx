@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import type { BreadcrumbItem } from "@/types";
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {

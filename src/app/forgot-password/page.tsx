@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { ForgotPasswordForm } from "./ForgotPasswordForm";
 import type { Metadata } from "next";
 

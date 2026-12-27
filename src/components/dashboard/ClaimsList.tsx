@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { listingUrl } from "@/lib/utils";
 import type { ClaimWithRelations } from "@/types";
 

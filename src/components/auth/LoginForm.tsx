@@ -2,7 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { inputClass, labelClass } from "@/lib/formClasses";
 import { gtagEvent } from "@/lib/gtag";

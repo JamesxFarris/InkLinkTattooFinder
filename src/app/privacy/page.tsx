@@ -1,7 +1,7 @@
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd, breadcrumbJsonLd, webPageJsonLd } from "@/components/JsonLd";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { fullMeta } from "@/lib/seo";
 
 export const metadata: Metadata = fullMeta({

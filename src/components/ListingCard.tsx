@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Badge } from "./ui/Badge";
 import { ImageCarousel } from "./ui/ImageCarousel";
 import { listingUrl, formatPhone } from "@/lib/utils";

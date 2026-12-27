@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { CityCard } from "./CityCard";
 import { ListingCard } from "./ListingCard";
 import type { CityWithCount, ListingWithRelations } from "@/types";

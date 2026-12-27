@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { StockImage } from "./StockImage";
 import type { CityWithCount } from "@/types";
 

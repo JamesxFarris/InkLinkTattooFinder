@@ -23,3 +23,15 @@ export function isBot(headers: HeaderReader): boolean {
   const ua = headers.get("user-agent");
   return !ua || BOT_UA.test(ua);
 }
+
+/** Countries whose traffic to this US directory is overwhelmingly automated. */
+const BOT_HEAVY_COUNTRIES = new Set(["CN", "SG"]);
+
+/**
+ * Whether to load analytics for this request. Cloudflare supplies cf-ipcountry.
+ * These visitors still get the full site; they are only left out of the stats.
+ */
+export function shouldTrack(headers: HeaderReader): boolean {
+  const country = headers.get("cf-ipcountry")?.toUpperCase();
+  return !isBot(headers) && !(country && BOT_HEAVY_COUNTRIES.has(country));
+}

@@ -1,7 +1,7 @@
 export const revalidate = 3600;
 
 import { notFound, redirect } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ListingSearch } from "@/components/ListingSearch";
 import { StyleFilter } from "@/components/StyleFilter";

@@ -1,6 +1,6 @@
 export const dynamic = "force-dynamic";
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { findValidAuthToken } from "@/lib/tokens";
 import { ResetPasswordForm } from "./ResetPasswordForm";
 import type { Metadata } from "next";

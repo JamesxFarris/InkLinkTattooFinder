@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 
 export function Footer() {
   return (
@@ -7,7 +7,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand */}
           <div className="lg:pr-8">
-            <Link prefetch={false} href="/" className="inline-flex items-baseline gap-1.5" aria-label="InkLink Tattoo Finder">
+            <Link href="/" className="inline-flex items-baseline gap-1.5" aria-label="InkLink Tattoo Finder">
               <span className="text-xl font-bold text-teal-500">InkLink</span>
               <span className="text-xs font-medium text-stone-500">
                 Tattoo Finder
@@ -34,7 +34,6 @@ export function Footer() {
               ].map((style) => (
                 <li key={style.slug}>
                   <Link
-                    prefetch={false}
                     href={`/categories/${style.slug}`}
                     className="text-sm text-stone-400 transition-colors hover:text-teal-400"
                   >
@@ -44,7 +43,6 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  prefetch={false}
                   href="/styles"
                   className="text-sm font-medium text-teal-500 transition-colors hover:text-teal-400"
                 >
@@ -74,7 +72,6 @@ export function Footer() {
               ].map((city) => (
                 <li key={city.path}>
                   <Link
-                    prefetch={false}
                     href={city.path}
                     className="text-sm text-stone-400 transition-colors hover:text-teal-400"
                   >
@@ -84,7 +81,6 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  prefetch={false}
                   href="/tattoo-shops"
                   className="text-sm font-medium text-teal-500 transition-colors hover:text-teal-400"
                 >
@@ -112,7 +108,6 @@ export function Footer() {
               ].map((state) => (
                 <li key={state.slug}>
                   <Link
-                    prefetch={false}
                     href={`/tattoo-shops/${state.slug}`}
                     className="text-sm text-stone-400 transition-colors hover:text-teal-400"
                   >
@@ -122,7 +117,6 @@ export function Footer() {
               ))}
               <li>
                 <Link
-                  prefetch={false}
                   href="/tattoo-shops"
                   className="text-sm font-medium text-teal-500 transition-colors hover:text-teal-400"
                 >
@@ -148,7 +142,6 @@ export function Footer() {
               ].map((link) => (
                 <li key={link.href}>
                   <Link
-                    prefetch={false}
                     href={link.href}
                     className="text-sm text-stone-400 transition-colors hover:text-teal-400"
                   >

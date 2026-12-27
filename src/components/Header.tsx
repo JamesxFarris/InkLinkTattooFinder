@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { auth } from "@/lib/auth";
 import { UserMenu } from "@/components/auth/UserMenu";
 import { MobileNav } from "@/components/MobileNav";

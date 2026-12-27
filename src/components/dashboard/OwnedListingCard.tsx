@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { listingUrl } from "@/lib/utils";
 import { getProfileCompleteness } from "@/lib/listing-completeness";
 import { deleteListing } from "@/app/dashboard/listings/[id]/edit/actions";
