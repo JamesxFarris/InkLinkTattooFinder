@@ -95,8 +95,6 @@ export function localBusinessJsonLd(listing: {
   website?: string | null;
   latitude?: number | null;
   longitude?: number | null;
-  googleRating?: number | null;
-  googleReviewCount?: number | null;
   hours?: Record<string, string> | null;
   priceRange?: string | null;
   photos?: string[] | null;
@@ -128,16 +126,6 @@ export function localBusinessJsonLd(listing: {
       "@type": "GeoCoordinates",
       latitude: listing.latitude,
       longitude: listing.longitude,
-    };
-  }
-
-  if (listing.googleRating && listing.googleReviewCount) {
-    data.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: listing.googleRating,
-      reviewCount: listing.googleReviewCount,
-      bestRating: 5,
-      worstRating: 1,
     };
   }
 

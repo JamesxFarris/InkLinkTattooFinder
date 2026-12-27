@@ -150,8 +150,6 @@ export default async function ListingPage({ params }: Props) {
           website,
           latitude: listing.latitude,
           longitude: listing.longitude,
-          googleRating: listing.googleRating,
-          googleReviewCount: listing.googleReviewCount,
           hours,
           priceRange: listing.priceRange,
           photos,
